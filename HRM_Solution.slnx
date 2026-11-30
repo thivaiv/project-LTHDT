@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="HRM.ConsoleApp/HRM.ConsoleApp.csproj" />
+  <Project Path="HRM.Tests/HRM.Tests.csproj" />
+</Solution>
