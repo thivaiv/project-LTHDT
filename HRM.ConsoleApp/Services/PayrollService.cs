@@ -115,10 +115,79 @@ public class PayrollService : IPayrollService
             .ToList();
     }
 
-    // tính lương và khóa sổ (đang delay chưa làm)
-    public PayrollReport GenerateMonthlyPayroll(string monthYear) => throw new NotImplementedException();
+    // tính bảng lương tháng cho toàn bộ nhân viên đang làm việc
+    public PayrollReport GenerateMonthlyPayroll(string monthYear)
+    {
+        EnsurePayrollNotLocked(monthYear);
 
-    public void LockPayroll(string monthYear) => throw new NotImplementedException();
+        var parts = monthYear.Split('/');
+        if (parts.Length != 2 || !int.TryParse(parts[0], out var month) || !int.TryParse(parts[1], out var year) || month < 1 || month > 12)
+        {
+            throw new ArgumentException("Định dạng tháng/năm ko hợp lệ, phải là MM/yyyy");
+        }
 
-    public string ExportPayslip(string employeeId, string monthYear) => throw new NotImplementedException();
+        var reportId = $"PR-{monthYear.Replace("/", "")}";
+        var report = _context.PayrollReports.FirstOrDefault(r => r.MonthYear == monthYear);
+        if (report == null)
+        {
+            report = new PayrollReport(reportId, monthYear);
+            _context.PayrollReports.Add(report);
+        }
+        else
+        {
+            report.Payslips.Clear();
+            report.TotalPayout = 0;
+        }
+
+        foreach (var emp in _context.Employees.Where(e => e.IsActive))
+        {
+            var empAttendances = _context.Attendances
+                .Where(a => a.EmployeeId == emp.Id && a.Date.Month == month && a.Date.Year == year)
+                .ToList();
+
+            var empLeaves = _context.LeaveRequests
+                .Where(l => l.EmployeeId == emp.Id && l.StartDate.Month == month && l.StartDate.Year == year)
+                .ToList();
+
+            // chọn đúng công thức tính lương theo loại nhân viên
+            ISalaryStrategy strategy = emp switch
+            {
+                FullTimeEmployee => _fullTimeStrategy,
+                PartTimeEmployee => _partTimeStrategy,
+                ContractEmployee => _contractStrategy,
+                _ => _fullTimeStrategy
+            };
+
+            var payslip = strategy.CalculateSalary(emp, empAttendances, empLeaves, monthYear);
+            report.AddPayslip(payslip);
+        }
+
+        _context.SavePayrollData();
+        return report;
+    }
+
+    // khóa sổ bảng lương tháng
+    public void LockPayroll(string monthYear)
+    {
+        var report = _context.PayrollReports.FirstOrDefault(r => r.MonthYear == monthYear)
+            ?? GenerateMonthlyPayroll(monthYear);
+
+        report.Lock();
+        _context.SavePayrollData();
+    }
+
+    // xuất phiếu lương chi tiết của 1 nhân viên
+    public string ExportPayslip(string employeeId, string monthYear)
+    {
+        var report = _context.PayrollReports.FirstOrDefault(r => r.MonthYear == monthYear)
+            ?? GenerateMonthlyPayroll(monthYear);
+
+        var slip = report.Payslips.FirstOrDefault(p => p.EmployeeId == employeeId);
+        if (slip == null)
+        {
+            throw new ArgumentException($"Không tìm thấy phiếu lương cho nhân viên {employeeId} trong tháng {monthYear}");
+        }
+
+        return slip.PrintReceipt();
+    }
 }
