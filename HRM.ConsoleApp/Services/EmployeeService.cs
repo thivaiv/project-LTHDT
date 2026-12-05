@@ -15,7 +15,7 @@ public class EmployeeService : IEmployeeService {
         Validate(employee);
 
         if (!_employees.TryAdd(employee.Id, employee)) {
-            throw new InvalidEmployeeDataException($"Employee id '{employee.Id}' already exists.");
+            throw new InvalidEmployeeDataException($"Mã nhân viên '{employee.Id}' đã tồn tại.");
         }
     }
 
@@ -49,16 +49,12 @@ public class EmployeeService : IEmployeeService {
     public IReadOnlyCollection<Employee> GetAll() => _employees.Values.ToArray();
 
     public IReadOnlyCollection<Employee> SearchByName(string keyword) =>
-        string.IsNullOrWhiteSpace(keyword)
-            ? []
-            : _employees.Values
+        string.IsNullOrWhiteSpace(keyword) ? [] : _employees.Values
                 .Where(employee => employee.FullName.Contains(keyword, StringComparison.OrdinalIgnoreCase))
                 .ToArray();
 
     public IReadOnlyCollection<Employee> GetByDepartment(string departmentId) =>
-        string.IsNullOrWhiteSpace(departmentId)
-            ? []
-            : _employees.Values
+        string.IsNullOrWhiteSpace(departmentId) ? [] : _employees.Values
                 .Where(employee => string.Equals(employee.DepartmentId, departmentId, StringComparison.OrdinalIgnoreCase))
                 .ToArray();
 
