@@ -13,11 +13,11 @@ public class ContractService : IContractService {
         ArgumentNullException.ThrowIfNull(contract);
 
         if (string.IsNullOrWhiteSpace(contract.ContractId)) {
-            throw new ArgumentException("Contract id is required.", nameof(contract));
+            throw new ArgumentException("Mã hợp đồng là bắt buộc.", nameof(contract));
         }
 
         if (!_contracts.TryAdd(contract.ContractId, contract)) {
-            throw new ArgumentException($"Contract id '{contract.ContractId}' already exists.", nameof(contract));
+            throw new ArgumentException($"Mã hợp đồng '{contract.ContractId}' đã tồn tại.", nameof(contract));
         }
     }
 
