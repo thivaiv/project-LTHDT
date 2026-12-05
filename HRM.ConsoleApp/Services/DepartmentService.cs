@@ -13,11 +13,11 @@ public class DepartmentService : IDepartmentService {
         ArgumentNullException.ThrowIfNull(department);
 
         if (string.IsNullOrWhiteSpace(department.DepartmentId)) {
-            throw new ArgumentException("Department id is required.", nameof(department));
+            throw new ArgumentException("Mã phòng ban là bắt buộc.", nameof(department));
         }
 
         if (!_departments.TryAdd(department.DepartmentId, department)) {
-            throw new ArgumentException($"Department id '{department.DepartmentId}' already exists.", nameof(department));
+            throw new ArgumentException($"Mã phòng ban '{department.DepartmentId}' đã tồn tại.", nameof(department));
         }
     }
 
@@ -60,7 +60,7 @@ public class DepartmentService : IDepartmentService {
         }
 
         if (!string.Equals(manager.DepartmentId, department.DepartmentId, StringComparison.OrdinalIgnoreCase)) {
-            throw new ArgumentException("Manager must belong to the department.", nameof(manager));
+            throw new ArgumentException("Quản lý phải thuộc phòng ban được bổ nhiệm.", nameof(manager));
         }
 
         department.AddEmployee(manager);
