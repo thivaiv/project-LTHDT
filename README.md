@@ -27,6 +27,8 @@ HRM_Solution/
 ├── docs/
 │   ├── QuyUoc_MaDuAn.md                  # Quy ước đặt mã NV, PB, HĐ, PS...
 │   └── ai_prompts.md                     # Tài liệu minh chứng sử dụng AI có trách nhiệm
+├── publish/
+│   └── HRM.ConsoleApp.exe                # File chạy độc lập (win-x64)
 ├── HRM.ConsoleApp/
 │   ├── HRM.ConsoleApp.csproj
 │   ├── Program.cs                        # Điểm khởi chạy chính, kết nối HRMenu & PayrollMenu
@@ -104,7 +106,7 @@ Các thông số mặc định đc tập trung tại `AppConfig` (lưu tại `./
 
 ## 5. Hướng dẫn cài đặt, chạy, test & đóng gói
 
-Yêu cầu máy đã cài **.NET 8.0 SDK** (hoặc dùng bản `.exe` đã đóng gói nếu chỉ chạy demo).
+Yêu cầu máy đã cài **.NET 8.0 SDK** (hoặc có thể chạy trực tiếp file [HRM.ConsoleApp.exe](publish/HRM.ConsoleApp.exe) mà ko cần cài .NET 8.0 SDK).
 
 ```powershell
 # 1. Clone repo và di chuyển vào thư mục solution
