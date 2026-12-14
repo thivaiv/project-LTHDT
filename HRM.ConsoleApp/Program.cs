@@ -1,4 +1,5 @@
-﻿using HRM.ConsoleApp.Services;
+using HRM.ConsoleApp.Config;
+using HRM.ConsoleApp.Services;
 using HRM.ConsoleApp.Services.Interfaces;
 using HRM.ConsoleApp.UI;
 
@@ -11,7 +12,13 @@ internal class Program
         Console.InputEncoding = System.Text.Encoding.UTF8;
         Console.OutputEncoding = System.Text.Encoding.UTF8;
 
-        IPayrollService payrollService = new PayrollService();
+        // khởi tạo dữ liệu chung cho cả 2 phân hệ
+        var context = DataContext.Instance;
+        IEmployeeService employeeService = new EmployeeService(context);
+        IDepartmentService departmentService = new DepartmentService(context);
+        IPayrollService payrollService = new PayrollService(context);
+
+        var hrMenu = new HRMenu(employeeService, departmentService);
         var payrollMenu = new PayrollMenu(payrollService);
 
         while (true)
@@ -37,8 +44,7 @@ internal class Program
             switch (choice)
             {
                 case "1":
-                    // menu HR (tv1)
-                    Console.WriteLine("\nPhân hệ 1 đang chờ ghép nối từ nhánh tv1.");
+                    hrMenu.Run();
                     break;
                 case "2":
                     payrollMenu.Show();

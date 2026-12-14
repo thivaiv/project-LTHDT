@@ -36,4 +36,16 @@ public class Department{
 
     public void RemoveEmployee(string employeeId) =>
         _employees.RemoveAll(employee => employee.Id == employeeId);
+
+    // bổ nhiệm quản lý (mỗi phòng tối đa 1 quản lý - br07)
+    public void AssignManager(Manager manager) {
+        ArgumentNullException.ThrowIfNull(manager);
+
+        if (!string.IsNullOrWhiteSpace(ManagerId) &&
+            !string.Equals(ManagerId, manager.Id, StringComparison.OrdinalIgnoreCase)) {
+            throw new InvalidOperationException($"Phòng ban '{DepartmentId}' đã có quản lý '{ManagerId}'.");
+        }
+
+        ManagerId = manager.Id;
+    }
 }

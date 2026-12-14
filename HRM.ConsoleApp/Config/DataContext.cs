@@ -13,6 +13,7 @@ public sealed class DataContext
 
     public List<Employee> Employees { get; set; } = new();
     public List<Department> Departments { get; set; } = new();
+    public List<Contract> Contracts { get; set; } = new();
     public List<AttendanceRecord> Attendances { get; set; } = new();
     public List<LeaveRequest> LeaveRequests { get; set; } = new();
     public List<PayrollReport> PayrollReports { get; set; } = new();
@@ -32,6 +33,7 @@ public sealed class DataContext
             PropertyNameCaseInsensitive = true
         };
 
+        LoadHRData();
         LoadPayrollData();
         SeedSampleDataIfEmpty();
     }
@@ -63,6 +65,46 @@ public sealed class DataContext
             Employees.Add(new ContractEmployee(
                 "NV-004", "Phạm Minh Dũng", new DateOnly(1996, 3, 18), "dung.pm@company.com", "0934567890",
                 0m, new DateOnly(2025, 1, 10), "ACC", 15000000m, 0.10m));
+
+            foreach (var emp in Employees)
+            {
+                var dept = Departments.FirstOrDefault(d =>
+                    string.Equals(d.DepartmentId, emp.DepartmentId, StringComparison.OrdinalIgnoreCase));
+                dept?.AddEmployee(emp);
+            }
+        }
+    }
+
+    // lưu dữ liệu nhân sự ra json
+    public void SaveHRData()
+    {
+        File.WriteAllText(Path.Combine(_dataDir, "employees.json"), JsonSerializer.Serialize(Employees, _jsonOptions));
+        File.WriteAllText(Path.Combine(_dataDir, "departments.json"), JsonSerializer.Serialize(Departments, _jsonOptions));
+        File.WriteAllText(Path.Combine(_dataDir, "contracts.json"), JsonSerializer.Serialize(Contracts, _jsonOptions));
+    }
+
+    // đọc lại dữ liệu nhân sự cũ từ json
+    public void LoadHRData()
+    {
+        var empPath = Path.Combine(_dataDir, "employees.json");
+        var deptPath = Path.Combine(_dataDir, "departments.json");
+        var contractPath = Path.Combine(_dataDir, "contracts.json");
+
+        if (File.Exists(empPath))
+            Employees = JsonSerializer.Deserialize<List<Employee>>(File.ReadAllText(empPath), _jsonOptions) ?? new();
+
+        if (File.Exists(deptPath))
+            Departments = JsonSerializer.Deserialize<List<Department>>(File.ReadAllText(deptPath), _jsonOptions) ?? new();
+
+        if (File.Exists(contractPath))
+            Contracts = JsonSerializer.Deserialize<List<Contract>>(File.ReadAllText(contractPath), _jsonOptions) ?? new();
+
+        // gắn lại nhân viên vào phòng ban tương ứng sau khi đọc json
+        foreach (var emp in Employees)
+        {
+            var dept = Departments.FirstOrDefault(d =>
+                string.Equals(d.DepartmentId, emp.DepartmentId, StringComparison.OrdinalIgnoreCase));
+            dept?.AddEmployee(emp);
         }
     }
 

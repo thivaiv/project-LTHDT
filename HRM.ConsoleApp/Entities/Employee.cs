@@ -40,4 +40,8 @@ public abstract class Employee : Person {
 
     public virtual decimal CalculateBasePay() => BaseSalary;
     public virtual void DisplayInfo() => Console.WriteLine(GetBasicInfo());
+
+    // vô hiệu hóa và điều chuyển phòng ban
+    public void Deactivate() => IsActive = false;
+    public void ChangeDepartment(string departmentId) => DepartmentId = departmentId;
 }
