@@ -1,4 +1,5 @@
 ﻿using HRM.ConsoleApp.Services;
+using HRM.ConsoleApp.Services.Interfaces;
 using HRM.ConsoleApp.UI;
 
 namespace HRM.ConsoleApp;

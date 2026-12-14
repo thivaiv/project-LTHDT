@@ -1,6 +1,7 @@
 using HRM.ConsoleApp.Config;
 using HRM.ConsoleApp.Entities;
 using HRM.ConsoleApp.Exceptions;
+using HRM.ConsoleApp.Services.Interfaces;
 using HRM.ConsoleApp.Strategies;
 
 namespace HRM.ConsoleApp.Services;

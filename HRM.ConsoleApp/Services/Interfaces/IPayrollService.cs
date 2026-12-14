@@ -1,6 +1,6 @@
 using HRM.ConsoleApp.Entities;
 
-namespace HRM.ConsoleApp.Services;
+namespace HRM.ConsoleApp.Services.Interfaces;
 
 // interface cho bộ phận kế toán & quản lý chấm công (uc05 - uc08)
 

@@ -1,6 +1,6 @@
 using HRM.ConsoleApp.Config;
 using HRM.ConsoleApp.Entities;
-using HRM.ConsoleApp.Services;
+using HRM.ConsoleApp.Services.Interfaces;
 
 namespace HRM.ConsoleApp.UI;
 

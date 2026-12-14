@@ -2,6 +2,7 @@ using HRM.ConsoleApp.Config;
 using HRM.ConsoleApp.Entities;
 using HRM.ConsoleApp.Exceptions;
 using HRM.ConsoleApp.Services;
+using HRM.ConsoleApp.Services.Interfaces;
 using Xunit;
 
 namespace HRM.Tests;
