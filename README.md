@@ -26,7 +26,13 @@ HRM_Solution/
 ├── README.md
 ├── docs/
 │   ├── QuyUoc_MaDuAn.md                  # Quy ước đặt mã NV, PB, HĐ, PS...
-│   └── ai_prompts.md                     # Tài liệu minh chứng sử dụng AI có trách nhiệm
+│   ├── ai_prompts.md                     # Tài liệu minh chứng sử dụng AI có trách nhiệm
+│   ├── BaoCao_HRM_NoiDung.md             # Nội dung báo cáo đồ án (bản thô Markdown)
+│   ├── HRM_Slide_Deck_Pro_17Slides.html  # Slide thuyết trình 17 trang (xuất PNG/SVG & Q&A)
+│   ├── Slide_Content_HRM.md              # Đặc tả nội dung slide & tư duy thiết kế
+│   ├── KeHoach_BTL_HRM.pdf               # Kế hoạch phân công & lộ trình thực hiện BTL
+│   ├── QuyUoc_ThongNhat_2TV.pdf          # Quy ước thống nhất giao tiếp code giữa 2 thành viên
+│   └── diagrams/                         # Bộ 9 sơ đồ UML / UseCase / Sequence (PNG + svg/)
 ├── publish/
 │   └── HRM.ConsoleApp.exe                # File chạy độc lập (win-x64)
 ├── HRM.ConsoleApp/

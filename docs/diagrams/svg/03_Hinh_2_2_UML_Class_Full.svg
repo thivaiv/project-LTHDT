@@ -1,0 +1,504 @@
+<svg viewBox="0 0 2947 1718" width="2947" height="1718" xmlns="http://www.w3.org/2000/svg" font-family="'Segoe UI', Inter, Arial, sans-serif">
+  <defs>
+    <marker id="m-inherit" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto"><path d="M 1 1 L 11 6 L 1 11 z" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/></marker>
+    <marker id="m-inherit-teal" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto"><path d="M 1 1 L 11 6 L 1 11 z" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/></marker>
+    <marker id="m-inherit-purple" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto"><path d="M 1 1 L 11 6 L 1 11 z" fill="#ffffff" stroke="#7e22ce" stroke-width="1.6"/></marker>
+    <marker id="m-agg" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="13" markerHeight="10" orient="auto">
+      <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 z" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+    </marker>
+    <marker id="m-comp" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="13" markerHeight="10" orient="auto">
+      <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 z" fill="#4f46e5" stroke="#4f46e5" stroke-width="1.5"/>
+    </marker>
+    <marker id="m-arrow-blue" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="9" markerHeight="9" orient="auto"><path d="M 1.5 1.5 L 10.5 6 L 1.5 10.5" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="m-arrow-indigo" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="9" markerHeight="9" orient="auto"><path d="M 1.5 1.5 L 10.5 6 L 1.5 10.5" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="m-arrow-sky" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="9" markerHeight="9" orient="auto"><path d="M 1.5 1.5 L 10.5 6 L 1.5 10.5" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="m-arrow-teal" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="9" markerHeight="9" orient="auto"><path d="M 1.5 1.5 L 10.5 6 L 1.5 10.5" fill="none" stroke="#0d9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="m-arrow-red" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="9" markerHeight="9" orient="auto"><path d="M 1.5 1.5 L 10.5 6 L 1.5 10.5" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="m-arrow-purple" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="9" markerHeight="9" orient="auto"><path d="M 1.5 1.5 L 10.5 6 L 1.5 10.5" fill="none" stroke="#9333ea" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="m-arrow-amber" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="9" markerHeight="9" orient="auto"><path d="M 1.5 1.5 L 10.5 6 L 1.5 10.5" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <filter id="box-shadow" x="-3%" y="-4%" width="106%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="2947" height="1718" fill="#ffffff"/>
+  <rect x="40" y="20" width="2867" height="60" rx="10" fill="#0f172a"/>
+  <text x="64" y="47" fill="#ffffff" font-size="18" font-weight="700">HRM Solution (.NET 8.0) — Sơ đồ Lớp Tổng Thể (Full UML Class Diagram)</text>
+  <text x="64" y="67" fill="#94a3b8" font-size="12">32 thành phần: 13 Entities + 1 Enum + 4 Service Interfaces + 4 Services + 1 Factory + 4 Strategy + 2 Singletons + 3 Exceptions</text>
+<g>
+  <rect x="40" y="114" width="986" height="860" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8" stroke-dasharray="7,4"/>
+  <rect x="56" y="100" width="242" height="26" rx="6" fill="#1d4ed8"/>
+  <text x="177" y="117" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">Entities — Nhân sự (HR - TV1)</text>
+</g>
+<g>
+  <rect x="1112" y="114" width="872" height="860" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.8" stroke-dasharray="7,4"/>
+  <rect x="1128" y="100" width="390" height="26" rx="6" fill="#4338ca"/>
+  <text x="1323" y="117" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">Entities — Chấm công &amp; Tiền lương (Payroll - TV2)</text>
+</g>
+<g>
+  <rect x="40" y="1080" width="1467" height="480" rx="12" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="7,4"/>
+  <rect x="56" y="1066" width="210" height="26" rx="6" fill="#0f766e"/>
+  <text x="161" y="1083" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">Services &amp; Factories</text>
+</g>
+<g>
+  <rect x="1581" y="1080" width="528" height="492" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.8" stroke-dasharray="7,4"/>
+  <rect x="1597" y="1066" width="257" height="26" rx="6" fill="#b45309"/>
+  <text x="1725" y="1083" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">Config (Singleton) &amp; Exceptions</text>
+</g>
+<g>
+  <rect x="2183" y="1080" width="720" height="492" rx="12" fill="#faf5ff" stroke="#9333ea" stroke-width="1.8" stroke-dasharray="7,4"/>
+  <rect x="2199" y="1066" width="242" height="26" rx="6" fill="#7e22ce"/>
+  <text x="2320" y="1083" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">Strategies (Strategy Pattern)</text>
+</g>
+  <polyline points="374,355 374,334" fill="none" stroke="#1e293b" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m-inherit)"/>
+  <polyline points="162,590 162,583 374,583 374,547" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m-inherit)"/>
+  <polyline points="374,590 374,583" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="586,590 586,583 374,583" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="162,786 162,706" fill="none" stroke="#1e293b" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m-inherit)"/>
+  <polyline points="730,451 481,451" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#m-agg)"/>
+  <polyline points="864,535 864,756 282,756 282,836 260,836" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m-arrow-blue)"/>
+  <polyline points="586,722 586,786" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m-arrow-blue)"/>
+  <polyline points="1742,274 1784,274" fill="none" stroke="#4f46e5" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m-arrow-indigo)"/>
+  <polyline points="1520,576 1616,576" fill="none" stroke="#4f46e5" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#m-comp)" marker-end="url(#m-arrow-indigo)"/>
+  <polyline points="459,355 459,322 1070,322" fill="none" stroke="#0284c7" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="1070,322 1070,138 1656,138 1656,186" fill="none" stroke="#0284c7" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m-arrow-sky)"/>
+  <polyline points="1441,138 1441,186" fill="none" stroke="#0284c7" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m-arrow-sky)"/>
+  <polyline points="1070,322 1070,448 1702,448 1702,484" fill="none" stroke="#0284c7" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m-arrow-sky)"/>
+  <polyline points="483,1328 483,1256" fill="none" stroke="#0f766e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5,4" marker-end="url(#m-inherit-teal)"/>
+  <polyline points="801,1328 801,1240" fill="none" stroke="#0f766e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5,4" marker-end="url(#m-inherit-teal)"/>
+  <polyline points="1066,1328 1066,1224" fill="none" stroke="#0f766e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5,4" marker-end="url(#m-inherit-teal)"/>
+  <polyline points="1327,1328 1327,1272" fill="none" stroke="#0f766e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5,4" marker-end="url(#m-inherit-teal)"/>
+  <polyline points="2543,1284 2542,1212" fill="none" stroke="#7e22ce" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5,4" marker-end="url(#m-inherit-purple)"/>
+  <polyline points="2313,1284 2313,1246 2542,1246" fill="none" stroke="#7e22ce" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5,4"/>
+  <polyline points="2773,1284 2773,1246 2542,1246" fill="none" stroke="#7e22ce" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5,4"/>
+  <polyline points="483,1508 483,1536" fill="none" stroke="#0d9488" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="801,1508 801,1536" fill="none" stroke="#0d9488" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="1066,1476 1066,1536" fill="none" stroke="#0d9488" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="1309,1508 1309,1536" fill="none" stroke="#0d9488" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="483,1536 1543,1536 1543,1018 1964,1018 1964,1124" fill="none" stroke="#0d9488" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m-arrow-teal)"/>
+  <polyline points="192,1208 192,1600 1611,1600 1611,1398 1749,1398" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5,4" marker-end="url(#m-arrow-red)"/>
+  <polyline points="1479,1462 1749,1462" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5,4" marker-end="url(#m-arrow-red)"/>
+  <polyline points="1479,1474 1563,1474 1563,1526 1749,1526" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5,4" marker-end="url(#m-arrow-red)"/>
+  <polyline points="1349,1508 1349,1622 2147,1622 2147,1178 2269,1178" fill="none" stroke="#9333ea" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m-arrow-purple)"/>
+  <polyline points="2773,1340 2773,1368 2129,1368 2129,1046 1711,1046 1711,1124" fill="none" stroke="#d97706" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5,4" marker-end="url(#m-arrow-amber)"/>
+  <polyline points="2313,1340 2313,1368" fill="none" stroke="#d97706" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5,4"/>
+<g id="cls-Person">
+  <rect x="288" y="158" width="172" height="176" rx="7" fill="#ffffff" stroke="#2563eb" stroke-width="1.6" filter="url(#box-shadow)"/>
+  <path d="M 288 165 Q 288 158 295 158 L 453 158 Q 460 158 460 165 L 460 198 L 288 198 Z" fill="#dbeafe"/>
+  <text x="374" y="173" text-anchor="middle" fill="#475569" font-size="10.2" font-style="italic">&lt;&lt;abstract&gt;&gt;</text>
+  <text x="374" y="190" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700" font-style="italic">Person</text>
+  <line x1="288" y1="198" x2="460" y2="198" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="299" y="213" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+string Id</text>
+  <text x="299" y="229" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+string FullName</text>
+  <text x="299" y="245" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+DateOnly DOB</text>
+  <text x="299" y="261" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+string Email</text>
+  <text x="299" y="277" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+string Phone</text>
+  <line x1="288" y1="290" x2="460" y2="290" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="299" y="305" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+GetAge(): int</text>
+  <text x="299" y="321" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+GetBasicInfo(): string</text>
+</g>
+<g id="cls-Employee">
+  <rect x="267" y="355" width="214" height="192" rx="7" fill="#ffffff" stroke="#2563eb" stroke-width="1.6" filter="url(#box-shadow)"/>
+  <path d="M 267 362 Q 267 355 274 355 L 474 355 Q 481 355 481 362 L 481 395 L 267 395 Z" fill="#dbeafe"/>
+  <text x="374" y="370" text-anchor="middle" fill="#475569" font-size="10.2" font-style="italic">&lt;&lt;abstract&gt;&gt;</text>
+  <text x="374" y="387" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700" font-style="italic">Employee</text>
+  <line x1="267" y1="395" x2="481" y2="395" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="278" y="410" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+decimal BaseSalary</text>
+  <text x="278" y="426" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+DateOnly JoinDate</text>
+  <text x="278" y="442" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+string DepartmentId</text>
+  <text x="278" y="458" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+bool IsActive</text>
+  <line x1="267" y1="471" x2="481" y2="471" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="278" y="486" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+CalculateBasePay()*: decimal</text>
+  <text x="278" y="502" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+DisplayInfo()*: void</text>
+  <text x="278" y="518" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+Deactivate(): void</text>
+  <text x="278" y="534" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+ChangeDepartment(string): void</text>
+</g>
+<g id="cls-Department">
+  <rect x="730" y="355" width="268" height="180" rx="7" fill="#ffffff" stroke="#2563eb" stroke-width="1.6" filter="url(#box-shadow)"/>
+  <path d="M 730 362 Q 730 355 737 355 L 991 355 Q 998 355 998 362 L 998 383 L 730 383 Z" fill="#dbeafe"/>
+  <text x="864" y="374" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">Department</text>
+  <line x1="730" y1="383" x2="998" y2="383" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="741" y="398" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">-List&lt;Employee&gt; _employees</text>
+  <text x="741" y="414" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+string DepartmentId</text>
+  <text x="741" y="430" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+string DepartmentName</text>
+  <text x="741" y="446" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+string ManagerId</text>
+  <text x="741" y="462" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+IReadOnlyCollection&lt;Employee&gt; Employees</text>
+  <line x1="730" y1="475" x2="998" y2="475" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="741" y="490" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+AddEmployee(Employee): void</text>
+  <text x="741" y="506" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+RemoveEmployee(string): void</text>
+  <text x="741" y="522" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+AssignManager(Manager): void</text>
+</g>
+<g id="cls-FullTimeEmployee">
+  <rect x="64" y="590" width="196" height="116" rx="7" fill="#ffffff" stroke="#2563eb" stroke-width="1.6" filter="url(#box-shadow)"/>
+  <path d="M 64 597 Q 64 590 71 590 L 253 590 Q 260 590 260 597 L 260 618 L 64 618 Z" fill="#dbeafe"/>
+  <text x="162" y="609" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">FullTimeEmployee</text>
+  <line x1="64" y1="618" x2="260" y2="618" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="75" y="633" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+decimal Allowance</text>
+  <text x="75" y="649" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+decimal InsuranceRate</text>
+  <line x1="64" y1="662" x2="260" y2="662" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="75" y="677" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+CalculateBasePay(): decimal</text>
+  <text x="75" y="693" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+DisplayInfo(): void</text>
+</g>
+<g id="cls-PartTimeEmployee">
+  <rect x="288" y="590" width="172" height="84" rx="7" fill="#ffffff" stroke="#2563eb" stroke-width="1.6" filter="url(#box-shadow)"/>
+  <path d="M 288 597 Q 288 590 295 590 L 453 590 Q 460 590 460 597 L 460 618 L 288 618 Z" fill="#dbeafe"/>
+  <text x="374" y="609" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">PartTimeEmployee</text>
+  <line x1="288" y1="618" x2="460" y2="618" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="299" y="633" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+decimal HourlyRate</text>
+  <line x1="288" y1="646" x2="460" y2="646" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="299" y="661" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+DisplayInfo(): void</text>
+</g>
+<g id="cls-ContractEmployee">
+  <rect x="488" y="590" width="196" height="132" rx="7" fill="#ffffff" stroke="#2563eb" stroke-width="1.6" filter="url(#box-shadow)"/>
+  <path d="M 488 597 Q 488 590 495 590 L 677 590 Q 684 590 684 597 L 684 618 L 488 618 Z" fill="#dbeafe"/>
+  <text x="586" y="609" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">ContractEmployee</text>
+  <line x1="488" y1="618" x2="684" y2="618" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="499" y="633" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+decimal ContractValue</text>
+  <text x="499" y="649" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+decimal TaxRate</text>
+  <text x="499" y="665" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+Contract? Contract</text>
+  <line x1="488" y1="678" x2="684" y2="678" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="499" y="693" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+CalculateBasePay(): decimal</text>
+  <text x="499" y="709" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+DisplayInfo(): void</text>
+</g>
+<g id="cls-Manager">
+  <rect x="64" y="786" width="196" height="100" rx="7" fill="#ffffff" stroke="#2563eb" stroke-width="1.6" filter="url(#box-shadow)"/>
+  <path d="M 64 793 Q 64 786 71 786 L 253 786 Q 260 786 260 793 L 260 814 L 64 814 Z" fill="#dbeafe"/>
+  <text x="162" y="805" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">Manager</text>
+  <line x1="64" y1="814" x2="260" y2="814" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="75" y="829" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+decimal BonusResponsibility</text>
+  <line x1="64" y1="842" x2="260" y2="842" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="75" y="857" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+ApproveLeave(): void</text>
+  <text x="75" y="873" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+AssignRole(): void</text>
+</g>
+<g id="cls-Contract">
+  <rect x="500" y="786" width="172" height="164" rx="7" fill="#ffffff" stroke="#2563eb" stroke-width="1.6" filter="url(#box-shadow)"/>
+  <path d="M 500 793 Q 500 786 507 786 L 665 786 Q 672 786 672 793 L 672 814 L 500 814 Z" fill="#dbeafe"/>
+  <text x="586" y="805" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">Contract</text>
+  <line x1="500" y1="814" x2="672" y2="814" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="511" y="829" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+string ContractId</text>
+  <text x="511" y="845" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+string Type</text>
+  <text x="511" y="861" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+DateOnly StartDate</text>
+  <text x="511" y="877" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+DateOnly EndDate</text>
+  <text x="511" y="893" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+bool IsActive</text>
+  <line x1="500" y1="906" x2="672" y2="906" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="511" y="921" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+Renew(): void</text>
+  <text x="511" y="937" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+Terminate(): void</text>
+</g>
+<g id="cls-Shift">
+  <rect x="1140" y="186" width="172" height="148" rx="7" fill="#ffffff" stroke="#4f46e5" stroke-width="1.6" filter="url(#box-shadow)"/>
+  <path d="M 1140 193 Q 1140 186 1147 186 L 1305 186 Q 1312 186 1312 193 L 1312 214 L 1140 214 Z" fill="#e0e7ff"/>
+  <text x="1226" y="205" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">Shift</text>
+  <line x1="1140" y1="214" x2="1312" y2="214" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="1151" y="229" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+string ShiftId</text>
+  <text x="1151" y="245" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+string ShiftName</text>
+  <text x="1151" y="261" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+TimeOnly StartTime</text>
+  <text x="1151" y="277" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+TimeOnly EndTime</text>
+  <text x="1151" y="293" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+double Coefficient</text>
+  <line x1="1140" y1="306" x2="1312" y2="306" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="1151" y="321" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+IsNightShift(): bool</text>
+</g>
+<g id="cls-AttendanceRecord">
+  <rect x="1346" y="186" width="190" height="196" rx="7" fill="#ffffff" stroke="#4f46e5" stroke-width="1.6" filter="url(#box-shadow)"/>
+  <path d="M 1346 193 Q 1346 186 1353 186 L 1529 186 Q 1536 186 1536 193 L 1536 214 L 1346 214 Z" fill="#e0e7ff"/>
+  <text x="1441" y="205" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">AttendanceRecord</text>
+  <line x1="1346" y1="214" x2="1536" y2="214" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="1357" y="229" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+string RecordId</text>
+  <text x="1357" y="245" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+string EmployeeId</text>
+  <text x="1357" y="261" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+DateOnly Date</text>
+  <text x="1357" y="277" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+TimeOnly CheckIn</text>
+  <text x="1357" y="293" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+TimeOnly CheckOut</text>
+  <text x="1357" y="309" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+double ActualHours</text>
+  <text x="1357" y="325" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+double OtHours</text>
+  <line x1="1346" y1="338" x2="1536" y2="338" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="1357" y="353" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+CalculateWorkHours(): void</text>
+  <text x="1357" y="369" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+IsLate(): bool</text>
+</g>
+<g id="cls-LeaveRequest">
+  <rect x="1570" y="186" width="172" height="212" rx="7" fill="#ffffff" stroke="#4f46e5" stroke-width="1.6" filter="url(#box-shadow)"/>
+  <path d="M 1570 193 Q 1570 186 1577 186 L 1735 186 Q 1742 186 1742 193 L 1742 214 L 1570 214 Z" fill="#e0e7ff"/>
+  <text x="1656" y="205" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">LeaveRequest</text>
+  <line x1="1570" y1="214" x2="1742" y2="214" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="1581" y="229" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+string RequestId</text>
+  <text x="1581" y="245" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+string EmployeeId</text>
+  <text x="1581" y="261" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+DateOnly StartDate</text>
+  <text x="1581" y="277" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+DateOnly EndDate</text>
+  <text x="1581" y="293" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+string LeaveType</text>
+  <text x="1581" y="309" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+LeaveStatus Status</text>
+  <text x="1581" y="325" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+bool IsPaidLeave</text>
+  <line x1="1570" y1="338" x2="1742" y2="338" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="1581" y="353" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+GetLeaveDays(): int</text>
+  <text x="1581" y="369" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+Approve(): void</text>
+  <text x="1581" y="385" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+Reject(): void</text>
+</g>
+<g id="cls-LeaveStatus">
+  <rect x="1784" y="224" width="172" height="100" rx="7" fill="#ffffff" stroke="#4f46e5" stroke-width="1.6" filter="url(#box-shadow)"/>
+  <path d="M 1784 231 Q 1784 224 1791 224 L 1949 224 Q 1956 224 1956 231 L 1956 264 L 1784 264 Z" fill="#e0e7ff"/>
+  <text x="1870" y="239" text-anchor="middle" fill="#475569" font-size="10.2" font-style="italic">&lt;&lt;enumeration&gt;&gt;</text>
+  <text x="1870" y="256" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">LeaveStatus</text>
+  <line x1="1784" y1="264" x2="1956" y2="264" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="1795" y="279" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">Pending</text>
+  <text x="1795" y="295" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">Approved</text>
+  <text x="1795" y="311" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">Rejected</text>
+</g>
+<g id="cls-PayrollReport">
+  <rect x="1336" y="484" width="184" height="180" rx="7" fill="#ffffff" stroke="#4f46e5" stroke-width="1.6" filter="url(#box-shadow)"/>
+  <path d="M 1336 491 Q 1336 484 1343 484 L 1513 484 Q 1520 484 1520 491 L 1520 512 L 1336 512 Z" fill="#e0e7ff"/>
+  <text x="1428" y="503" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">PayrollReport</text>
+  <line x1="1336" y1="512" x2="1520" y2="512" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="1347" y="527" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+string ReportId</text>
+  <text x="1347" y="543" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+string MonthYear</text>
+  <text x="1347" y="559" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+decimal TotalPayout</text>
+  <text x="1347" y="575" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+string Status</text>
+  <text x="1347" y="591" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+List&lt;Payslip&gt; Payslips</text>
+  <line x1="1336" y1="604" x2="1520" y2="604" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="1347" y="619" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+AddPayslip(Payslip): void</text>
+  <text x="1347" y="635" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+Lock(): void</text>
+  <text x="1347" y="651" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+IsLocked(): bool</text>
+</g>
+<g id="cls-Payslip">
+  <rect x="1616" y="484" width="172" height="196" rx="7" fill="#ffffff" stroke="#4f46e5" stroke-width="1.6" filter="url(#box-shadow)"/>
+  <path d="M 1616 491 Q 1616 484 1623 484 L 1781 484 Q 1788 484 1788 491 L 1788 512 L 1616 512 Z" fill="#e0e7ff"/>
+  <text x="1702" y="503" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">Payslip</text>
+  <line x1="1616" y1="512" x2="1788" y2="512" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="1627" y="527" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+string SlipId</text>
+  <text x="1627" y="543" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+string EmployeeId</text>
+  <text x="1627" y="559" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+string MonthYear</text>
+  <text x="1627" y="575" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+decimal GrossSalary</text>
+  <text x="1627" y="591" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+decimal Deductions</text>
+  <text x="1627" y="607" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+decimal NetSalary</text>
+  <text x="1627" y="623" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+double ActualWorkDays</text>
+  <text x="1627" y="639" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+double TotalOtHours</text>
+  <line x1="1616" y1="652" x2="1788" y2="652" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="1627" y="667" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+PrintReceipt(): string</text>
+</g>
+<g id="cls-EmployeeFactory">
+  <rect x="64" y="1124" width="256" height="84" rx="7" fill="#ffffff" stroke="#0d9488" stroke-width="1.6" filter="url(#box-shadow)"/>
+  <path d="M 64 1131 Q 64 1124 71 1124 L 313 1124 Q 320 1124 320 1131 L 320 1164 L 64 1164 Z" fill="#ccfbf1"/>
+  <text x="192" y="1139" text-anchor="middle" fill="#475569" font-size="10.2" font-style="italic">&lt;&lt;static / Factory&gt;&gt;</text>
+  <text x="192" y="1156" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">EmployeeFactory</text>
+  <line x1="64" y1="1164" x2="320" y2="1164" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="75" y="1179" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+CreateEmployee(type, data)$: Employee</text>
+  <text x="75" y="1195" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">-Validate(data)$: void</text>
+</g>
+<g id="cls-IEmployeeService">
+  <rect x="344" y="1124" width="279" height="132" rx="7" fill="#ffffff" stroke="#0d9488" stroke-width="1.6" filter="url(#box-shadow)"/>
+  <path d="M 344 1131 Q 344 1124 351 1124 L 616 1124 Q 623 1124 623 1131 L 623 1164 L 344 1164 Z" fill="#ccfbf1"/>
+  <text x="483" y="1139" text-anchor="middle" fill="#475569" font-size="10.2" font-style="italic">&lt;&lt;interface&gt;&gt;</text>
+  <text x="483" y="1156" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">IEmployeeService</text>
+  <line x1="344" y1="1164" x2="623" y2="1164" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="355" y="1179" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+Add(Employee): void</text>
+  <text x="355" y="1195" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+Update(Employee): bool</text>
+  <text x="355" y="1211" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+Deactivate(string): bool</text>
+  <text x="355" y="1227" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+GetById(string): Employee?</text>
+  <text x="355" y="1243" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+SearchByName(string): IReadOnlyCollection</text>
+</g>
+<g id="cls-IDepartmentService">
+  <rect x="647" y="1124" width="309" height="116" rx="7" fill="#ffffff" stroke="#0d9488" stroke-width="1.6" filter="url(#box-shadow)"/>
+  <path d="M 647 1131 Q 647 1124 654 1124 L 949 1124 Q 956 1124 956 1131 L 956 1164 L 647 1164 Z" fill="#ccfbf1"/>
+  <text x="801" y="1139" text-anchor="middle" fill="#475569" font-size="10.2" font-style="italic">&lt;&lt;interface&gt;&gt;</text>
+  <text x="801" y="1156" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">IDepartmentService</text>
+  <line x1="647" y1="1164" x2="956" y2="1164" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="658" y="1179" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+Add(Department): void</text>
+  <text x="658" y="1195" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+AddEmployee(string, Employee): bool</text>
+  <text x="658" y="1211" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+AssignManager(string, Manager): bool</text>
+  <text x="658" y="1227" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+TransferEmployee(string, string, string): bool</text>
+</g>
+<g id="cls-IContractService">
+  <rect x="980" y="1124" width="172" height="100" rx="7" fill="#ffffff" stroke="#0d9488" stroke-width="1.6" filter="url(#box-shadow)"/>
+  <path d="M 980 1131 Q 980 1124 987 1124 L 1145 1124 Q 1152 1124 1152 1131 L 1152 1164 L 980 1164 Z" fill="#ccfbf1"/>
+  <text x="1066" y="1139" text-anchor="middle" fill="#475569" font-size="10.2" font-style="italic">&lt;&lt;interface&gt;&gt;</text>
+  <text x="1066" y="1156" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">IContractService</text>
+  <line x1="980" y1="1164" x2="1152" y2="1164" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="991" y="1179" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+Add(Contract): void</text>
+  <text x="991" y="1195" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+Renew(string): bool</text>
+  <text x="991" y="1211" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+Terminate(string): bool</text>
+</g>
+<g id="cls-IPayrollService">
+  <rect x="1176" y="1124" width="303" height="148" rx="7" fill="#ffffff" stroke="#0d9488" stroke-width="1.6" filter="url(#box-shadow)"/>
+  <path d="M 1176 1131 Q 1176 1124 1183 1124 L 1472 1124 Q 1479 1124 1479 1131 L 1479 1164 L 1176 1164 Z" fill="#ccfbf1"/>
+  <text x="1327" y="1139" text-anchor="middle" fill="#475569" font-size="10.2" font-style="italic">&lt;&lt;interface&gt;&gt;</text>
+  <text x="1327" y="1156" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">IPayrollService</text>
+  <line x1="1176" y1="1164" x2="1479" y2="1164" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="1187" y="1179" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+LogAttendance(...): AttendanceRecord</text>
+  <text x="1187" y="1195" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+SubmitLeaveRequest(...): LeaveRequest</text>
+  <text x="1187" y="1211" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+ReviewLeaveRequest(...): void</text>
+  <text x="1187" y="1227" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+GenerateMonthlyPayroll(string): PayrollReport</text>
+  <text x="1187" y="1243" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+LockPayroll(string): void</text>
+  <text x="1187" y="1259" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+ExportPayslip(string, string): string</text>
+</g>
+<g id="cls-EmployeeService">
+  <rect x="344" y="1328" width="279" height="180" rx="7" fill="#ffffff" stroke="#0d9488" stroke-width="1.6" filter="url(#box-shadow)"/>
+  <path d="M 344 1335 Q 344 1328 351 1328 L 616 1328 Q 623 1328 623 1335 L 623 1368 L 344 1368 Z" fill="#ccfbf1"/>
+  <text x="483" y="1343" text-anchor="middle" fill="#475569" font-size="10.2" font-style="italic">&lt;&lt;service&gt;&gt;</text>
+  <text x="483" y="1360" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">EmployeeService</text>
+  <line x1="344" y1="1368" x2="623" y2="1368" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="355" y="1383" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+Add(Employee)</text>
+  <text x="355" y="1399" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+Update(Employee)</text>
+  <text x="355" y="1415" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+Remove(string)</text>
+  <text x="355" y="1431" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+Deactivate(string)</text>
+  <text x="355" y="1447" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+GetById(string)</text>
+  <text x="355" y="1463" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+GetAll()</text>
+  <text x="355" y="1479" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+SearchByName(string)</text>
+  <text x="355" y="1495" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+GetByDepartment(string)</text>
+</g>
+<g id="cls-DepartmentService">
+  <rect x="647" y="1328" width="309" height="180" rx="7" fill="#ffffff" stroke="#0d9488" stroke-width="1.6" filter="url(#box-shadow)"/>
+  <path d="M 647 1335 Q 647 1328 654 1328 L 949 1328 Q 956 1328 956 1335 L 956 1368 L 647 1368 Z" fill="#ccfbf1"/>
+  <text x="801" y="1343" text-anchor="middle" fill="#475569" font-size="10.2" font-style="italic">&lt;&lt;service&gt;&gt;</text>
+  <text x="801" y="1360" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">DepartmentService</text>
+  <line x1="647" y1="1368" x2="956" y2="1368" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="658" y="1383" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+Add(Department)</text>
+  <text x="658" y="1399" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+Remove(string)</text>
+  <text x="658" y="1415" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+GetById(string)</text>
+  <text x="658" y="1431" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+GetAll()</text>
+  <text x="658" y="1447" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+AddEmployee(string, Employee)</text>
+  <text x="658" y="1463" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+RemoveEmployee(string, string)</text>
+  <text x="658" y="1479" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+AssignManager(string, Manager)</text>
+  <text x="658" y="1495" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+TransferEmployee(string, string, string)</text>
+</g>
+<g id="cls-ContractService">
+  <rect x="980" y="1328" width="172" height="148" rx="7" fill="#ffffff" stroke="#0d9488" stroke-width="1.6" filter="url(#box-shadow)"/>
+  <path d="M 980 1335 Q 980 1328 987 1328 L 1145 1328 Q 1152 1328 1152 1335 L 1152 1368 L 980 1368 Z" fill="#ccfbf1"/>
+  <text x="1066" y="1343" text-anchor="middle" fill="#475569" font-size="10.2" font-style="italic">&lt;&lt;service&gt;&gt;</text>
+  <text x="1066" y="1360" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">ContractService</text>
+  <line x1="980" y1="1368" x2="1152" y2="1368" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="991" y="1383" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+Add(Contract)</text>
+  <text x="991" y="1399" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+Remove(string)</text>
+  <text x="991" y="1415" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+GetById(string)</text>
+  <text x="991" y="1431" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+GetAll()</text>
+  <text x="991" y="1447" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+Renew(string)</text>
+  <text x="991" y="1463" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+Terminate(string)</text>
+</g>
+<g id="cls-PayrollService">
+  <rect x="1176" y="1328" width="303" height="180" rx="7" fill="#ffffff" stroke="#0d9488" stroke-width="1.6" filter="url(#box-shadow)"/>
+  <path d="M 1176 1335 Q 1176 1328 1183 1328 L 1472 1328 Q 1479 1328 1479 1335 L 1479 1368 L 1176 1368 Z" fill="#ccfbf1"/>
+  <text x="1327" y="1343" text-anchor="middle" fill="#475569" font-size="10.2" font-style="italic">&lt;&lt;service&gt;&gt;</text>
+  <text x="1327" y="1360" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">PayrollService</text>
+  <line x1="1176" y1="1368" x2="1479" y2="1368" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="1187" y="1383" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+LogAttendance(...)</text>
+  <text x="1187" y="1399" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+SubmitLeaveRequest(...)</text>
+  <text x="1187" y="1415" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+ReviewLeaveRequest(...)</text>
+  <text x="1187" y="1431" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+GetAttendances(string, string)</text>
+  <text x="1187" y="1447" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+GetLeaveRequests(string)</text>
+  <text x="1187" y="1463" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+GenerateMonthlyPayroll(string)</text>
+  <text x="1187" y="1479" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+LockPayroll(string)</text>
+  <text x="1187" y="1495" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+ExportPayslip(string, string)</text>
+</g>
+<g id="cls-AppConfig">
+  <rect x="1607" y="1124" width="208" height="208" rx="7" fill="#ffffff" stroke="#d97706" stroke-width="1.6" filter="url(#box-shadow)"/>
+  <path d="M 1607 1131 Q 1607 1124 1614 1124 L 1808 1124 Q 1815 1124 1815 1131 L 1815 1164 L 1607 1164 Z" fill="#fef3c7"/>
+  <text x="1711" y="1139" text-anchor="middle" fill="#475569" font-size="10.2" font-style="italic">&lt;&lt;Singleton&gt;&gt;</text>
+  <text x="1711" y="1156" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">AppConfig</text>
+  <line x1="1607" y1="1164" x2="1815" y2="1164" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="1618" y="1179" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+AppConfig Instance$</text>
+  <text x="1618" y="1195" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+decimal InsuranceRate</text>
+  <text x="1618" y="1211" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+double MaxOvertimeHoursPerDay</text>
+  <text x="1618" y="1227" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+int MaxAnnualPaidLeaveDays</text>
+  <text x="1618" y="1243" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+decimal ContractTaxRate</text>
+  <text x="1618" y="1259" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+decimal LatePenaltyAmount</text>
+  <text x="1618" y="1275" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+int StandardWorkingDays</text>
+  <line x1="1607" y1="1288" x2="1815" y2="1288" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="1618" y="1303" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+LoadConfig(): void</text>
+  <text x="1618" y="1319" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+SaveConfig(): void</text>
+</g>
+<g id="cls-DataContext">
+  <rect x="1845" y="1124" width="238" height="208" rx="7" fill="#ffffff" stroke="#d97706" stroke-width="1.6" filter="url(#box-shadow)"/>
+  <path d="M 1845 1131 Q 1845 1124 1852 1124 L 2076 1124 Q 2083 1124 2083 1131 L 2083 1164 L 1845 1164 Z" fill="#fef3c7"/>
+  <text x="1964" y="1139" text-anchor="middle" fill="#475569" font-size="10.2" font-style="italic">&lt;&lt;Singleton&gt;&gt;</text>
+  <text x="1964" y="1156" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">DataContext</text>
+  <line x1="1845" y1="1164" x2="2083" y2="1164" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="1856" y="1179" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+DataContext Instance$</text>
+  <text x="1856" y="1195" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+List&lt;Employee&gt; Employees</text>
+  <text x="1856" y="1211" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+List&lt;Department&gt; Departments</text>
+  <text x="1856" y="1227" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+List&lt;Contract&gt; Contracts</text>
+  <text x="1856" y="1243" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+List&lt;AttendanceRecord&gt; Attendances</text>
+  <text x="1856" y="1259" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+List&lt;LeaveRequest&gt; LeaveRequests</text>
+  <text x="1856" y="1275" fill="#1e293b" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+List&lt;PayrollReport&gt; PayrollReports</text>
+  <line x1="1845" y1="1288" x2="2083" y2="1288" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="1856" y="1303" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+SaveHRData(): void</text>
+  <text x="1856" y="1319" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+SavePayrollData(): void</text>
+</g>
+<g id="cls-InvalidEmployeeDataException">
+  <rect x="1749" y="1378" width="248" height="40" rx="7" fill="#ffffff" stroke="#dc2626" stroke-width="1.6" filter="url(#box-shadow)"/>
+  <path d="M 1749 1385 Q 1749 1378 1756 1378 L 1990 1378 Q 1997 1378 1997 1385 L 1997 1418 L 1749 1418 Z" fill="#fee2e2"/>
+  <text x="1873" y="1393" text-anchor="middle" fill="#475569" font-size="10.2" font-style="italic">&lt;&lt;exception&gt;&gt;</text>
+  <text x="1873" y="1410" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">InvalidEmployeeDataException</text>
+</g>
+<g id="cls-AttendanceViolationException">
+  <rect x="1749" y="1442" width="248" height="40" rx="7" fill="#ffffff" stroke="#dc2626" stroke-width="1.6" filter="url(#box-shadow)"/>
+  <path d="M 1749 1449 Q 1749 1442 1756 1442 L 1990 1442 Q 1997 1442 1997 1449 L 1997 1482 L 1749 1482 Z" fill="#fee2e2"/>
+  <text x="1873" y="1457" text-anchor="middle" fill="#475569" font-size="10.2" font-style="italic">&lt;&lt;exception&gt;&gt;</text>
+  <text x="1873" y="1474" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">AttendanceViolationException</text>
+</g>
+<g id="cls-PayrollLockedException">
+  <rect x="1749" y="1506" width="248" height="40" rx="7" fill="#ffffff" stroke="#dc2626" stroke-width="1.6" filter="url(#box-shadow)"/>
+  <path d="M 1749 1513 Q 1749 1506 1756 1506 L 1990 1506 Q 1997 1506 1997 1513 L 1997 1546 L 1749 1546 Z" fill="#fee2e2"/>
+  <text x="1873" y="1521" text-anchor="middle" fill="#475569" font-size="10.2" font-style="italic">&lt;&lt;exception&gt;&gt;</text>
+  <text x="1873" y="1538" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">PayrollLockedException</text>
+</g>
+<g id="cls-ISalaryStrategy">
+  <rect x="2269" y="1144" width="547" height="68" rx="7" fill="#ffffff" stroke="#9333ea" stroke-width="1.6" filter="url(#box-shadow)"/>
+  <path d="M 2269 1151 Q 2269 1144 2276 1144 L 2809 1144 Q 2816 1144 2816 1151 L 2816 1184 L 2269 1184 Z" fill="#f3e8ff"/>
+  <text x="2542" y="1159" text-anchor="middle" fill="#475569" font-size="10.2" font-style="italic">&lt;&lt;interface&gt;&gt;</text>
+  <text x="2542" y="1176" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">ISalaryStrategy</text>
+  <line x1="2269" y1="1184" x2="2816" y2="1184" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="2280" y="1199" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+CalculateSalary(Employee, List&lt;AttendanceRecord&gt;, List&lt;LeaveRequest&gt;, string): Payslip</text>
+</g>
+<g id="cls-FullTimeSalaryStrategy">
+  <rect x="2209" y="1284" width="208" height="56" rx="7" fill="#ffffff" stroke="#9333ea" stroke-width="1.6" filter="url(#box-shadow)"/>
+  <path d="M 2209 1291 Q 2209 1284 2216 1284 L 2410 1284 Q 2417 1284 2417 1291 L 2417 1312 L 2209 1312 Z" fill="#f3e8ff"/>
+  <text x="2313" y="1303" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">FullTimeSalaryStrategy</text>
+  <line x1="2209" y1="1312" x2="2417" y2="1312" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="2220" y="1327" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+CalculateSalary(...): Payslip</text>
+</g>
+<g id="cls-PartTimeSalaryStrategy">
+  <rect x="2439" y="1284" width="208" height="56" rx="7" fill="#ffffff" stroke="#9333ea" stroke-width="1.6" filter="url(#box-shadow)"/>
+  <path d="M 2439 1291 Q 2439 1284 2446 1284 L 2640 1284 Q 2647 1284 2647 1291 L 2647 1312 L 2439 1312 Z" fill="#f3e8ff"/>
+  <text x="2543" y="1303" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">PartTimeSalaryStrategy</text>
+  <line x1="2439" y1="1312" x2="2647" y2="1312" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="2450" y="1327" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+CalculateSalary(...): Payslip</text>
+</g>
+<g id="cls-ContractSalaryStrategy">
+  <rect x="2669" y="1284" width="208" height="56" rx="7" fill="#ffffff" stroke="#9333ea" stroke-width="1.6" filter="url(#box-shadow)"/>
+  <path d="M 2669 1291 Q 2669 1284 2676 1284 L 2870 1284 Q 2877 1284 2877 1291 L 2877 1312 L 2669 1312 Z" fill="#f3e8ff"/>
+  <text x="2773" y="1303" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">ContractSalaryStrategy</text>
+  <line x1="2669" y1="1312" x2="2877" y2="1312" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="2680" y="1327" fill="#0f172a" font-family="Consolas, 'Courier New', monospace" font-size="10.3">+CalculateSalary(...): Payslip</text>
+</g>
+  <g><rect x="702" y="428" width="24" height="18" rx="4" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/><text x="714" y="440.5" text-anchor="middle" fill="#1d4ed8" font-size="10" font-weight="600">1</text></g>
+  <g><rect x="485" y="428" width="24" height="18" rx="4" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/><text x="497" y="440.5" text-anchor="middle" fill="#1d4ed8" font-size="10" font-weight="600">*</text></g>
+  <g><rect x="565" y="428" width="81" height="18" rx="4" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/><text x="605" y="440.5" text-anchor="middle" fill="#1d4ed8" font-size="10" font-weight="600">Aggregation</text></g>
+  <g><rect x="834" y="540" width="24" height="18" rx="4" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/><text x="846" y="552.5" text-anchor="middle" fill="#1d4ed8" font-size="10" font-weight="600">1</text></g>
+  <g><rect x="280" y="813" width="37" height="18" rx="4" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/><text x="298" y="825.5" text-anchor="middle" fill="#1d4ed8" font-size="10" font-weight="600">0..1</text></g>
+  <g><rect x="720" y="747" width="68" height="18" rx="4" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/><text x="754" y="759.5" text-anchor="middle" fill="#1d4ed8" font-size="10" font-weight="600">ManagerId</text></g>
+  <g><rect x="590" y="727" width="24" height="18" rx="4" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/><text x="602" y="739.5" text-anchor="middle" fill="#1d4ed8" font-size="10" font-weight="600">1</text></g>
+  <g><rect x="590" y="763" width="37" height="18" rx="4" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/><text x="608" y="775.5" text-anchor="middle" fill="#1d4ed8" font-size="10" font-weight="600">0..1</text></g>
+  <g><rect x="1745" y="251" width="37" height="18" rx="4" fill="#ffffff" stroke="#c7d2fe" stroke-width="1"/><text x="1763" y="263.5" text-anchor="middle" fill="#4338ca" font-size="10" font-weight="600">Enum</text></g>
+  <g><rect x="1524" y="553" width="24" height="18" rx="4" fill="#ffffff" stroke="#c7d2fe" stroke-width="1"/><text x="1536" y="565.5" text-anchor="middle" fill="#4338ca" font-size="10" font-weight="600">1</text></g>
+  <g><rect x="1588" y="553" width="24" height="18" rx="4" fill="#ffffff" stroke="#c7d2fe" stroke-width="1"/><text x="1600" y="565.5" text-anchor="middle" fill="#4338ca" font-size="10" font-weight="600">*</text></g>
+  <g><rect x="1528" y="583" width="81" height="18" rx="4" fill="#ffffff" stroke="#c7d2fe" stroke-width="1"/><text x="1568" y="595.5" text-anchor="middle" fill="#4338ca" font-size="10" font-weight="600">Composition</text></g>
+  <g><rect x="463" y="327" width="24" height="18" rx="4" fill="#ffffff" stroke="#bae6fd" stroke-width="1"/><text x="475" y="339.5" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="600">1</text></g>
+  <g><rect x="1443" y="163" width="24" height="18" rx="4" fill="#ffffff" stroke="#bae6fd" stroke-width="1"/><text x="1455" y="175.5" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="600">*</text></g>
+  <g><rect x="1658" y="163" width="24" height="18" rx="4" fill="#ffffff" stroke="#bae6fd" stroke-width="1"/><text x="1670" y="175.5" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="600">*</text></g>
+  <g><rect x="1704" y="461" width="24" height="18" rx="4" fill="#ffffff" stroke="#bae6fd" stroke-width="1"/><text x="1716" y="473.5" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="600">*</text></g>
+  <g><rect x="1033" y="251" width="75" height="18" rx="4" fill="#ffffff" stroke="#bae6fd" stroke-width="1"/><text x="1070" y="263.5" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="600">EmployeeId</text></g>
+  <g><rect x="1648" y="1009" width="131" height="18" rx="4" fill="#ffffff" stroke="#99f6e4" stroke-width="1"/><text x="1713" y="1021.5" text-anchor="middle" fill="#0f766e" font-size="10" font-weight="600">đọc/ghi DataContext</text></g>
+  <g><rect x="256" y="1591" width="62" height="18" rx="4" fill="#ffffff" stroke="#fecaca" stroke-width="1"/><text x="287" y="1603.5" text-anchor="middle" fill="#b91c1c" font-size="10" font-weight="600">ném BR01</text></g>
+  <g><rect x="1605" y="1440" width="37" height="18" rx="4" fill="#ffffff" stroke="#fecaca" stroke-width="1"/><text x="1623" y="1452.5" text-anchor="middle" fill="#b91c1c" font-size="10" font-weight="600">BR03</text></g>
+  <g><rect x="1592" y="1504" width="62" height="18" rx="4" fill="#ffffff" stroke="#fecaca" stroke-width="1"/><text x="1623" y="1516.5" text-anchor="middle" fill="#b91c1c" font-size="10" font-weight="600">ném BR08</text></g>
+  <g><rect x="1780" y="1613" width="131" height="18" rx="4" fill="#ffffff" stroke="#e9d5ff" stroke-width="1"/><text x="1845" y="1625.5" text-anchor="middle" fill="#7e22ce" font-size="10" font-weight="600">chọn Strategy (OCP)</text></g>
+  <g><rect x="1841" y="1037" width="238" height="18" rx="4" fill="#ffffff" stroke="#fde68a" stroke-width="1"/><text x="1960" y="1049.5" text-anchor="middle" fill="#b45309" font-size="10" font-weight="600">đọc tham số (BH 10.5%, thuế 10%, OT)</text></g>
+  <rect x="40" y="1646" width="2867" height="48" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="64" y="1674" fill="#0f172a" font-size="12" font-weight="700">Chú giải quan hệ UML:</text>
+  <polyline points="230,1670 284,1670" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m-inherit)"/>
+  <text x="294" y="1674" fill="#334155" font-size="11.5" font-weight="600">Kế thừa (Generalization)</text>
+  <polyline points="491,1670 545,1670" fill="none" stroke="#0f766e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5,4" marker-end="url(#m-inherit-teal)"/>
+  <text x="555" y="1674" fill="#334155" font-size="11.5" font-weight="600">Cài đặt Interface (Realization)</text>
+  <polyline points="797,1670 851,1670" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#m-agg)"/>
+  <text x="861" y="1674" fill="#334155" font-size="11.5" font-weight="600">Aggregation (o--)</text>
+  <polyline points="1012,1670 1066,1670" fill="none" stroke="#4f46e5" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#m-comp)" marker-end="url(#m-arrow-indigo)"/>
+  <text x="1076" y="1674" fill="#334155" font-size="11.5" font-weight="600">Composition (*--)</text>
+  <polyline points="1227,1670 1281,1670" fill="none" stroke="#0284c7" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#m-arrow-sky)"/>
+  <text x="1291" y="1674" fill="#334155" font-size="11.5" font-weight="600">Association (--&gt;)</text>
+  <polyline points="1442,1670 1496,1670" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5,4" marker-end="url(#m-arrow-red)"/>
+  <text x="1506" y="1674" fill="#334155" font-size="11.5" font-weight="600">Dependency (..&gt;)</text>
+</svg>

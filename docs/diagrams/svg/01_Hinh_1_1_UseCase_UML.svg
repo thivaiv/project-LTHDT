@@ -1,0 +1,150 @@
+
+<svg viewBox="0 0 1120 556" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+  <defs>
+    <marker id="uc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <filter id="uc-shadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="556" fill="#ffffff"/>
+
+  <!-- SYSTEM BOUNDARY -->
+  <rect x="190" y="16" width="910" height="524" rx="14" fill="#f8fafc" stroke="#334155" stroke-width="1.8"/>
+  <rect x="206" y="26" width="330" height="28" rx="6" fill="#0f172a"/>
+  <text x="371" y="45" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">Hệ Thống Quản Lý HRM Solution (.NET 8.0)</text>
+
+  <!-- LEGEND (Top Right inside boundary) -->
+  <g transform="translate(765, 28)">
+    <line x1="0" y1="12" x2="28" y2="12" stroke="#1e293b" stroke-width="1.6"/>
+    <text x="34" y="16" fill="#334155" font-size="11" font-weight="600">Association</text>
+    <line x1="120" y1="12" x2="150" y2="12" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#uc-arrow)"/>
+    <text x="156" y="16" fill="#334155" font-size="11" font-weight="600">&laquo;include&raquo; phụ thuộc</text>
+  </g>
+
+  <!-- ACTOR 1: HR STAFF -->
+  <g transform="translate(86, 110)">
+    <circle cx="0" cy="-30" r="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+    <line x1="0" y1="-16" x2="0" y2="16" stroke="#1d4ed8" stroke-width="2"/>
+    <line x1="-18" y1="-4" x2="18" y2="-4" stroke="#1d4ed8" stroke-width="2"/>
+    <line x1="0" y1="16" x2="-14" y2="38" stroke="#1d4ed8" stroke-width="2"/>
+    <line x1="0" y1="16" x2="14" y2="38" stroke="#1d4ed8" stroke-width="2"/>
+    <text x="0" y="56" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="700">HR Staff</text>
+    <text x="0" y="71" text-anchor="middle" fill="#64748b" font-size="10.5">(TV1 - Nhân sự)</text>
+  </g>
+
+  <!-- ACTOR 2: MANAGER -->
+  <g transform="translate(86, 275)">
+    <circle cx="0" cy="-30" r="14" fill="#eef2ff" stroke="#4338ca" stroke-width="2"/>
+    <line x1="0" y1="-16" x2="0" y2="16" stroke="#4338ca" stroke-width="2"/>
+    <line x1="-18" y1="-4" x2="18" y2="-4" stroke="#4338ca" stroke-width="2"/>
+    <line x1="0" y1="16" x2="-14" y2="38" stroke="#4338ca" stroke-width="2"/>
+    <line x1="0" y1="16" x2="14" y2="38" stroke="#4338ca" stroke-width="2"/>
+    <text x="0" y="56" text-anchor="middle" fill="#312e81" font-size="13" font-weight="700">Manager</text>
+    <text x="0" y="71" text-anchor="middle" fill="#64748b" font-size="10.5">(Trưởng phòng)</text>
+  </g>
+
+  <!-- ACTOR 3: PAYROLL / ACCOUNTANT -->
+  <g transform="translate(86, 438)">
+    <circle cx="0" cy="-30" r="14" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+    <line x1="0" y1="-16" x2="0" y2="16" stroke="#047857" stroke-width="2"/>
+    <line x1="-18" y1="-4" x2="18" y2="-4" stroke="#047857" stroke-width="2"/>
+    <line x1="0" y1="16" x2="-14" y2="38" stroke="#047857" stroke-width="2"/>
+    <line x1="0" y1="16" x2="14" y2="38" stroke="#047857" stroke-width="2"/>
+    <text x="0" y="56" text-anchor="middle" fill="#065f46" font-size="13" font-weight="700">Payroll /</text>
+    <text x="0" y="71" text-anchor="middle" fill="#065f46" font-size="13" font-weight="700">Accountant</text>
+  </g>
+
+  <!-- LEFT COLUMN ELLIPSES (cx = 425, rx = 155, ry = 35) -->
+  <!-- UC01 -->
+  <ellipse cx="425" cy="96" rx="155" ry="34" fill="#eff6ff" stroke="#2563eb" stroke-width="1.7" filter="url(#uc-shadow)"/>
+  <text x="425" y="92" text-anchor="middle" fill="#1e3a8a" font-size="12.5" font-weight="700">UC01: Quản lý hồ sơ Nhân viên</text>
+  <text x="425" y="109" text-anchor="middle" fill="#475569" font-size="10.5">Factory + Validate BR01</text>
+
+  <!-- UC03 -->
+  <ellipse cx="425" cy="184" rx="155" ry="34" fill="#eff6ff" stroke="#2563eb" stroke-width="1.7" filter="url(#uc-shadow)"/>
+  <text x="425" y="180" text-anchor="middle" fill="#1e3a8a" font-size="12.5" font-weight="700">UC03: Quản lý Hợp đồng lao động</text>
+  <text x="425" y="197" text-anchor="middle" fill="#475569" font-size="10.5">Tạo, Gia hạn, Chấm dứt (BR02)</text>
+
+  <!-- UC02 -->
+  <ellipse cx="425" cy="272" rx="155" ry="34" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.7" filter="url(#uc-shadow)"/>
+  <text x="425" y="268" text-anchor="middle" fill="#312e81" font-size="12.5" font-weight="700">UC02: Phòng ban &amp; Điều chuyển</text>
+  <text x="425" y="285" text-anchor="middle" fill="#475569" font-size="10.5">Tối đa 1 Manager / phòng (BR07)</text>
+
+  <!-- UC06 -->
+  <ellipse cx="425" cy="364" rx="155" ry="34" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.7" filter="url(#uc-shadow)"/>
+  <text x="425" y="360" text-anchor="middle" fill="#312e81" font-size="12.5" font-weight="700">UC06: Nộp &amp; Duyệt đơn nghỉ phép</text>
+  <text x="425" y="377" text-anchor="middle" fill="#475569" font-size="10.5">ANNUAL/SICK/UNPAID • Max 12 ngày (BR04)</text>
+
+  <!-- UC05 -->
+  <ellipse cx="425" cy="456" rx="155" ry="34" fill="#ecfdf5" stroke="#059669" stroke-width="1.7" filter="url(#uc-shadow)"/>
+  <text x="425" y="452" text-anchor="middle" fill="#065f46" font-size="12.5" font-weight="700">UC05: Chấm công &amp; Lịch sử công</text>
+  <text x="425" y="469" text-anchor="middle" fill="#475569" font-size="10.5">CheckOut &gt; In • OT max 4h (BR03)</text>
+
+  <!-- RIGHT COLUMN ELLIPSES (cx = 900, rx = 165, ry = 36) -->
+  <!-- UC04 -->
+  <ellipse cx="900" cy="140" rx="165" ry="36" fill="#f1f5f9" stroke="#334155" stroke-width="1.8" filter="url(#uc-shadow)"/>
+  <text x="900" y="136" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">UC04: Cấu hình &amp; Lưu trữ JSON</text>
+  <text x="900" y="153" text-anchor="middle" fill="#475569" font-size="10.5">Singletons: AppConfig &amp; DataContext</text>
+
+  <!-- UC07 -->
+  <ellipse cx="900" cy="310" rx="165" ry="36" fill="#ecfdf5" stroke="#059669" stroke-width="1.8" filter="url(#uc-shadow)"/>
+  <text x="900" y="306" text-anchor="middle" fill="#065f46" font-size="12.5" font-weight="700">UC07: Tính bảng lương đa hình</text>
+  <text x="900" y="323" text-anchor="middle" fill="#475569" font-size="10.5">ISalaryStrategy • BR05 &amp; BR06</text>
+
+  <!-- UC08 -->
+  <ellipse cx="900" cy="456" rx="165" ry="36" fill="#ecfdf5" stroke="#047857" stroke-width="1.8" filter="url(#uc-shadow)"/>
+  <text x="900" y="452" text-anchor="middle" fill="#065f46" font-size="12.5" font-weight="700">UC08: Khóa sổ &amp; Xuất phiếu lương</text>
+  <text x="900" y="469" text-anchor="middle" fill="#475569" font-size="10.5">DRAFT &rarr; LOCKED (BR08) • PrintReceipt</text>
+
+  <!-- ACTOR ASSOCIATIONS (SOLID LINES) -->
+  <!-- HR Staff -> UC01, UC03, UC02 -->
+  <line x1="112" y1="100" x2="270" y2="96" stroke="#1d4ed8" stroke-width="1.6"/>
+  <line x1="112" y1="112" x2="270" y2="180" stroke="#1d4ed8" stroke-width="1.6"/>
+  <line x1="112" y1="124" x2="276" y2="262" stroke="#1d4ed8" stroke-width="1.6"/>
+
+  <!-- Manager -> UC02, UC06 -->
+  <line x1="112" y1="272" x2="270" y2="272" stroke="#4338ca" stroke-width="1.6"/>
+  <line x1="112" y1="284" x2="272" y2="358" stroke="#4338ca" stroke-width="1.6"/>
+
+  <!-- Payroll/Accountant -> UC05, UC06, and bottom-routed to UC07 & UC08 -->
+  <line x1="114" y1="426" x2="272" y2="372" stroke="#047857" stroke-width="1.6"/>
+  <line x1="114" y1="442" x2="270" y2="456" stroke="#047857" stroke-width="1.6"/>
+  <!-- Bottom highway along y=516 (safely below UC05 bottom=490 and above boundary bottom=540) -->
+  <path d="M 114 456 L 160 516 L 900 516 L 900 492" fill="none" stroke="#047857" stroke-width="1.6"/>
+  <path d="M 702 516 L 702 326 L 737 320" fill="none" stroke="#047857" stroke-width="1.6"/>
+
+  <!-- <<INCLUDE>> DEPENDENCIES (DASHED ARROWS IN CLEAN CHANNEL x=580..735) -->
+  <!-- UC01 -> UC04 -->
+  <line x1="580" y1="96" x2="741" y2="128" stroke="#475569" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#uc-arrow)"/>
+  <text x="658" y="102" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="600">&laquo;include&raquo;</text>
+
+  <!-- UC03 -> UC04 -->
+  <line x1="580" y1="184" x2="740" y2="152" stroke="#475569" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#uc-arrow)"/>
+  <text x="660" y="160" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="600">&laquo;include&raquo;</text>
+
+  <!-- UC05 -> UC04 (routed cleanly at x=622) -->
+  <path d="M 575 444 L 622 444 L 622 172 L 756 164" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#uc-arrow)"/>
+  <rect x="594" y="216" width="56" height="16" rx="4" fill="#f8fafc"/>
+  <text x="622" y="228" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="600">&laquo;include&raquo;</text>
+
+  <!-- UC07 -> UC04 (đọc AppConfig) -->
+  <line x1="900" y1="274" x2="900" y2="178" stroke="#475569" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#uc-arrow)"/>
+  <rect x="852" y="216" width="96" height="16" rx="4" fill="#f8fafc"/>
+  <text x="900" y="228" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="600">&laquo;include&raquo; Config</text>
+
+  <!-- UC07 -> UC06 & UC05 -->
+  <line x1="744" y1="324" x2="579" y2="358" stroke="#475569" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#uc-arrow)"/>
+  <text x="676" y="349" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="600">&laquo;include&raquo;</text>
+
+  <path d="M 756 332 L 664 388 L 664 462 L 582 462" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#uc-arrow)"/>
+  <rect x="636" y="410" width="56" height="16" rx="4" fill="#f8fafc"/>
+  <text x="664" y="422" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="600">&laquo;include&raquo;</text>
+
+  <!-- UC08 -> UC07 -->
+  <line x1="900" y1="420" x2="900" y2="348" stroke="#475569" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#uc-arrow)"/>
+  <rect x="866" y="375" width="68" height="16" rx="4" fill="#f8fafc"/>
+  <text x="900" y="387" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="600">&laquo;include&raquo;</text>
+</svg>
