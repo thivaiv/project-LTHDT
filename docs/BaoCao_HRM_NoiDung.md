@@ -9,14 +9,14 @@
 
 Trong bối cảnh vận hành doanh nghiệp hiện đại, công tác quản lý hồ sơ nhân sự, cơ cấu phòng ban, hợp đồng lao động, chấm công hàng ngày và tính toán tiền lương hàng tháng đóng vai trò xương sống giúp bộ máy tổ chức hoạt động ổn định và minh bạch. Tuy nhiên, nếu chỉ xử lý thủ công bằng các bảng tính Excel rời rạc, bộ phận Nhân sự (HR) và Kế toán (Payroll) rất dễ gặp tình trạng dữ liệu phân tán, sai lệch công thức giữa các loại hình hợp đồng hoặc ko kiểm soát chặt đc việc chỉnh sửa dữ liệu sau khi đã chốt bảng lương.
 
-Xuất phát từ bài toán thực tế đó và bám sát yêu cầu đồ án cuối kỳ môn Lập trình Hướng đối tượng (OOP), nhóm thực hiện xây dựng ứng dụng **HRM Solution** trên nền tảng **C# / .NET 8.0**. Đồ án tập trung vận dụng bài bản 4 tính chất cốt lõi của OOP (Đóng gói, Kế thừa, Đa hình, Trừu tượng), kết hợp kiến trúc phân tầng 3 lớp, các nguyên lý SOLID và 3 Design Patterns (`Singleton`, `Factory`, `Strategy`) nhằm tạo ra 1 hệ thống rõ ràng, dễ mở rộng và dễ kiểm thử tự động. Toàn bộ mã nguồn đc quản lý tập trung trên GitHub, đóng gói chạy độc lập dạng single-file `.exe` cùng bộ 20 ca kiểm thử tự động xUnit đạt tỷ lệ pass tuyệt đối.
+Xuất phát từ bài toán thực tế đó và bám sát yêu cầu đồ án cuối kỳ môn Lập trình Hướng đối tượng (OOP), nhóm thực hiện xây dựng ứng dụng **HRM Solution** trên nền tảng **C# / .NET 8.0**. Đồ án tập trung vận dụng bài bản 4 tính chất cốt lõi của OOP (Đóng gói, Kế thừa, Đa hình, Trừu tượng), kết hợp kiến trúc phân tầng 3 lớp, các nguyên lý SOLID và 3 Design Patterns (`Singleton`, `Factory`, `Strategy`) nhằm tạo ra 1 hệ thống rõ ràng, dễ mở rộng và dễ kiểm thử tự động. Toàn bộ mã nguồn đc quản lý tập trung trên GitHub, đóng gói chạy độc lập dạng single-file `.exe` cùng bộ 26 ca kiểm thử tự động xUnit đạt tỷ lệ pass tuyệt đối.
 
 Nhóm gồm 2 thành viên phối hợp phát triển song song dựa trên các Interface thống nhất, đc phân chia trách nhiệm cụ thể như **Bảng 1.0**:
 
 | Thành viên | Phân hệ phụ trách | Nhóm Use Case | Thành phần mã nguồn chính | Bộ kiểm thử |
 | :--- | :--- | :--- | :--- | :--- |
 | **Thành viên 1 (TV1)** | Quản lý Nhân sự, Phòng ban & Hợp đồng (HR) | `UC01` – `UC03` | `Person`, `Employee`, `FullTimeEmployee`, `PartTimeEmployee`, `ContractEmployee`, `Manager`, `Department`, `Contract`, `InvalidEmployeeDataException`, `EmployeeFactory`, `EmployeeService`, `DepartmentService`, `ContractService`, `HRMenu` | `EmployeeServiceTests` (`TC01` – `TC10`) |
-| **Thành viên 2 (TV2)** | Cấu hình, Lưu trữ JSON, Chấm công, Nghỉ phép & Tính lương (Payroll) | `UC04` – `UC08` | `AppConfig`, `DataContext`, `Shift`, `AttendanceRecord`, `LeaveRequest`, `LeaveStatus`, `Payslip`, `PayrollReport`, `AttendanceViolationException`, `PayrollLockedException`, `ISalaryStrategy` (3 chiến lược), `PayrollService`, `PayrollMenu`, `Program.cs` | `PayrollServiceTests` (`TC11` – `TC20`) |
+| **Thành viên 2 (TV2)** | Cấu hình, Lưu trữ JSON, Cổng tự phục vụ Nhân viên, Chấm công, Nghỉ phép & Tính lương (Payroll) | `UC04` – `UC08` | `AppConfig`, `DataContext`, `Shift`, `AttendanceRecord`, `LeaveRequest`, `LeaveStatus`, `Payslip`, `PayrollReport`, `AttendanceViolationException`, `PayrollLockedException`, `ISalaryStrategy` (3 chiến lược), `SwipeImportResult`, `PayrollService`, `EmployeeMenu`, `PayrollMenu`, `Program.cs` | `PayrollServiceTests` (`TC11` – `TC26`) |
 
 **Bảng 1.0:** Phân công nhiệm vụ và phạm vi mã nguồn giữa 2 thành viên trong nhóm.
 
@@ -43,11 +43,11 @@ Nhóm gồm 2 thành viên phối hợp phát triển song song dựa trên các
 1. **Mô hình hóa chuẩn OOP:** Thiết kế hệ thống thực thể (`Entities`) rõ ràng, tận dụng tối đa Đóng gói, Kế thừa, Đa hình và Trừu tượng hóa; bảo đảm tính toàn vẹn dữ liệu ngay trong từng lớp miền nghiệp vụ.
 2. **Kiến trúc phân tầng và áp dụng Design Patterns:** Tổ chức mã nguồn theo kiến trúc 3 tầng (**UI** -> **Business Logic / Patterns** -> **Domain Entities / Data & Config**), áp dụng thành thạo 3 mẫu thiết kế `Singleton`, `Factory` và `Strategy` cùng các nguyên lý SOLID (đặc biệt là **SRP**, **OCP**, **LSP**, **DIP**).
 3. **Lưu trữ bền vững ko phụ thuộc hệ quản trị CSDL nặng:** Sử dụng `System.Text.Json` (hỗ trợ đa hình kiểu với `[JsonPolymorphic]`) để đọc/ghi đồng bộ cấu hình và 6 tập dữ liệu tại thư mục tương đối `./Data/*.json`, kèm cơ chế tự tạo dữ liệu mẫu ở lần chạy đầu tiên.
-4. **Đảm bảo chất lượng bằng kiểm thử tự động & đóng gói hoàn chỉnh:** Viết 20 ca kiểm thử tự động bằng **xUnit 2.9.3** phủ kín 2 phân hệ và toàn bộ ngoại lệ nghiệp vụ, đồng thời đóng gói thành file thực thi đơn `publish/HRM.ConsoleApp.exe` chạy độc lập trên Windows mà ko cần cài đặt trước .NET SDK.
+4. **Đảm bảo chất lượng bằng kiểm thử tự động & đóng gói hoàn chỉnh:** Viết 26 ca kiểm thử tự động bằng **xUnit 2.9.3** phủ kín các phân hệ (bao gồm luồng tự quét thẻ `CheckIn`/`CheckOut` và import CSV máy chấm công) cùng toàn bộ ngoại lệ nghiệp vụ, đồng thời đóng gói thành file thực thi đơn `publish/HRM.ConsoleApp.exe` chạy độc lập trên Windows mà ko cần cài đặt trước .NET SDK.
 
 #### 1.1.3. Phạm vi hệ thống
 
-- **Về chức năng:** Hệ thống tích hợp trọn vẹn 8 nhóm Use Case (`UC01` – `UC08`) trong 1 ứng dụng Console hợp nhất tại `Program.cs`, gồm phân hệ Nhân sự (quản lý nhân viên, phòng ban, bổ nhiệm quản lý, điều chuyển, hợp đồng) và phân hệ Tiền lương (cấu hình, chấm công, nộp/duyệt đơn nghỉ phép, tính bảng lương đa hình, khóa sổ và xuất phiếu lương).
+- **Về chức năng:** Hệ thống tích hợp trọn vẹn 8 nhóm Use Case (`UC01` – `UC08`) trong 1 ứng dụng Console hợp nhất tại `Program.cs` với 3 giao diện theo vai trò: phân hệ Nhân sự (`HRMenu`: quản lý nhân viên, phòng ban, bổ nhiệm quản lý, điều chuyển, hợp đồng), Cổng Nhân viên (`EmployeeMenu`: tự quét thẻ Check-in/Check-out, xem lịch sử công, nộp và theo dõi đơn nghỉ phép) và phân hệ Tiền lương (`PayrollMenu`: đồng bộ dữ liệu máy chấm công `swipe_logs.csv`, duyệt đơn nghỉ phép, tính bảng lương đa hình, khóa sổ và xuất phiếu lương).
 - **Về quy tắc nghiệp vụ:** Đáp ứng đầy đủ 8 quy tắc nghiệp vụ cốt lõi (`BR01` – `BR08`), kiểm soát bằng 3 Custom Exceptions chuyên biệt và các tham số động đọc từ `./Data/config.json`.
 - **Về giới hạn kỹ thuật:** Đồ án tập trung vào thiết kế hướng đối tượng, kiến trúc phần mềm và độ tin cậy của tầng nghiệp vụ nên sử dụng giao diện dòng lệnh Console (hỗ trợ tiếng Việt UTF-8 đầy đủ) và lưu trữ JSON cục bộ thay cho giao diện Web/Desktop hay SQL Server. Nhờ tách bạch tầng UI khỏi Interface nghiệp vụ, ứng dụng hoàn toàn sẵn sàng thay thế tầng giao diện hoặc cơ sở dữ liệu ở các phiên bản mở rộng sau này.
 
@@ -57,17 +57,18 @@ Nhóm gồm 2 thành viên phối hợp phát triển song song dựa trên các
 
 #### 1.2.1. Danh sách tác nhân (Actors)
 
-Qua khảo sát bài toán quản lý nhân sự và tiền lương, hệ thống xác định 3 tác nhân chính tương tác trực tiếp với ứng dụng, đc tổng hợp ở **Bảng 1.1**:
+Qua khảo sát bài toán quản lý nhân sự và tiền lương, hệ thống xác định 4 tác nhân chính tương tác trực tiếp với ứng dụng qua 3 giao diện phân hệ, đc tổng hợp ở **Bảng 1.1**:
 
 | STT | Tác nhân (Actor) | Vai trò tổ chức | Nhóm chức năng thực hiện | Phân hệ sử dụng |
 | :---: | :--- | :--- | :--- | :--- |
-| 1 | **Chuyên viên Nhân sự (`HR Staff`)** | Quản trị hồ sơ nhân sự và cơ cấu tổ chức | Thêm mới, cập nhật, cho nghỉ việc nhân viên (`UC01`); tạo phòng ban, điều chuyển nhân sự giữa các phòng (`UC02`); tạo, gia hạn và chấm dứt hợp đồng lao động (`UC03`). | `HRMenu` |
-| 2 | **Quản lý / Trưởng phòng (`Manager`)** | Điều hành phòng ban và phê duyệt nhân sự trực thuộc | Theo dõi ds nhân sự trong phòng ban mình phụ trách (`UC02`); xem ds đơn đang chờ (`Pending`) và thực hiện phê duyệt (`Approved`) hoặc từ chối (`Rejected`) đơn xin nghỉ phép (`UC06`). | `HRMenu`, `PayrollMenu` |
-| 3 | **Kế toán / Chuyên viên Tiền lương (`Payroll / Accountant`)** | Quản trị chấm công, nghỉ phép và quyết toán lương | Ghi nhận giờ vào/ra hàng ngày, tra cứu lịch sử công (`UC05`); hỗ trợ nhập đơn xin nghỉ phép (`UC06`); tính bảng lương tháng cho toàn bộ nhân viên đang làm việc (`UC07`); chốt khóa sổ bảng lương (`LOCKED`) và xuất phiếu lương chi tiết (`UC08`). | `PayrollMenu` |
+| 1 | **Chuyên viên Nhân sự (`HR Staff`)** | Quản trị hồ sơ nhân sự và cơ cấu tổ chức | Thêm mới, cập nhật, cho nghỉ việc nhân viên (`UC01`); tạo phòng ban, xem ds phòng ban, điều chuyển nhân sự giữa các phòng (`UC02`); tạo, gia hạn và chấm dứt hợp đồng lao động (`UC03`). | `HRMenu` |
+| 2 | **Nhân viên (`Employee`)** | Người lao động đang hoạt động (`IsActive == true`) | Tự quét thẻ `Check-in` đầu ca và `Check-out` cuối ca, xem lịch sử chấm công cá nhân (`UC05`); tự nộp đơn xin nghỉ phép và theo dõi trạng thái duyệt đơn (`UC06`). | `EmployeeMenu` |
+| 3 | **Quản lý / Trưởng phòng (`Manager`)** | Điều hành phòng ban và phê duyệt nhân sự trực thuộc | Theo dõi ds nhân sự trong phòng ban mình phụ trách (`UC02`); xem ds đơn đang chờ (`Pending`) và thực hiện phê duyệt (`Approved`) hoặc từ chối (`Rejected`) đơn xin nghỉ phép (`UC06`). | `HRMenu`, `PayrollMenu` |
+| 4 | **Kế toán / Chuyên viên Tiền lương (`Payroll / Accountant`)** | Quản trị dữ liệu chấm công và quyết toán lương | Đồng bộ hàng loạt dữ liệu máy chấm công từ file `swipe_logs.csv`, tra cứu lịch sử công (`UC05`); tính bảng lương tháng cho toàn bộ nhân viên đang làm việc (`UC07`); chốt khóa sổ bảng lương (`LOCKED`) và xuất phiếu lương chi tiết (`UC08`). | `PayrollMenu` |
 
 **Bảng 1.1:** Danh sách tác nhân và phạm vi tương tác trong hệ thống HRM Solution.
 
-*(Lưu ý: Hệ thống cấu hình và lưu trữ tập trung `UC04` đóng vai trò tác nhân hệ thống / dịch vụ nền đc kích hoạt tự động bởi các nghiệp vụ của `HR Staff`, `Manager` và `Payroll / Accountant`.)*
+*(Lưu ý: Hệ thống cấu hình và lưu trữ tập trung `UC04` đóng vai trò tác nhân hệ thống / dịch vụ nền đc kích hoạt tự động bởi các nghiệp vụ của `HR Staff`, `Employee`, `Manager` và `Payroll / Accountant`.)*
 
 #### 1.2.2. Quy trình nghiệp vụ khép kín 5 giai đoạn
 
@@ -75,9 +76,9 @@ Toàn bộ vòng đời dữ liệu từ lúc tuyển dụng đến khi quyết 
 
 1. **Giai đoạn 1 — Khởi tạo cấu hình và nạp ngữ cảnh dữ liệu:** Khi khởi chạy `Program.cs`, `AppConfig.Instance` tự động đọc tệp `./Data/config.json` (hoặc sinh tệp mặc định nếu chưa có) để nạp các tham số như tỷ lệ bảo hiểm `10.5%`, trần tăng ca `4.0` giờ/ngày, tối đa `12` ngày phép năm có lương, thuế hợp đồng `10%`, mức phạt đi muộn `50,000` VNĐ và chuẩn `26` ngày công/tháng. Song song đó, `DataContext.Instance` nạp 6 tệp JSON dữ liệu hoặc khởi tạo sẵn 3 phòng ban mẫu (`IT`, `HR`, `ACC`) cùng 4 nhân viên mẫu (`NV-001` đến `NV-004`).
 2. **Giai đoạn 2 — Quản trị hồ sơ nhân sự, phòng ban và hợp đồng:** Chuyên viên Nhân sự sử dụng `HRMenu` để tạo phòng ban mới, tiếp nhận nhân viên qua `EmployeeFactory` (tự động kiểm tra định dạng mã, tuổi >= 18, email và các giá trị tài chính), gắn nhân viên vào phòng ban tương ứng, bổ nhiệm tối đa 1 `Manager` cho mỗi phòng (`BR07`) và theo dõi vòng đời hợp đồng lao động (`Contract`).
-3. **Giai đoạn 3 — Ghi nhận chấm công và xử lý đơn xin nghỉ phép:** Hàng ngày, chuyên viên tiền lương ghi nhận `CheckIn` / `CheckOut` qua `PayrollMenu`. Hệ thống kiểm tra giờ ra phải sau giờ vào (`BR03`), tách tối đa `8.0` giờ công chính, cắt trần giờ làm thêm tối đa `4.0` giờ/ngày và đánh dấu đi muộn nếu `CheckIn > 08:30`. Đồng thời, nhân viên có thể gửi đơn xin nghỉ phép (`ANNUAL`, `SICK`, `UNPAID`) ở trạng thái `Pending` để `Manager` xem xét duyệt hoặc từ chối (`BR04`).
+3. **Giai đoạn 3 — Ghi nhận chấm công và xử lý đơn xin nghỉ phép:** Hàng ngày, nhân viên đang làm việc vào `EmployeeMenu` để tự quét thẻ `CheckIn` đầu ca (lưu bản ghi với `CheckOut = null`) và `CheckOut` cuối ca; ngoài ra kế toán có thể đồng bộ hàng loạt log quét thẻ từ máy chấm công (`./Data/swipe_logs.csv`) qua `PayrollMenu`. Khi có giờ ra, hệ thống kiểm tra `CheckOut > CheckIn` (`BR03`), tách tối đa `8.0` giờ công chính, cắt trần giờ làm thêm tối đa `4.0` giờ/ngày và đánh dấu đi muộn nếu `CheckIn > 08:30`. Đồng thời, nhân viên tự nộp đơn xin nghỉ phép (`ANNUAL`, `SICK`, `UNPAID`) trên `EmployeeMenu` ở trạng thái `Pending` để `Manager` xem xét duyệt hoặc từ chối trên `PayrollMenu` (`BR04`).
 4. **Giai đoạn 4 — Tính toán bảng lương tháng đa hình:** Vào cuối kỳ lương `MM/yyyy`, kế toán chạy chức năng tính bảng lương. Hệ thống lọc toàn bộ nhân viên đang làm việc (`IsActive == true`), tổng hợp dữ liệu chấm công và các đơn nghỉ phép có lương đã duyệt của từng người trong tháng, rồi áp dụng đúng chiến lược `ISalaryStrategy` (`FullTimeSalaryStrategy`, `PartTimeSalaryStrategy` hoặc `ContractSalaryStrategy`) để tạo `Payslip` và gom vào `PayrollReport` ở trạng thái bản nháp (`DRAFT`).
-5. **Giai đoạn 5 — Chốt khóa sổ bảng lương và xuất phiếu lương:** Sau khi đối soát số liệu, kế toán thực hiện thao tác khóa sổ (`LockPayroll`), chuyển trạng thái `PayrollReport` từ `DRAFT` sang `LOCKED` (`BR08`). Kể từ thời điểm này, mọi hành động chấm công bổ sung, duyệt đơn nghỉ phép hoặc tính lại bảng lương trong tháng đã khóa đều bị chặn bởi `PayrollLockedException`. Kế toán đồng thời xuất phiếu lương chi tiết (`PrintReceipt`) gửi từng nhân viên.
+5. **Giai đoạn 5 — Chốt khóa sổ bảng lương và xuất phiếu lương:** Sau khi đối soát số liệu, kế toán thực hiện thao tác khóa sổ (`LockPayroll`), chuyển trạng thái `PayrollReport` từ `DRAFT` sang `LOCKED` (`BR08`). Kể từ thời điểm này, mọi hành động quét thẻ chấm công, import log CSV, nộp/duyệt đơn nghỉ phép hoặc tính lại bảng lương trong tháng đã khóa đều bị chặn bởi `PayrollLockedException`. Kế toán đồng thời xuất phiếu lương chi tiết (`PrintReceipt`) gửi từng nhân viên.
 
 ---
 
@@ -85,7 +86,7 @@ Toàn bộ vòng đời dữ liệu từ lúc tuyển dụng đến khi quyết 
 
 Để trực quan hóa ranh giới hệ thống, sự phân quyền giữa 3 tác nhân và các mối quan hệ phụ thuộc (`«include»`) giữa nhóm nghiệp vụ Nhân sự với nhóm Tiền lương, **Hình 1.1** minh họa biểu đồ Use Case chuẩn UML của toàn hệ thống.
 
-**[Chèn Hình 1.1: Sơ đồ Use Case chuẩn UML (UC01–UC08) — Xuất PNG/SVG từ Slide 4 trong `HRM_Slide_Deck_Pro_17Slides.html`]**
+**[Chèn Hình 1.1: Sơ đồ Use Case chuẩn UML (4 tác nhân, UC01–UC08) — `docs/diagrams/01_Hinh_1_1_UseCase_UML.png`]**
 
 Chi tiết tiền điều kiện, luồng xử lý chính và cơ chế kiểm soát ngoại lệ của từng Use Case đc đặc tả đầy đủ tại **Bảng 1.2**:
 
@@ -95,8 +96,8 @@ Chi tiết tiền điều kiện, luồng xử lý chính và cơ chế kiểm s
 | **UC02** | Quản lý phòng ban & Điều chuyển | `HR Staff`, `Manager` | `HR Staff` tạo phòng ban (`DepartmentId`, `DepartmentName`), gắn nhân viên, bổ nhiệm `Manager` thuộc phòng ban đó hoặc điều chuyển nhân viên từ phòng nguồn sang phòng đích (`TransferEmployee`). | Nếu phòng ban đã có quản lý khác -> ném `InvalidOperationException` (`BR07`). Cập nhật đồng thời `Employee.DepartmentId` và ds phòng, gọi `SaveHRData()`. Phụ trách: `IDepartmentService`. |
 | **UC03** | Quản lý hợp đồng lao động | `HR Staff` | Tạo mới `Contract` (`ContractId`, `Type`, `StartDate`, `EndDate`), gia hạn thêm 1 năm (`Renew()`) hoặc chấm dứt hiệu lực (`Terminate()` chuyển `IsActive = false`). | Trùng mã hợp đồng -> ném `ArgumentException`. Thay đổi trạng thái đc lưu ngay qua `SaveHRData()`. Phụ trách: `IContractService`. |
 | **UC04** | Cấu hình & Lưu trữ JSON | Hệ thống (tự động) | Khi khởi tạo ứng dụng, `AppConfig.Instance` nạp `./Data/config.json`; `DataContext.Instance` nạp 6 file JSON hoặc sinh dữ liệu mẫu. Các Service gọi `SaveHRData()` / `SavePayrollData()` sau mỗi cập nhật. | Đảm bảo 1 thể hiện duy nhất (`Singleton` với `Lazy<T>`), tránh xung đột đọc/ghi tệp giữa phân hệ HR và Payroll. |
-| **UC05** | Ghi nhận chấm công & Lịch sử công | `Payroll / Accountant` | Nhân viên tồn tại và kỳ lương tháng đó chưa khóa sổ. Kế toán nhập `EmployeeId`, ngày, `CheckIn`, `CheckOut`. Hệ thống ghi đè nếu đã chấm ngày đó, tự tính `ActualHours`, `OtHours` và kiểm tra đi muộn. | Tháng đã `LOCKED` -> ném `PayrollLockedException`; `CheckOut <= CheckIn` -> ném `AttendanceViolationException`; `OT > 4h` bị cắt trần về `4.0` (`BR03`). Phụ trách: `IPayrollService`. |
-| **UC06** | Nộp & Duyệt đơn xin nghỉ phép | `HR / Payroll`, `Manager` | Nhân viên tồn tại và tháng nghỉ chưa bị khóa sổ. Người nộp chọn loại nghỉ (`ANNUAL`, `SICK`, `UNPAID`), lý do và khoảng ngày (`EndDate >= StartDate`); đơn tạo ra ở trạng thái `Pending`. `Manager` duyệt danh sách `Pending` và chọn `Approve()` hoặc `Reject()`. | Nếu `EndDate < StartDate` -> ném `ArgumentException`; tháng đã khóa -> ném `PayrollLockedException`. Lưu xuống `leaves.json`. Phụ trách: `IPayrollService`. |
+| **UC05** | Ghi nhận chấm công, Import log & Lịch sử công | `Employee`, `Payroll / Accountant` | Nhân viên đang làm việc (`IsActive == true`) và kỳ lương tháng đó chưa khóa sổ. Nhân viên tự quét thẻ `CheckIn` / `CheckOut` trên `EmployeeMenu`; kế toán có thể đồng bộ hàng loạt log máy chấm công từ `swipe_logs.csv` (`ImportSwipeLogs`, xử lý idempotent) và xem lịch sử công trên `PayrollMenu`. Tầng Service cũng cung cấp `LogAttendance()` cho kịch bản ghi cặp vào/ra trực tiếp. | Tháng đã `LOCKED` -> ném `PayrollLockedException`; nhân viên đã nghỉ việc -> ném `InvalidOperationException`; quét trùng `CheckIn`/`CheckOut`, `CheckOut` khi chưa `CheckIn`, hoặc `CheckOut <= CheckIn` -> ném `AttendanceViolationException`; `OT > 4h` bị cắt trần về `4.0` (`BR03`). Phụ trách: `IPayrollService`. |
+| **UC06** | Nộp & Duyệt đơn xin nghỉ phép | `Employee`, `Manager` | Nhân viên đang làm việc và tháng nghỉ chưa bị khóa sổ. Nhân viên tự nộp đơn trên `EmployeeMenu` (chọn loại `ANNUAL`, `SICK`, `UNPAID`, lý do, khoảng ngày `EndDate >= StartDate`, mặc định `Pending`) và xem trạng thái đơn cá nhân. `Manager` duyệt danh sách `Pending` trên `PayrollMenu` và chọn `Approve()` hoặc `Reject()`. | Nếu `EndDate < StartDate` -> ném `ArgumentException`; tháng đã khóa -> ném `PayrollLockedException`. Lưu xuống `leaves.json`. Phụ trách: `IPayrollService`. |
 | **UC07** | Tính bảng lương tháng đa hình | `Payroll / Accountant` | Định dạng kỳ lương hợp lệ `MM/yyyy` và tháng đó chưa `LOCKED`. Hệ thống lọc nhân viên `IsActive == true`, lấy công/phép trong tháng, chọn `ISalaryStrategy` tương ứng để tính `Payslip` và cộng dồn `TotalPayout` vào `PayrollReport` (`DRAFT`). | Nếu chạy lại khi còn `DRAFT`, hệ thống xóa `Payslips` cũ trong báo cáo và tính lại sạch sẽ; nếu đã `LOCKED` -> ném `PayrollLockedException`. Phụ trách: `IPayrollService`, `ISalaryStrategy`. |
 | **UC08** | Khóa sổ & Xuất phiếu lương | `Payroll / Accountant` | Có dữ liệu `PayrollReport` của tháng (nếu chưa có, hệ thống tự gọi `GenerateMonthlyPayroll()` trước). Kế toán thực hiện `LockPayroll()` chuyển trạng thái sang `LOCKED`, hoặc `ExportPayslip()` để in biên lai chi tiết `PrintReceipt()`. | Sau khi khóa (`BR08`), mọi chỉnh sửa chấm công/duyệt đơn/tính lại đều ném `PayrollLockedException`. Phụ trách: `IPayrollService`, `PayrollReport`, `Payslip`. |
 
@@ -114,12 +115,12 @@ Toàn bộ các ràng buộc miền nghiệp vụ ko chỉ đc mô tả trên t�
 | :---: | :--- | :--- | :--- |
 | **BR01** | Toàn vẹn dữ liệu nhân viên | Mã nhân viên bắt buộc khớp biểu thức chính quy `^NV-\d{3}$` (vd: `NV-001`), họ tên và mã phòng ban ko rỗng, email đúng định dạng, độ tuổi khi gia nhập >= 18 (`DOB.AddYears(18) <= JoinDate`), lương/phụ cấp/đơn giá/hợp đồng >= 0, các tỷ lệ bảo hiểm/thuế nằm trong `[0, 1]`. | `EmployeeFactory.Validate()`, `EmployeeService.Validate()` -> ném `InvalidEmployeeDataException`. |
 | **BR02** | Vòng đời hợp đồng lao động | Hợp đồng phải có mã định danh ko rỗng, ko trùng lặp; hỗ trợ gia hạn thời hạn hợp đồng thêm đúng `1` năm (`AddYears(1)`) hoặc chấm dứt hiệu lực (`IsActive = false`). | `Contract.Renew()`, `Contract.Terminate()`, `ContractService`. |
-| **BR03** | Chuẩn giờ làm, trần OT & đi muộn | Giờ `CheckOut` bắt buộc lớn hơn `CheckIn`. Thời lượng làm việc tới `8.0` giờ đc tính vào `ActualHours`; phần vượt quá `8.0` giờ là tăng ca (`OtHours`) nhưng bị giới hạn trần tối đa **`4.0` giờ/ngày** (`AppConfig.MaxOvertimeHoursPerDay`). Giờ vào sau **`08:30`** bị đánh dấu đi muộn (`IsLate()`). | `AttendanceRecord.CalculateWorkHours()`, `IsLate()`, `AppConfig.Instance` -> ném `AttendanceViolationException`. |
+| **BR03** | Chuẩn giờ làm, quét thẻ, trần OT & đi muộn | Giờ `CheckOut` bắt buộc lớn hơn `CheckIn`. Nhân viên tự quét thẻ chỉ đc `CheckIn` 1 lần/ngày, phải `CheckIn` trước mới đc `CheckOut` (tối đa 1 lần/ngày) và nhân viên đã nghỉ việc (`IsActive == false`) ko đc quét thẻ. Thời lượng làm việc tới `8.0` giờ đc tính vào `ActualHours`; phần vượt quá `8.0` giờ là tăng ca (`OtHours`) nhưng bị giới hạn trần tối đa **`4.0` giờ/ngày** (`AppConfig.MaxOvertimeHoursPerDay`). Giờ vào sau **`08:30`** bị đánh dấu đi muộn (`IsLate()`). | `AttendanceRecord.CalculateWorkHours()`, `RecordCheckOut()`, `IsLate()`, `PayrollService.CheckIn()/CheckOut()`, `AppConfig.Instance` -> ném `AttendanceViolationException` / `InvalidOperationException`. |
 | **BR04** | Chế độ & trần nghỉ phép năm | Hỗ trợ 3 loại nghỉ: `ANNUAL` (phép năm có lương), `SICK` (nghỉ ốm) và `UNPAID` (ko lương). Ngày kết thúc ko đc trước ngày bắt đầu. Tổng số ngày nghỉ có lương đã duyệt (`Approved` & `IsPaidLeave == true`) đc cộng vào ngày công hưởng lương nhưng ko vượt quá **`12` ngày/năm** (`AppConfig.MaxAnnualPaidLeaveDays`). | `LeaveRequest`, `FullTimeSalaryStrategy`, `AppConfig.Instance`. |
 | **BR05** | Lương chuẩn, bảo hiểm & phạt muộn | Nhân viên chính thức (`FullTimeEmployee`, `Manager`) áp dụng chuẩn **`26` ngày công/tháng** (`StandardWorkingDays`), ngày làm có `ActualHours >= 4.0` tính 1 công, hệ số tăng ca **`1.5x`**, trích bảo hiểm bắt buộc **`10.5%`** (`InsuranceRate = 0.105m`) trên lương cơ bản, phạt **`50,000` VNĐ/lần** đi muộn (`LatePenaltyAmount`). | `FullTimeSalaryStrategy`, `AppConfig.Instance`. |
 | **BR06** | Thuế thu nhập hợp đồng | Nhân viên hợp đồng (`ContractEmployee`) hưởng thanh toán theo giá trị hợp đồng (`ContractValue`) và bị khấu trừ thuế thu nhập tạm tính **`10%`** (`ContractTaxRate = 0.10m`). Lương thực lĩnh ko đc phép âm (`Math.Max(0m, ...)`). | `ContractSalaryStrategy`, `AppConfig.Instance`. |
 | **BR07** | Giới hạn trưởng phòng | Mỗi phòng ban (`Department`) chỉ đc bổ nhiệm tối đa **`1` quản lý (`Manager`)**, đồng thời người đc bổ nhiệm bắt buộc phải thuộc đúng phòng ban đó. | `Department.AssignManager()`, `DepartmentService.AssignManager()` -> ném `InvalidOperationException` / `ArgumentException`. |
-| **BR08** | Khóa sổ bảng lương tháng | Sổ lương tháng (`PayrollReport`) khởi tạo ở trạng thái `DRAFT`; khi kế toán chốt sổ sẽ chuyển sang `LOCKED`. Tháng đã `LOCKED` chặn tuyệt đối mọi thao tác ghi đè chấm công, nộp/duyệt đơn nghỉ phép hoặc chạy lại bảng lương tháng đó. | `PayrollReport.Lock()`, `PayrollService.EnsurePayrollNotLocked()` -> ném `PayrollLockedException`. |
+| **BR08** | Khóa sổ bảng lương tháng | Sổ lương tháng (`PayrollReport`) khởi tạo ở trạng thái `DRAFT`; khi kế toán chốt sổ sẽ chuyển sang `LOCKED`. Tháng đã `LOCKED` chặn tuyệt đối mọi thao tác quét thẻ `CheckIn`/`CheckOut`, import log CSV, ghi đè chấm công, nộp/duyệt đơn nghỉ phép hoặc chạy lại bảng lương tháng đó. | `PayrollReport.Lock()`, `PayrollService.EnsurePayrollNotLocked()` -> ném `PayrollLockedException`. |
 
 **Bảng 1.3:** Tổng hợp 8 quy tắc nghiệp vụ cốt lõi (`BR01` – `BR08`) và cơ chế cài đặt thực tế.
 
@@ -149,14 +150,14 @@ Toàn bộ các ràng buộc miền nghiệp vụ ko chỉ đc mô tả trên t�
 
 Để tách biệt phần giao diện tương tác dòng lệnh khỏi các quy tắc nghiệp vụ phức tạp và cơ chế lưu trữ tệp, hệ thống **HRM Solution** đc tổ chức theo kiến trúc **3 tầng** với nguyên tắc phụ thuộc 1 chiều từ trên xuống (**Top-down Dependency**). Song song đó, tầng giao diện và tầng nghiệp vụ giao tiếp thông qua **4 Interface chuẩn (`IEmployeeService`, `IDepartmentService`, `IContractService`, `IPayrollService`)** nhằm áp dụng triệt để nguyên lý **Dependency Inversion Principle (DIP)**.
 
-**[Chèn Hình 2.1: Sơ đồ kiến trúc phân tầng 3 lớp và kết nối `HRM.Tests` — Xuất PNG/SVG từ Slide 10 trong `HRM_Slide_Deck_Pro_17Slides.html`]**
+**[Chèn Hình 2.1: Sơ đồ kiến trúc phân tầng 3 lớp (3 menu UI) và kết nối `HRM.Tests` (26/26) — `docs/diagrams/02_Hinh_2_1_KienTruc_3Tang.png`]**
 
 Chức năng và ranh giới trách nhiệm của từng tầng đc phân định rõ như sau:
 
-1. **Tầng 1 — Tầng Giao diện (`UI Layer`: `Program.cs`, `HRMenu.cs`, `PayrollMenu.cs`):**
-   - Đóng vai trò tiếp nhận thao tác từ bàn phím, kiểm tra định dạng nhập cơ bản (ngày `dd/MM/yyyy`, giờ `HH:mm`, số `decimal`) và trình bày kết quả ra màn hình Console có mã hóa UTF-8.
+1. **Tầng 1 — Tầng Giao diện (`UI Layer`: `Program.cs`, `HRMenu.cs`, `EmployeeMenu.cs`, `PayrollMenu.cs`):**
+   - Đóng vai trò tiếp nhận thao tác từ bàn phím (hỗ trợ chọn nhanh theo STT hoặc nhập mã, hiển thị sẵn danh sách phòng ban và các kỳ lương đang có dữ liệu), kiểm tra định dạng nhập cơ bản (ngày `dd/MM/yyyy`, giờ `HH:mm`, số `decimal`) và trình bày kết quả ra màn hình Console có mã hóa UTF-8.
    - Bắt mọi ngoại lệ domain ném lên từ tầng Logic trong khối `try-catch` để thông báo lỗi thân thiện cho người dùng mà ko làm sập ứng dụng.
-   - Đặc biệt, tại `Program.cs` (đóng vai trò **Composition Root**), hệ thống khởi tạo thể hiện duy nhất `DataContext.Instance`, tiêm vào các Service và truyền qua Interface tới `HRMenu` và `PayrollMenu`:
+   - Đặc biệt, tại `Program.cs` (đóng vai trò **Composition Root**), hệ thống khởi tạo thể hiện duy nhất `DataContext.Instance`, tiêm vào các Service và truyền qua Interface tới cả 3 menu (`HRMenu`, `EmployeeMenu`, `PayrollMenu`):
 
 ```csharp
 // khởi tạo dữ liệu chung cho cả 2 phân hệ
@@ -166,12 +167,13 @@ IDepartmentService departmentService = new DepartmentService(context);
 IPayrollService payrollService = new PayrollService(context);
 
 var hrMenu = new HRMenu(employeeService, departmentService);
+var employeeMenu = new EmployeeMenu(employeeService, payrollService);
 var payrollMenu = new PayrollMenu(payrollService);
 ```
 
 2. **Tầng 2 — Tầng Nghiệp vụ & Mẫu thiết kế (`Business Logic & Patterns Layer`):**
-   - Chứa 4 Service Interfaces (`Services/Interfaces/`), 4 lớp triển khai (`EmployeeService`, `DepartmentService`, `ContractService`, `PayrollService`), lớp khởi tạo `EmployeeFactory` (`Factories/`) và hệ thống chiến lược tính lương `ISalaryStrategy` (`Strategies/`).
-   - Toàn bộ luồng kiểm soát quy tắc `BR01` – `BR08` đều tập trung tại tầng này và tầng Domain Entities. Nhờ tách sạch `Console.WriteLine` ra khỏi tầng Service, dự án kiểm thử `HRM.Tests` có thể gọi trực tiếp tầng Logic để chạy 20 unit test hoàn toàn tự động mà ko cần giả lập nhập liệu bàn phím.
+   - Chứa 4 Service Interfaces (`Services/Interfaces/` kèm record `SwipeImportResult`), 4 lớp triển khai (`EmployeeService`, `DepartmentService`, `ContractService`, `PayrollService`), lớp khởi tạo `EmployeeFactory` (`Factories/`) và hệ thống chiến lược tính lương `ISalaryStrategy` (`Strategies/`).
+   - Toàn bộ luồng kiểm soát quy tắc `BR01` – `BR08` đều tập trung tại tầng này và tầng Domain Entities. Nhờ tách sạch `Console.WriteLine` ra khỏi tầng Service, dự án kiểm thử `HRM.Tests` có thể gọi trực tiếp tầng Logic để chạy 26 unit test hoàn toàn tự động mà ko cần giả lập nhập liệu bàn phím.
    - Việc tách Interface ngay từ đầu cũng giúp 2 thành viên TV1 và TV2 phát triển song song 2 phân hệ trên Git mà ko gây xung đột cấu trúc khi ghép vào `Program.cs`.
 
 3. **Tầng 3 — Tầng Thực thể, Ngoại lệ & Dữ liệu/Cấu hình (`Entities, Exceptions & Data/Config Layer`):**
@@ -206,7 +208,7 @@ Phân hệ Chấm công và Tiền lương gồm 5 lớp thực thể và 1 ki�
 | Tên lớp / Enum | Vai trò nghiệp vụ | Properties chính (Kiểu dữ liệu C#) | Methods chính & Logic đóng gói |
 | :--- | :--- | :--- | :--- |
 | **`Shift`** | Ca làm việc và hệ số ca | `ShiftId` (`string`), `ShiftName` (`string`), `StartTime` (`TimeOnly`), `EndTime` (`TimeOnly`), `Coefficient` (`double` = `1.0`) | `IsNightShift()` (trả về `true` nếu `StartTime.Hour >= 22` hoặc `EndTime.Hour <= 6`). |
-| **`AttendanceRecord`** | Bản ghi chấm công ngày | `RecordId` (`string`), `EmployeeId` (`string`), `Date` (`DateOnly`), `CheckIn` (`TimeOnly`), `CheckOut` (`TimeOnly`), `ActualHours` (`double`), `OtHours` (`double`) | `CalculateWorkHours()` (kiểm tra `CheckOut > CheckIn`, tách max `8.0h` chuẩn, cắt trần `OT` theo `AppConfig`), `IsLate()` (`CheckIn > 08:30`). |
+| **`AttendanceRecord`** | Bản ghi chấm công ngày | `RecordId` (`string`), `EmployeeId` (`string`), `Date` (`DateOnly`), `CheckIn` (`TimeOnly`), `CheckOut` (`TimeOnly?`), `ActualHours` (`double`), `OtHours` (`double`) | Hỗ trợ 2 constructor (đủ vào/ra và chỉ mới `CheckIn` với `CheckOut = null`); `RecordCheckOut(TimeOnly)` (ghi nhận giờ ra kèm rollback nếu vi phạm `BR03`); `CalculateWorkHours()` (kiểm tra `CheckOut > CheckIn`, tách max `8.0h` chuẩn, cắt trần `OT` theo `AppConfig`); `IsLate()` (`CheckIn > 08:30`). |
 | **`LeaveStatus`** | `enum` trạng thái đơn | `Pending`, `Approved`, `Rejected` | Đại diện 3 trạng thái vòng đời đơn xin nghỉ phép. |
 | **`LeaveRequest`** | Đơn xin nghỉ phép | `RequestId` (`string`), `EmployeeId` (`string`), `StartDate` (`DateOnly`), `EndDate` (`DateOnly`), `LeaveType` (`string`: `ANNUAL`/`SICK`/`UNPAID`), `Reason` (`string`), `Status` (`LeaveStatus`), `IsPaidLeave` (`bool`) | Constructor chặn `endDate < startDate`; `GetLeaveDays()` (`EndDate.DayNumber - StartDate.DayNumber + 1`), `Approve()`, `Reject()`. |
 | **`Payslip`** | Phiếu lương tháng cá nhân | `SlipId` (`string`), `EmployeeId` (`string`), `MonthYear` (`string`), `GrossSalary` (`decimal`), `Deductions` (`decimal`), `NetSalary` (`decimal`), `ActualWorkDays` (`double`), `TotalOtHours` (`double`) | `PrintReceipt()` (định dạng chuỗi biên lai tiếng Việt có dấu gồm công, OT, Gross, Khấu trừ và Thực lĩnh). |
@@ -235,11 +237,11 @@ Nhờ gắn thẻ phân biệt `"$type"`, mỗi bản ghi trong `employees.json`
 
 ### 2.3. Biểu đồ lớp (UML Class Diagrams) và tư duy thiết kế quan hệ
 
-Vì hệ thống có tổng cộng 28 lớp/interface/enum, việc dồn toàn bộ vào 1 sơ đồ duy nhất sẽ làm chữ quá nhỏ và rối mắt. Do đó, nhóm tách biểu đồ lớp thành 2 sơ đồ bổ trợ lẫn nhau: **Hình 2.2** mô tả nhóm thực thể miền nghiệp vụ và cây kế thừa; **Hình 2.3** mô tả tầng dịch vụ, các mẫu thiết kế, cấu hình và ngoại lệ.
+Vì hệ thống có tổng cộng 30 lớp/record/interface/enum, việc dồn toàn bộ vào 1 sơ đồ duy nhất sẽ làm chữ quá nhỏ và rối mắt. Do đó, nhóm tách biểu đồ lớp thành 2 sơ đồ bổ trợ lẫn nhau: **Hình 2.2** mô tả nhóm thực thể miền nghiệp vụ và cây kế thừa; **Hình 2.3** mô tả tầng dịch vụ, các mẫu thiết kế, cấu hình và ngoại lệ.
 
-**[Chèn Hình 2.2: Sơ đồ UML Class 1 — Hệ thống Entities & Quan hệ OOP — Xuất SVG/PNG từ Slide 13 trong `HRM_Slide_Deck_Pro_17Slides.html`]**
+**[Chèn Hình 2.2: Sơ đồ UML Class 1 — Hệ thống Entities & Quan hệ OOP — `docs/diagrams/03a_Hinh_2_2a_UML_Class_Entities.png`]**
 
-**[Chèn Hình 2.3: Sơ đồ UML Class 2 — Services, Design Patterns, Config & Exceptions — Xuất SVG/PNG từ Slide 14 trong `HRM_Slide_Deck_Pro_17Slides.html`]**
+**[Chèn Hình 2.3: Sơ đồ UML Class 2 — Services, Design Patterns, Config & Exceptions — `docs/diagrams/03b_Hinh_2_2b_UML_Class_Services_Patterns.png`]**
 
 Qua 2 sơ đồ lớp trên, nhóm thể hiện rõ tư duy thiết kế các mối quan hệ chuẩn UML sau:
 
@@ -257,7 +259,7 @@ Qua 2 sơ đồ lớp trên, nhóm thể hiện rõ tư duy thiết kế các m�
 
 Luồng này minh họa sự phối hợp giữa tầng UI (`HRMenu`), mẫu khởi tạo (`EmployeeFactory`), 2 dịch vụ HR (`DepartmentService`, `EmployeeService`) và kho dữ liệu tập trung (`DataContext`).
 
-**[Chèn Hình 2.4: Sơ đồ tuần tự 1 — Thêm nhân viên (`EmployeeFactory` & `BR01`) — Xuất PNG/SVG từ Slide 6 trong `HRM_Slide_Deck_Pro_17Slides.html`]**
+**[Chèn Hình 2.4: Sơ đồ tuần tự 1 — Thêm nhân viên (`EmployeeFactory` & `BR01`) — `docs/diagrams/04_Hinh_2_4_Sequence_1_ThemNhanVien.png`]**
 
 - **Diễn giải luồng chạy:**
   1. Người dùng (`HR Staff`) chọn chức năng thêm nhân viên trên `HRMenu`, nhập loại nhân viên (`fulltime`, `parttime`, `contract`, `manager`) cùng các thuộc tính tương ứng để đóng gói vào record `EmployeeData`.
@@ -266,43 +268,41 @@ Luồng này minh họa sự phối hợp giữa tầng UI (`HRMenu`), mẫu kh�
   4. Tiếp theo, `HRMenu` gọi `EmployeeService.Add(emp)` để kiểm tra trùng mã `Id`, thêm vào danh sách chung `DataContext.Employees` và gọi `SaveHRData()`.
 - **Tư duy thiết kế:** Thay vì để `HRMenu` tự viết câu lệnh `switch-case` với `new FullTimeEmployee(...)`, `new Manager(...)`, việc đẩy toàn bộ vào `EmployeeFactory` giúp tầng UI ko bị phụ thuộc vào chữ ký constructor chi tiết của 4 lớp con và tránh lặp lại mã kiểm tra `BR01`.
 
-#### 2.4.2. Luồng 2 — Ghi nhận chấm công hàng ngày (`UC05`)
+#### 2.4.2. Luồng 2 — Ghi nhận chấm công tự quét thẻ & Đồng bộ máy chấm công (`UC05`)
 
-Luồng chấm công cho thấy cách hệ thống bảo vệ kỳ lương đã khóa sổ trước khi cho phép tính toán giờ công và giờ làm thêm (`OT`).
+Luồng chấm công cho thấy cách hệ thống bảo vệ kỳ lương đã khóa sổ trước khi cho phép ghi nhận vào/ra và tính toán giờ công, giờ làm thêm (`OT`).
 
-**[Chèn Hình 2.5: Sơ đồ tuần tự 2 — Chấm công hàng ngày (`AttendanceRecord` & `BR03`/`BR08`) — Xuất PNG/SVG từ Slide 7 trong `HRM_Slide_Deck_Pro_17Slides.html`]**
+**[Chèn Hình 2.5: Sơ đồ tuần tự 2 — Quét thẻ Chấm công & Đồng bộ CSV (`CheckIn`/`CheckOut`, `ImportSwipeLogs`, `BR03`/`BR08`) — `docs/diagrams/06_Hinh_2_6_Sequence_3_ChamCong.png`]**
 
 - **Diễn giải luồng chạy:**
-  1. Người dùng (`Payroll Staff`) nhập mã nhân viên, ngày làm việc, giờ `CheckIn` và giờ `CheckOut` tại `PayrollMenu`.
-  2. `PayrollMenu` gọi `PayrollService.LogAttendance(empId, date, checkIn, checkOut)`. Ngay bước đầu tiên, `PayrollService` gọi `EnsurePayrollNotLocked(monthYear)` (`BR08`). Nếu `PayrollReport` của tháng đó đã ở trạng thái `LOCKED`, hàm lập tức ném `PayrollLockedException`.
-  3. Nếu tháng chưa khóa, service kiểm tra nhân viên tồn tại trong `DataContext.Employees` và xóa bản ghi trùng ngày (nếu chấm lại trong ngày).
-  4. Service khởi tạo `new AttendanceRecord(...)`. Constructor tự động gọi `CalculateWorkHours()` (`BR03`): nếu `CheckOut <= CheckIn` sẽ ném `AttendanceViolationException`; nếu hợp lệ, tách tối đa `8.0` giờ vào `ActualHours` và đọc `AppConfig.Instance.MaxOvertimeHoursPerDay` (`4.0`) để cắt trần `OtHours`.
-  5. Bản ghi đc thêm vào `DataContext.Attendances`, lưu xuống `attendances.json` qua `SavePayrollData()`, rồi trả về `PayrollMenu` để gọi `record.IsLate()` (`CheckIn > 08:30`) và in kết quả.
-- **Tư duy thiết kế:** Đặt hàm `CalculateWorkHours()` ngay trong `AttendanceRecord` tuân theo nguyên lý **Information Expert** — thực thể sở hữu dữ liệu `CheckIn`/`CheckOut` tự chịu trách nhiệm giữ cho `ActualHours`/`OtHours` luôn nhất quán ở mọi nơi khởi tạo (kể cả khi chạy unit test).
+  1. **Quét thẻ 2 bước trên `EmployeeMenu`:** Nhân viên đang hoạt động chọn thẻ của mình (theo STT hoặc mã NV), sau đó chọn mục `1` (`CheckIn`) đầu ca và mục `2` (`CheckOut`) cuối ca. `PayrollService.CheckIn(...)` kiểm tra `EnsurePayrollNotLocked(monthYear)` (`BR08`), kiểm tra `FindActiveEmployeeForSwipe()` (chặn nhân viên đã nghỉ việc bằng `InvalidOperationException`) và chặn quét trùng `CheckIn` trong ngày (`AttendanceViolationException`), rồi tạo `AttendanceRecord` với `CheckOut = null` và lưu `attendances.json`.
+  2. Khi tan ca, `PayrollService.CheckOut(...)` kiểm tra khóa sổ, kiểm tra đã có bản ghi `CheckIn` và chưa `CheckOut`, rồi gọi `existing.RecordCheckOut(checkOut)`. Bên trong, `CalculateWorkHours()` (`BR03`) kiểm tra `CheckOut > CheckIn` (nếu sai sẽ rollback lại `CheckOut` cũ và ném `AttendanceViolationException`), tách tối đa `8.0` giờ vào `ActualHours` và đọc `AppConfig.Instance.MaxOvertimeHoursPerDay` (`4.0`) để cắt trần `OtHours`, sau đó lưu `attendances.json` và hiển thị kết quả kèm `record.IsLate()` (`CheckIn > 08:30`).
+  3. **Đồng bộ hàng loạt trên `PayrollMenu`:** Kế toán chọn mục `1` (`Import swipe_logs.csv`, hoặc nhấn Enter để `GenerateSampleSwipeLogs()` tự tạo file mẫu `./Data/swipe_logs.csv`). `PayrollService.ImportSwipeLogs(path)` duyệt từng dòng `EmployeeId,Date,Time,Action` (`IN`/`OUT`), gọi lại chính `CheckIn()`/`CheckOut()`, tự bỏ qua bản ghi đã tồn tại (idempotent — đếm vào `Skipped`) và gom các dòng lỗi (`BR03`, tháng `LOCKED`, sai cột...) vào `SwipeImportResult.Errors` mà ko làm dừng cả mẻ đọc. (Ngoài ra, tầng Service vẫn giữ `LogAttendance()` phục vụ ghi đè trực tiếp 1 cặp vào/ra trong kiểm thử tự động.)
+- **Tư duy thiết kế:** Đặt hàm `CalculateWorkHours()` và `RecordCheckOut()` (kèm rollback trong `catch`) ngay trong `AttendanceRecord` tuân theo nguyên lý **Information Expert** — thực thể sở hữu dữ liệu `CheckIn`/`CheckOut` tự chịu trách nhiệm giữ cho `ActualHours`/`OtHours` luôn nhất quán ở mọi nơi khởi tạo và mọi luồng nhập (tự quét thẻ, import CSV hay unit test).
 
 #### 2.4.3. Luồng 3 — Nộp & Phê duyệt đơn xin nghỉ phép (`UC06`)
 
-Luồng nghỉ phép tách bạch rõ 2 giai đoạn tương tác của 2 tác nhân khác nhau (`HR/Payroll Staff` nộp đơn và `Manager` xét duyệt), đồng thời bảo toàn tính bất biến trạng thái đơn.
+Luồng nghỉ phép tách bạch rõ 2 giai đoạn tương tác của 2 tác nhân khác nhau (`Employee` tự nộp đơn trên `EmployeeMenu` và `Manager` xét duyệt trên `PayrollMenu`), đồng thời bảo toàn tính bất biến trạng thái đơn.
 
-**[Chèn Hình 2.6: Sơ đồ tuần tự 3 — Nộp & Duyệt đơn nghỉ phép (`LeaveRequest` & `BR04`) — Xuất PNG/SVG từ Slide 8 trong `HRM_Slide_Deck_Pro_17Slides.html`]**
+**[Chèn Hình 2.6: Sơ đồ tuần tự 3 — Bổ nhiệm trưởng phòng / Nghỉ phép (`BR07` & `BR04`) — `docs/diagrams/05_Hinh_2_5_Sequence_2_BoNhiemManager.png`]**
 
 - **Diễn giải luồng chạy:**
-  1. **Giai đoạn nộp đơn:** Nhân sự chọn mục 3 tại `PayrollMenu`, nhập khoảng ngày nghỉ (`StartDate`, `EndDate`), chọn loại nghỉ (`ANNUAL`, `SICK`, `UNPAID`) và lý do. `PayrollService.SubmitLeaveRequest(...)` kiểm tra khóa sổ tháng bắt đầu và sự tồn tại của nhân viên, rồi khởi tạo `LeaveRequest` (kiểm tra `EndDate >= StartDate`, mặc định `Status = LeaveStatus.Pending`), thêm vào `LeaveRequests` và lưu `leaves.json`.
-  2. **Giai đoạn phê duyệt:** Quản lý chọn mục 4, xem ds các đơn đang ở trạng thái `LeaveStatus.Pending`, chọn mã đơn (`LR-...`) và quyết định Duyệt (`1`) hoặc Từ chối (`2`). `PayrollService.ReviewLeaveRequest(requestId, isApproved)` kiểm tra lại khóa sổ tháng của đơn nghỉ đó (`EnsurePayrollNotLocked`), sau đó gọi phương thức `Approve()` hoặc `Reject()` trên `LeaveRequest` và lưu JSON.
+  1. **Giai đoạn nộp đơn:** Nhân viên sau khi quét thẻ vào `EmployeeMenu` chọn mục `4` (`Nộp đơn xin nghỉ phép`), nhập khoảng ngày nghỉ (`StartDate`, `EndDate`), chọn loại nghỉ (`ANNUAL`, `SICK`, `UNPAID`) và lý do. `PayrollService.SubmitLeaveRequest(...)` kiểm tra khóa sổ tháng bắt đầu và sự tồn tại của nhân viên, rồi khởi tạo `LeaveRequest` (kiểm tra `EndDate >= StartDate`, mặc định `Status = LeaveStatus.Pending`), thêm vào `LeaveRequests` và lưu `leaves.json`. Nhân viên có thể theo dõi trạng thái đơn đã nộp tại mục `5` (`GetLeaveRequests`).
+  2. **Giai đoạn phê duyệt:** Quản lý chọn mục `3` tại `PayrollMenu`, xem ds các đơn đang ở trạng thái `LeaveStatus.Pending`, chọn đơn theo STT hoặc mã đơn (`LR-...`) và quyết định Duyệt (`1`) hoặc Từ chối (`2`). `PayrollService.ReviewLeaveRequest(requestId, isApproved)` kiểm tra lại khóa sổ tháng của đơn nghỉ đó (`EnsurePayrollNotLocked`), sau đó gọi phương thức `Approve()` hoặc `Reject()` trên `LeaveRequest` và lưu JSON.
 - **Tư duy thiết kế:** Việc kiểm tra `EnsurePayrollNotLocked()` ở cả bước nộp lẫn bước duyệt đơn ngăn chặn tình huống duyệt bổ sung đơn nghỉ có lương cho 1 tháng đã chốt sổ — điều có thể làm sai lệch `paidLeaveDays` giữa dữ liệu gốc và bảng lương đã khóa.
 
 #### 2.4.4. Luồng 4 — Tính bảng lương tháng đa hình & Khóa sổ (`UC07` & `UC08`)
 
 Đây là luồng nghiệp vụ trọng tâm thể hiện sức mạnh của **Strategy Pattern** kết hợp với cấu hình **Singleton**.
 
-**[Chèn Hình 2.7: Sơ đồ tuần tự 4 — Tính lương đa hình & Khóa sổ (`ISalaryStrategy` & `BR08`) — Xuất PNG/SVG từ Slide 9 trong `HRM_Slide_Deck_Pro_17Slides.html`]**
+**[Chèn Hình 2.7: Sơ đồ tuần tự 4 — Tính lương đa hình & Khóa sổ (`ISalaryStrategy` & `BR08`) — `docs/diagrams/07_Hinh_2_7_Sequence_4_TinhLuong_KhoaSo.png`]**
 
 - **Diễn giải luồng chạy:**
-  1. Kế toán chọn mục 5 tại `PayrollMenu` và nhập kỳ lương `MM/yyyy`. `PayrollService.GenerateMonthlyPayroll(monthYear)` gọi `EnsurePayrollNotLocked(monthYear)` (`BR08`) và kiểm tra định dạng tháng/năm hợp lệ.
+  1. Kế toán chọn mục `4` tại `PayrollMenu` và nhập kỳ lương `MM/yyyy` (hệ thống tự gợi ý các kỳ đang có dữ liệu qua `ReadMonthYear`). `PayrollService.GenerateMonthlyPayroll(monthYear)` gọi `EnsurePayrollNotLocked(monthYear)` (`BR08`) và kiểm tra định dạng tháng/năm hợp lệ.
   2. Service kiểm tra `PayrollReports`: nếu chưa có báo cáo cho tháng đó thì tạo mới ở trạng thái `"DRAFT"`; nếu đã có ở trạng thái `"DRAFT"` thì xóa ds `Payslips` cũ và đặt lại `TotalPayout = 0` để tính lại sạch sẽ.
   3. Service duyệt qua từng nhân viên đang làm việc (`IsActive == true`), lọc ds `Attendances` và `LeaveRequests` đúng tháng/năm của người đó, rồi dùng biểu thức `switch` ánh xạ sang `ISalaryStrategy` phù hợp (`FullTimeSalaryStrategy`, `PartTimeSalaryStrategy`, `ContractSalaryStrategy`).
   4. Mỗi chiến lược gọi `CalculateSalary(...)`, tự đọc các tham số từ `AppConfig.Instance` (`InsuranceRate`, `StandardWorkingDays`, `MaxAnnualPaidLeaveDays`, `ContractTaxRate`, `LatePenaltyAmount`) để trả về `Payslip`. `PayrollReport.AddPayslip(slip)` cộng dồn vào `TotalPayout`, sau đó gọi `SavePayrollData()`.
-  5. Khi kế toán chọn khóa sổ (`HandleLockPayroll`), `PayrollService.LockPayroll(monthYear)` gọi `report.Lock()` chuyển trạng thái sang `"LOCKED"` và lưu xuống `payroll_reports.json`. (Nếu tháng đó chưa tính bảng lương, hệ thống tự gọi `GenerateMonthlyPayroll()` trước rồi mới khóa sổ.)
+  5. Khi kế toán chọn mục `5` để khóa sổ (`HandleLockPayroll`), `PayrollService.LockPayroll(monthYear)` gọi `report.Lock()` chuyển trạng thái sang `"LOCKED"` và lưu xuống `payroll_reports.json`. (Nếu tháng đó chưa tính bảng lương, hệ thống tự gọi `GenerateMonthlyPayroll()` trước rồi mới khóa sổ.) Kế toán chọn mục `6` (`HandleExportPayslip`) để in phiếu lương chi tiết cho từng nhân viên.
 - **Tư duy thiết kế:** `PayrollService` chỉ đóng vai trò **Context** điều phối vòng lặp và lưu trữ, hoàn toàn ko biết chi tiết công thức tính bảo hiểm `10.5%` hay thuế `10%` bên trong từng chiến lược. Nhờ vậy, mã nguồn tính lương sạch sẽ, dễ kiểm thử độc lập và mở rộng tự nhiên theo nguyên lý Open/Closed.
 
 ---
@@ -315,7 +315,7 @@ Thay vì dùng các lớp dữ liệu rỗng chỉ có `get; set;` công khai, d
 
 1. **Tính Đóng gói (Encapsulation):**
    - Toàn bộ thuộc tính nhạy cảm của nhóm thực thể HR (`Person.Id`, `Employee.IsActive`, `Department.ManagerId`, `Contract.EndDate`) sử dụng `private set` hoặc `protected set` (kèm `[JsonInclude]` cho bộ phân giải JSON), ngăn chặn việc gán đè trạng thái tùy tiện từ bên ngoài.
-   - Các thay đổi trạng thái bắt buộc phải đi qua phương thức miền nghiệp vụ có kiểm soát ràng buộc, tiêu biểu như `Employee.Deactivate()`, `Department.AssignManager(manager)` (kiểm tra `BR07`), `AttendanceRecord.CalculateWorkHours()` (kiểm tra `CheckOut > CheckIn` và cắt trần `OT` theo `BR03`), `LeaveRequest.Approve()` / `Reject()` và `PayrollReport.Lock()` (`BR08`).
+   - Các thay đổi trạng thái bắt buộc phải đi qua phương thức miền nghiệp vụ có kiểm soát ràng buộc, tiêu biểu như `Employee.Deactivate()`, `Department.AssignManager(manager)` (kiểm tra `BR07`), `AttendanceRecord.RecordCheckOut(checkOut)` & `CalculateWorkHours()` (kiểm tra `CheckOut > CheckIn`, rollback trạng thái nếu lỗi và cắt trần `OT` theo `BR03`), `LeaveRequest.Approve()` / `Reject()` và `PayrollReport.Lock()` (`BR08`).
    - Đặc biệt, `Department` giấu danh sách nội bộ `private readonly List<Employee> _employees = [];` và chỉ phơi bày ra ngoài thuộc tính chỉ đọc `IReadOnlyCollection<Employee> Employees => _employees.AsReadOnly();` để tránh caller bên ngoài gọi `.Add()` hoặc `.Clear()` bỏ qua quy tắc của phòng ban.
 
 2. **Tính Kế thừa (Inheritance):**
@@ -337,7 +337,7 @@ Thay vì dùng các lớp dữ liệu rỗng chỉ có `get; set;` công khai, d
 
 #### 3.2.1. Singleton Pattern (`AppConfig` và `DataContext`)
 
-- **Bài toán đặt ra:** Hệ thống có 2 phân hệ độc lập (`HRMenu` và `PayrollMenu`) cùng truy xuất vào danh sách nhân viên và cấu hình lương. Nếu mỗi menu hoặc service tự tạo riêng 1 đối tượng đọc/ghi JSON, dữ liệu trên RAM sẽ ko đồng bộ và dễ xảy ra lỗi xung đột ghi đè file trong `./Data/`.
+- **Bài toán đặt ra:** Hệ thống có 3 giao diện phân hệ (`HRMenu`, `EmployeeMenu` và `PayrollMenu`) cùng truy xuất vào danh sách nhân viên, chấm công, nghỉ phép và cấu hình lương. Nếu mỗi menu hoặc service tự tạo riêng 1 đối tượng đọc/ghi JSON, dữ liệu trên RAM sẽ ko đồng bộ và dễ xảy ra lỗi xung đột ghi đè file trong `./Data/`.
 - **Cách cài đặt trong mã nguồn:** Cả `AppConfig` và `DataContext` đều khai báo `public sealed class`, đặt hàm tạo ở phạm vi `private` để chặn khởi tạo bằng từ khóa `new` từ bên ngoài, đồng thời dùng `Lazy<T>` của .NET để đảm bảo khởi tạo lười (lazy initialization) và an toàn đa luồng (thread-safe).
 
 ```csharp
@@ -364,7 +364,7 @@ public sealed class AppConfig
 }
 ```
 
-- **Lợi ích thiết kế:** Đảm bảo nguyên lý **Single Source of Truth** cho toàn bộ ứng dụng — mọi thay đổi nhân sự bên `HRMenu` đều hiện ngay bên `PayrollMenu`, đồng thời tách toàn bộ tham số chính sách ra `config.json` để có thể tinh chỉnh mà ko cần sửa code.
+- **Lợi ích thiết kế:** Đảm bảo nguyên lý **Single Source of Truth** cho toàn bộ ứng dụng — mọi thay đổi nhân sự bên `HRMenu` đều hiện ngay ở `EmployeeMenu` và `PayrollMenu`, mọi lượt quét thẻ ở `EmployeeMenu` đều đồng bộ tức thì sang `PayrollMenu`, đồng thời tách toàn bộ tham số chính sách ra `config.json` để có thể tinh chỉnh mà ko cần sửa code.
 
 #### 3.2.2. Factory Pattern (`EmployeeFactory` và `EmployeeData`)
 
@@ -440,8 +440,8 @@ Thay vì trả về mã lỗi rời rạc (`-1`, `false`) hoặc ném chung chun
 | Tên lớp Ngoại lệ | Kế thừa | Quy tắc kích hoạt | Nơi phát sinh & Ý nghĩa kiểm soát |
 | :--- | :---: | :--- | :--- |
 | **`InvalidEmployeeDataException`** | `Exception` (sealed) | `BR01` | Phát sinh tại `EmployeeFactory.Validate()` và `EmployeeService.Validate()` (cùng trường hợp trùng mã NV) khi dữ liệu nhân sự sai định dạng mã `NV-XXX`, dưới 18 tuổi, sai Email hoặc số âm. |
-| **`AttendanceViolationException`** | `Exception` | `BR03` | Phát sinh tại `AttendanceRecord.CalculateWorkHours()` khi giờ `CheckOut <= CheckIn`. |
-| **`PayrollLockedException`** | `Exception` | `BR08` | Phát sinh tại `PayrollService.EnsurePayrollNotLocked()` khi cố chấm công, nộp/duyệt đơn nghỉ hoặc chạy lại bảng lương cho tháng đã chuyển sang trạng thái `LOCKED`. |
+| **`AttendanceViolationException`** | `Exception` | `BR03` | Phát sinh tại `AttendanceRecord.CalculateWorkHours()` (khi `CheckOut <= CheckIn`) và tại `PayrollService.CheckIn()`/`CheckOut()` (khi quét trùng `CheckIn`/`CheckOut` trong ngày hoặc `CheckOut` khi chưa `CheckIn`). |
+| **`PayrollLockedException`** | `Exception` | `BR08` | Phát sinh tại `PayrollService.EnsurePayrollNotLocked()` khi cố quét thẻ `CheckIn`/`CheckOut`, import `swipe_logs.csv`, ghi đè chấm công, nộp/duyệt đơn nghỉ hoặc chạy lại bảng lương cho tháng đã chuyển sang trạng thái `LOCKED`. |
 
 **Bảng 3.2:** Tổng hợp 3 lớp ngoại lệ nghiệp vụ tùy biến trong hệ thống.
 
@@ -459,7 +459,7 @@ Trong quá trình thiết kế và bảo vệ kiến trúc OOP, nhóm đưa ra 5
    Các ngưỡng chính sách như `InsuranceRate` (`0.105m`), `MaxOvertimeHoursPerDay` (`4.0`), `MaxAnnualPaidLeaveDays` (`12`), `ContractTaxRate` (`0.10m`), `LatePenaltyAmount` (`50000m`) và `StandardWorkingDays` (`26`) mang tính nghiệp vụ và có thể thay đổi theo quy định từng năm của doanh nghiệp. Lưu vào `./Data/config.json` qua Singleton `AppConfig` cho phép người quản trị điều chỉnh tham số mà ko phải sửa mã nguồn hay biên dịch lại file `.exe`.
 
 4. **Tại sao tạo 3 Custom Exceptions riêng thay vì dùng `ArgumentException` hoặc `Exception` chung?**  
-   Ngoại lệ riêng giúp tầng UI (`HRMenu`, `PayrollMenu`) và tầng kiểm thử (`HRM.Tests`) phân biệt rạch ròi giữa lỗi vi phạm quy tắc nghiệp vụ (như `PayrollLockedException` cho `BR08`, `AttendanceViolationException` cho `BR03`, `InvalidEmployeeDataException` cho `BR01`) với các lỗi kỹ thuật ngoài ý muốn của hệ thống như lỗi đọc file I/O hay tham chiếu null. Khi viết test tự động, `Assert.Throws<PayrollLockedException>(...)` đảm bảo chắc chắn hàm văng lỗi đúng nguyên nhân khóa sổ chứ ko phải lỗi sai định dạng hay lỗi khác.
+   Ngoại lệ riêng giúp tầng UI (`HRMenu`, `EmployeeMenu`, `PayrollMenu`) và tầng kiểm thử (`HRM.Tests`) phân biệt rạch ròi giữa lỗi vi phạm quy tắc nghiệp vụ (như `PayrollLockedException` cho `BR08`, `AttendanceViolationException` cho `BR03`, `InvalidEmployeeDataException` cho `BR01`) với các lỗi kỹ thuật ngoài ý muốn của hệ thống như lỗi đọc file I/O hay tham chiếu null. Khi viết test tự động, `Assert.Throws<PayrollLockedException>(...)` đảm bảo chắc chắn hàm văng lỗi đúng nguyên nhân khóa sổ chứ ko phải lỗi sai định dạng hay lỗi khác.
 
 5. **Tại sao các HR Service (`EmployeeService`, `DepartmentService`, `ContractService`) lại thiết kế tới 2 constructor?**  
    Khi chạy ứng dụng thật từ `Program.cs`, các Service dùng constructor nhận `DataContext` (`public EmployeeService(DataContext context)`) để đọc và ghi chung vào `./Data/*.json`. Ngược lại, khi chạy bộ kiểm thử đơn vị của phân hệ HR (`TC01` – `TC10`), constructor ko tham số (`new EmployeeService()`) sử dụng danh sách nội bộ trên RAM (`_localEmployees`, `_localDepartments`, `_localContracts`) nên `_context` bằng `null` và ko ghi ra đĩa cứng. Cách thiết kế này giúp 10 unit test HR chạy hoàn toàn cô lập, nhanh chóng và ko làm bẩn dữ liệu JSON thật của ứng dụng. Còn đối với `PayrollService`, constructor nhận `DataContext? context = null` mặc định dùng `DataContext.Instance` và bộ `PayrollServiceTests` triển khai `IDisposable` với hàm `ResetState()` dọn sạch bộ nhớ sau mỗi test case để đảm bảo tính độc lập tương tự.
@@ -483,30 +483,31 @@ HRM_Solution/
 │   ├── QuyUoc_MaDuAn.md                  # quy ước mã NV, PB, HĐ, PS...
 │   └── ai_prompts.md                     # nhật ký minh chứng sử dụng AI
 ├── publish/
-│   └── HRM.ConsoleApp.exe                # bản chạy độc lập win-x64 (~64.42 MB)
+│   └── HRM.ConsoleApp.exe                # bản chạy độc lập win-x64 (~64.45 MB)
 ├── HRM.ConsoleApp/
 │   ├── HRM.ConsoleApp.csproj             # target net8.0
-│   ├── Program.cs                        # composition root kết nối HRMenu & PayrollMenu
+│   ├── Program.cs                        # composition root kết nối HRMenu, EmployeeMenu & PayrollMenu
 │   ├── Config/                           # AppConfig.cs, DataContext.cs (Singletons)
 │   ├── Entities/                         # 13 classes + enum LeaveStatus
 │   ├── Exceptions/                       # 3 custom exceptions (BR01, BR03, BR08)
 │   ├── Factories/                        # EmployeeFactory.cs (+ record EmployeeData)
 │   ├── Strategies/                       # ISalaryStrategy.cs + 3 chiến lược tính lương
-│   ├── Services/                         # Interfaces/ (4) + 4 Services cài đặt
-│   └── UI/                               # HRMenu.cs, PayrollMenu.cs
+│   ├── Services/                         # Interfaces/ (4 + SwipeImportResult) + 4 Services cài đặt
+│   └── UI/                               # HRMenu.cs, EmployeeMenu.cs, PayrollMenu.cs
 └── HRM.Tests/
     ├── HRM.Tests.csproj                  # target net8.0, xUnit 2.9.3
     ├── EmployeeServiceTests.cs           # 10 unit test phân hệ HR (TC01 - TC10)
-    └── PayrollServiceTests.cs            # 10 unit test phân hệ Payroll (TC11 - TC20)
+    └── PayrollServiceTests.cs            # 16 unit test phân hệ Payroll & Quét thẻ/CSV (TC11 - TC26)
 ```
 
 #### 4.1.2. Tổ chức dữ liệu JSON tại `./Data/` và dữ liệu mẫu ban đầu
 
-Khi ứng dụng khởi chạy lần đầu tiên, `AppConfig` và `DataContext` sử dụng đường dẫn tương đối `Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Data")` để tự động tạo thư mục `./Data/` ngay cạnh file chạy mà ko phụ thuộc đường dẫn cứng của máy lập trình viên. Thư mục `./Data/` quản lý 7 tệp JSON:
+Khi ứng dụng khởi chạy lần đầu tiên, `AppConfig` và `DataContext` sử dụng đường dẫn tương đối `Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Data")` để tự động tạo thư mục `./Data/` ngay cạnh file chạy mà ko phụ thuộc đường dẫn cứng của máy lập trình viên. Thư mục `./Data/` quản lý 7 tệp JSON và tệp log CSV đồng bộ máy chấm công:
 
 1. `config.json`: Lưu cấu hình nghiệp vụ (`InsuranceRate`, `MaxOvertimeHoursPerDay`, `MaxAnnualPaidLeaveDays`, `ContractTaxRate`, `LatePenaltyAmount`, `StandardWorkingDays`).
 2. `employees.json`, `departments.json`, `contracts.json`: Lưu dữ liệu phân hệ HR (nhân viên lưu kèm thẻ đa hình `"$type"`).
 3. `attendances.json`, `leaves.json`, `payroll_reports.json`: Lưu dữ liệu chấm công, đơn xin nghỉ phép và sổ lương tháng.
+4. `swipe_logs.csv` *(tự sinh khi dùng tính năng đồng bộ máy chấm công)*: Chứa dữ liệu log quét thẻ mẫu (`EmployeeId,Date,Time,Action`) cho `NV-001` – `NV-004` kèm 1 cặp log lỗi cố ý (`NV-004`, `18:00 IN` -> `08:00 OUT`) để minh họa kiểm soát `BR03`.
 
 Nếu danh sách rỗng ở lần chạy đầu, `DataContext.SeedSampleDataIfEmpty()` tự động nạp sẵn **3 phòng ban** (`IT` — Phòng CNTT, `HR` — Phòng Nhân Sự, `ACC` — Phòng Kế Toán) và **4 nhân viên mẫu** đại diện cho cả 4 lớp con để giảng viên và người dùng có thể kiểm chứng ngay:
 - **`NV-001` (Nguyễn Văn An — `Manager`, phòng `IT`):** Lương cơ bản `18,000,000` VNĐ, phụ cấp `1,500,000` VNĐ, phụ cấp trách nhiệm `2,000,000` VNĐ, bảo hiểm `10.5%`.
@@ -522,18 +523,18 @@ Nếu danh sách rỗng ở lần chạy đầu, `DataContext.SeedSampleDataIfEm
 dotnet publish HRM.ConsoleApp/HRM.ConsoleApp.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o ./publish
 ```
 
-Kết quả thu đc tệp thực thi duy nhất `publish/HRM.ConsoleApp.exe` (kích thước `67,551,865` bytes, khoảng `64.42 MB`), đã kiểm tra chạy trực tiếp tạo thư mục `./Data/` và thoát sạch với mã trả về `0`.
+Kết quả thu đc tệp thực thi duy nhất `publish/HRM.ConsoleApp.exe` (kích thước `67,576,441` bytes, khoảng `64.45 MB`), đã kiểm tra chạy trực tiếp tạo thư mục `./Data/` và thoát sạch với mã trả về `0`.
 
-**[Chèn Hình 4.1: Ảnh chụp màn hình chạy demo trực tiếp ứng dụng `HRM.ConsoleApp.exe` (Menu chính, HRMenu, PayrollMenu và kết quả xuất phiếu lương)]**
+**[Chèn Hình 4.1: Ảnh chụp màn hình chạy demo trực tiếp ứng dụng `HRM.ConsoleApp.exe` (Menu chính, HRMenu, EmployeeMenu, PayrollMenu và kết quả xuất phiếu lương)]**
 
 ---
 
-### 4.2. Kiểm thử tự động với xUnit (`20/20 Passed`)
+### 4.2. Kiểm thử tự động với xUnit (`26/26 Passed`)
 
-Nhằm chứng minh tính đúng đắn của các thuật toán tính lương, quy tắc `BR01` – `BR08` và cơ chế ném ngoại lệ, nhóm xây dựng **20 ca kiểm thử tự động** bằng framework **xUnit `2.9.3`** trong project `HRM.Tests`:
+Nhằm chứng minh tính đúng đắn của các thuật toán tính lương, luồng tự quét thẻ `CheckIn`/`CheckOut`, import log CSV máy chấm công, quy tắc `BR01` – `BR08` và cơ chế ném ngoại lệ, nhóm xây dựng **26 ca kiểm thử tự động** bằng framework **xUnit `2.9.3`** trong project `HRM.Tests`:
 
-- **Cô lập dữ liệu kiểm thử:** `EmployeeServiceTests` (`TC01`–`TC10`) sử dụng constructor rỗng của `EmployeeService` / `DepartmentService` nên toàn bộ thao tác chạy trên danh sách RAM nội bộ, ko đụng ổ đĩa. Trong khi đó, `PayrollServiceTests` (`TC11`–`TC20`) triển khai `IDisposable` với hàm `ResetState()` xóa sạch `PayrollReports`, `Attendances`, `LeaveRequests` trước và sau mỗi test case để các ca test ko ảnh hưởng chéo lẫn nhau.
-- **Kết quả thực thi:** Khi chạy lệnh `dotnet test --nologo`, toàn bộ **20/20 test cases đều đạt (`Passed: 20, Failed: 0, Skipped: 0`)** trong thời gian ~`56 ms`. Danh mục chi tiết 20 ca kiểm thử đc liệt kê ở **Bảng 4.1**:
+- **Cô lập dữ liệu kiểm thử:** `EmployeeServiceTests` (`TC01`–`TC10`) sử dụng constructor rỗng của `EmployeeService` / `DepartmentService` nên toàn bộ thao tác chạy trên danh sách RAM nội bộ, ko đụng ổ đĩa. Trong khi đó, `PayrollServiceTests` (`TC11`–`TC26`) triển khai `IDisposable` với hàm `ResetState()` xóa sạch `PayrollReports`, `Attendances`, `LeaveRequests` trước và sau mỗi test case (cùng `try/finally` dọn file CSV tạm và nhân viên tạm) để các ca test ko ảnh hưởng chéo lẫn nhau.
+- **Kết quả thực thi:** Khi chạy lệnh `dotnet test --nologo`, toàn bộ **26/26 test cases đều đạt (`Passed: 26, Failed: 0, Skipped: 0`)**. Danh mục chi tiết 26 ca kiểm thử đc liệt kê ở **Bảng 4.1**:
 
 | Mã TC | Tên phương thức kiểm thử (xUnit `[Fact]`) | Phân hệ | Đầu vào / Kịch bản kiểm tra | Kết quả kỳ vọng & Trạng thái |
 | :---: | :--- | :---: | :--- | :--- |
@@ -557,10 +558,16 @@ Nhằm chứng minh tính đúng đắn của các thuật toán tính lương, 
 | **TC18** | `TC18_Payroll_LockCheck_PreventsModification` | Payroll | Khóa sổ `12/2026` rồi chấm công thêm ngày `20/12` | Ném `PayrollLockedException` theo `BR08` (**Passed**). |
 | **TC19** | `TC19_Export_Payslip_Success` | Payroll | Xuất phiếu lương `NV-001` kỳ `12/2026` | Chuỗi biên lai chứa `"PHIẾU LƯƠNG"` và `"NV-001"` (**Passed**). |
 | **TC20** | `TC20_Contract_TaxDeduction_MatchesTenPercent` | Payroll | Tính lương `12/2026` cho `NV-004` (hợp đồng `15,000,000`) | `Gross == 15,000,000`, `Deductions == 1,500,000`, `Net == 13,500,000` (**Passed**). |
+| **TC21** | `TC21_SwipeCard_CheckInAndCheckOut_CalculatesWorkHoursAndCapsOT` | Payroll | `NV-001` quét `CheckIn` `08:00` rồi `CheckOut` `22:00` ngày `07/12/2026` | Sau `CheckIn`: `CheckOut == null`, `ActualHours == 0`; sau `CheckOut`: `ActualHours == 8.0`, `OtHours == 4.0` (**Passed**). |
+| **TC22** | `TC22_SwipeCard_CheckOutWithoutCheckIn_ThrowsAttendanceViolationException` | Payroll | Quét `CheckOut` `17:00` ngày `08/12/2026` khi chưa `CheckIn` | Ném `AttendanceViolationException` (**Passed**). |
+| **TC23** | `TC23_SwipeCard_DuplicateCheckInSameDay_ThrowsAttendanceViolationException` | Payroll | Quét `CheckIn` lần 2 (`08:15`) trong cùng ngày `09/12/2026` | Ném `AttendanceViolationException` (**Passed**). |
+| **TC24** | `TC24_SwipeCard_InactiveEmployeeOrLockedMonth_IsRejected` | Payroll | NV đã nghỉ việc (`NV-999`) quét `CheckIn`, sau đó khóa sổ `12/2026` và `NV-001` quét `CheckIn` | NV nghỉ việc ném `InvalidOperationException`; tháng đã khóa ném `PayrollLockedException` (**Passed**). |
+| **TC25** | `TC25_ImportSwipeLogs_ValidAndInvalidRows_ProcessesCleanlyAndIsIdempotent` | Payroll | Import file CSV gồm cặp hợp lệ (`NV-001` `08:00`–`22:00`) và cặp lỗi `BR03` (`NV-002` `18:00`–`08:00`), rồi chạy lại lần 2 | Lần 1: `Imported == 3`, `Skipped == 0`, `Errors.Count == 1`; lần 2 (idempotent): `Imported == 0`, `Skipped == 3`, `Errors.Count == 1` (**Passed**). |
+| **TC26** | `TC26_ImportSwipeLogs_LockedMonth_RecordsPayrollLockedError` | Payroll | Khóa sổ `12/2026` rồi import CSV có dòng `CheckIn` ngày `13/12/2026` | `Imported == 0`, `Errors.Count == 1` chứa `"LOCKED"` (**Passed**). |
 
-**Bảng 4.1:** Danh sách chi tiết 20 test cases tự động (`TC01` – `TC20`) trong `HRM.Tests`.
+**Bảng 4.1:** Danh sách chi tiết 26 test cases tự động (`TC01` – `TC26`) trong `HRM.Tests`.
 
-**[Chèn Hình 4.2: Ảnh chụp màn hình chạy lệnh `dotnet test --nologo` hiển thị kết quả `Passed! - Failed: 0, Passed: 20, Skipped: 0, Total: 20`]**
+**[Chèn Hình 4.2: Ảnh chụp màn hình chạy lệnh `dotnet test --nologo` hiển thị kết quả `Passed! - Failed: 0, Passed: 26, Skipped: 0, Total: 26`]**
 
 ---
 
@@ -568,7 +575,7 @@ Nhằm chứng minh tính đúng đắn của các thuật toán tính lương, 
 
 Nhóm sử dụng Git và GitHub (`https://github.com/thivaiv/project-LTHDT`) theo mô hình phân nhánh 3 luồng:
 - **Nhánh `tv1`:** Phát triển toàn bộ phân hệ HR (Entities nhân sự, Exceptions, `EmployeeFactory`, HR Services, `HRMenu`, `EmployeeServiceTests`).
-- **Nhánh `tv2`:** Phát triển phân hệ Cấu hình & Chấm công/Tiền lương (`AppConfig`, `DataContext`, `Shift`/`Attendance`/`Leave`/`Payslip`/`PayrollReport`, `ISalaryStrategy`, `PayrollService`, `PayrollMenu`, `PayrollServiceTests`).
+- **Nhánh `tv2`:** Phát triển phân hệ Cấu hình, Cổng Nhân viên & Chấm công/Tiền lương (`AppConfig`, `DataContext`, `Shift`/`Attendance`/`Leave`/`Payslip`/`PayrollReport`, `ISalaryStrategy`, `PayrollService`, `EmployeeMenu`, `PayrollMenu`, `PayrollServiceTests`).
 - **Nhánh `main`:** Nhánh tích hợp chính thức, tiếp nhận các lượt merge từ `tv1` và `tv2`, đồng bộ cấu trúc thư mục, hạ chuẩn về `.NET 8.0`, bổ sung tài liệu và file đóng gói `.exe`.
 
 Các mốc commit tiêu biểu phản ánh tiến trình xây dựng và tích hợp giữa 2 thành viên đc ghi nhận tại **Bảng 4.2**:
@@ -602,7 +609,7 @@ Trong quá trình thực hiện đồ án, nhóm có sử dụng công cụ AI l
 | **1. Cấu hình & Lưu trữ** | Gợi ý thiết kế `AppConfig` và `DataContext` theo Singleton để đọc/ghi JSON bằng đường dẫn tương đối `./Data/`. | Đã chạy thử kiểm chứng ứng dụng tự sinh `./Data/` trên máy, giữ nguyên dữ liệu mẫu `NV-001`–`NV-004` sau khi tắt và bật lại app. |
 | **2. Áp dụng Patterns** | Triển khai `EmployeeFactory` và tách `ISalaryStrategy` thành 3 lớp chiến lược tính lương (`FullTime`, `PartTime`, `Contract`). | Thành viên tự đối chiếu từng công thức bảo hiểm `10.5%`, thuế `10%`, trần OT `4h/ngày`, kiểm tra toán tử `??` và ép kiểu trong mã nguồn. |
 | **3. Tích hợp & Sửa lỗi** | Rà soát lỗi lệch Target Framework giữa `net10.0` và `net8.0`, đồng bộ chữ ký hàm khi merge `tv1` và `tv2` vào `main`. | Đã thống nhất toàn solution về `net8.0`, xử lý sạch xung đột Git và hợp nhất luồng chạy tại `Program.cs`. |
-| **4. Kiểm thử tự động** | Hỗ trợ khung test xUnit phủ các ca `TC01`–`TC20`, đặc biệt là `Assert.Throws` cho 3 Custom Exceptions. | Chạy thực tế `dotnet test --nologo` thu đc kết quả **20/20 Passed (0 Failed, 0 Skipped)**. |
+| **4. Kiểm thử tự động** | Hỗ trợ khung test xUnit phủ các ca `TC01`–`TC26` (gồm cả quét thẻ `CheckIn`/`CheckOut` và import CSV), đặc biệt là `Assert.Throws` cho 3 Custom Exceptions. | Chạy thực tế `dotnet test --nologo` thu đc kết quả **26/26 Passed (0 Failed, 0 Skipped)**. |
 | **5. Đóng gói & Tài liệu** | Hướng dẫn lệnh `dotnet publish` đóng gói single-file `.exe` (`win-x64`) và chuẩn hóa sơ đồ Mermaid cho slide/báo cáo. | Đã test chạy trực tiếp file `publish/HRM.ConsoleApp.exe` cho exit code `0` và đối chiếu từng tên class/method trên sơ đồ khớp `100%` code thật. |
 
 **Bảng 4.3:** Nhật ký minh chứng sử dụng AI có trách nhiệm trong đồ án HRM Solution.
@@ -614,14 +621,14 @@ Trong quá trình thực hiện đồ án, nhóm có sử dụng công cụ AI l
 ### Kết luận
 
 Đồ án **Hệ thống Quản lý Nhân sự & Tính lương (HRM Solution)** đã hoàn thành trọn vẹn toàn bộ yêu cầu phân tích, thiết kế, cài đặt, kiểm thử và đóng gói của môn Lập trình Hướng đối tượng:
-- Hiện thực hóa đầy đủ `8` Use Cases (`UC01`–`UC08`) và `8` quy tắc nghiệp vụ (`BR01`–`BR08`) trên kiến trúc **3 tầng** rõ ràng.
+- Hiện thực hóa đầy đủ `8` Use Cases (`UC01`–`UC08`) và `8` quy tắc nghiệp vụ (`BR01`–`BR08`) trên kiến trúc **3 tầng** với 3 giao diện tách vai trò (`HRMenu`, `EmployeeMenu`, `PayrollMenu`).
 - Vận dụng chuẩn xác **4 tính chất OOP**, các nguyên lý **SOLID** (`SRP`, `OCP`, `LSP`, `DIP`) cùng **3 Design Patterns** (`Singleton`, `Factory`, `Strategy`) và `3` Custom Exceptions chuyên biệt.
-- Đảm bảo độ tin cậy thông qua **20/20 ca kiểm thử xUnit thành công**, đóng gói file `.exe` chạy độc lập và lưu vết minh bạch lịch sử Git cùng nhật ký dùng AI.
+- Đảm bảo độ tin cậy thông qua **26/26 ca kiểm thử xUnit thành công**, đóng gói file `.exe` chạy độc lập và lưu vết minh bạch lịch sử Git cùng nhật ký dùng AI.
 
 ### Hướng phát triển tương lai
 
 Nhờ kiến trúc phân tầng và sự tách biệt qua các Service Interfaces (`IEmployeeService`, `IDepartmentService`, `IContractService`, `IPayrollService`), hệ thống dễ dàng mở rộng theo 4 hướng mà ko cần viết lại phần lõi nghiệp vụ:
 1. **Nâng cấp tầng lưu trữ sang CSDL quan hệ:** Thay thế `DataContext` JSON bằng Entity Framework Core + SQLite/SQL Server chỉ bằng cách cài đặt lại lớp cung cấp dữ liệu phía sau các Interface hiện có.
-2. **Bổ sung giao diện đồ họa (Web / Desktop UI):** Giữ nguyên toàn bộ tầng Services, Strategies, Entities để gắn lên giao diện WPF, WinForms hoặc ASP.NET Core Web API/React thay cho Console `HRMenu`/`PayrollMenu`.
+2. **Bổ sung giao diện đồ họa (Web / Desktop UI):** Giữ nguyên toàn bộ tầng Services, Strategies, Entities để gắn lên giao diện WPF, WinForms hoặc ASP.NET Core Web API/React thay cho Console `HRMenu`/`EmployeeMenu`/`PayrollMenu`.
 3. **Tích hợp đầy đủ `Shift.Coefficient` vào công thức chấm công – tính lương:** Liên kết thực thể `Shift` (đã có sẵn thuộc tính `Coefficient` và hàm `IsNightShift()`) vào `AttendanceRecord` để tự động nhân hệ số ca đêm hoặc ca ngày lễ.
 4. **Phân quyền đăng nhập theo vai trò (`Role-based Access`):** Bổ sung cơ chế xác thực tài khoản để `HR Staff`, `Manager` và `Accountant` chỉ truy cập đúng chức năng thuộc thẩm quyền của mình khi đăng nhập.

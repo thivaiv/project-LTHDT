@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using HRM.ConsoleApp.Entities;
 using HRM.ConsoleApp.Factories;
 using HRM.ConsoleApp.Services.Interfaces;
@@ -32,6 +33,7 @@ public sealed class HRMenu {
                     case "7": SearchByName(); break;
                     case "8": FilterByDepartment(); break;
                     case "9": ListEmployees(); break;
+                    case "10": ListDepartments(); break;
                     case "0": return;
                     default: Console.WriteLine("Lựa chọn không hợp lệ."); break;
                 }
@@ -60,7 +62,7 @@ public sealed class HRMenu {
     }
     // Cho nhân viên nghỉ việc
     private void DeactivateEmployee() {
-        var deactivated = _employees.Deactivate(PromptRequired("Mã nhân viên"));
+        var deactivated = _employees.Deactivate(SelectEmployeeId("Chọn nhân viên nghỉ việc"));
         Console.WriteLine(deactivated ? "Đã cho nhân viên nghỉ việc." : "Không tìm thấy nhân viên.");
     }
     // Thêm phòng ban
@@ -70,8 +72,10 @@ public sealed class HRMenu {
     }
     // Bổ nhiệm quản lý phòng ban
     private void AssignManager() {
+        PrintQuickDepartments();
         var departmentId = PromptRequired("Mã phòng ban");
-        var manager = _employees.GetById(PromptRequired("Mã quản lý")) as Manager
+        var managerId = SelectEmployeeId("Chọn quản lý", onlyManagers: true);
+        var manager = _employees.GetById(managerId) as Manager
             ?? throw new ArgumentException("Không tìm thấy quản lý.");
 
         Console.WriteLine(_departments.AssignManager(departmentId, manager)
@@ -80,22 +84,41 @@ public sealed class HRMenu {
     }
     // Điều chuyển phòng ban cho nhân viên
     private void TransferEmployee() {
-        var transferred = _departments.TransferEmployee(
-            PromptRequired("Mã phòng ban hiện tại"),
-            PromptRequired("Mã phòng ban mới"),
-            PromptRequired("Mã nhân viên"));
+        PrintQuickDepartments();
+        var fromDept = PromptRequired("Mã phòng ban hiện tại");
+        var toDept = PromptRequired("Mã phòng ban mới");
+        var empId = SelectEmployeeId("Chọn nhân viên cần chuyển");
+        var transferred = _departments.TransferEmployee(fromDept, toDept, empId);
 
         Console.WriteLine(transferred ? "Đã chuyển phòng ban cho nhân viên." : "Không tìm thấy nhân viên hoặc phòng ban.");
     }
     // Tìm kiếm nhân viên theo tên
     private void SearchByName() => PrintEmployees(_employees.SearchByName(PromptRequired("Từ khóa họ tên")));
     // Lọc theo danh sách phòng ban
-    private void FilterByDepartment() => PrintEmployees(_employees.GetByDepartment(PromptRequired("Mã phòng ban")));
+    private void FilterByDepartment() {
+        PrintQuickDepartments();
+        PrintEmployees(_employees.GetByDepartment(PromptRequired("Mã phòng ban")));
+    }
     //Hiển thị danh sách nhân viên
     private void ListEmployees() => PrintEmployees(_employees.GetAll());
+    // hiển thị danh sách phòng ban hiện có
+    private void ListDepartments() {
+        var depts = _departments.GetAll();
+        if (depts.Count == 0) {
+            Console.WriteLine("Chưa có phòng ban nào.");
+            return;
+        }
+
+        Console.WriteLine("\nDanh sách phòng ban:");
+        foreach (var d in depts) {
+            var mgr = string.IsNullOrWhiteSpace(d.ManagerId) ? "Chưa có" : d.ManagerId;
+            Console.WriteLine($"{d.DepartmentId} | {d.DepartmentName} | QL: {mgr} | Số NV: {d.Employees.Count}");
+        }
+    }
     
     private Employee CreateEmployeeFromInput() {
         var type = PromptEmployeeType();
+        PrintQuickDepartments();
         var data = new EmployeeData(
             PromptRequired("Mã nhân viên (vd: NV-001)"),
             PromptRequired("Họ và tên"),
@@ -115,9 +138,54 @@ public sealed class HRMenu {
         return EmployeeFactory.CreateEmployee(type, data);
     }
 
+    // lấy nhãn vai trò ngắn gọn để hiển thị dễ nhìn
+    private static string GetRoleLabel(Employee employee) => employee switch {
+        Manager => "Manager",
+        FullTimeEmployee => "FullTime",
+        PartTimeEmployee => "PartTime",
+        ContractEmployee => "Contract",
+        _ => "Employee"
+    };
+
+    // in nhanh các phòng ban hiện có trước khi yêu cầu nhập mã phòng
+    private void PrintQuickDepartments() {
+        var depts = _departments.GetAll();
+        if (depts.Count == 0) {
+            Console.WriteLine("Phòng ban hiện có: (Chưa có phòng ban)");
+            return;
+        }
+
+        var parts = depts.Select(d => {
+            var mgr = string.IsNullOrWhiteSpace(d.ManagerId) ? "Chưa có" : d.ManagerId;
+            return $"[{d.DepartmentId}] {d.DepartmentName} (QL: {mgr})";
+        });
+        Console.WriteLine($"Phòng ban hiện có: {string.Join(" | ", parts)}");
+    }
+
+    // chọn nhân viên theo stt hoặc nhập trực tiếp mã nhân viên
+    private string SelectEmployeeId(string prompt, bool onlyManagers = false) {
+        var list = (onlyManagers ? _employees.GetAll().Where(e => e is Manager) : _employees.GetAll()).ToList();
+        if (list.Count == 0) {
+            Console.WriteLine(onlyManagers ? "  (Chưa có quản lý nào)" : "  (Chưa có nhân viên nào)");
+            return PromptRequired($"{prompt} (mã NV)");
+        }
+
+        Console.WriteLine(onlyManagers ? "Danh sách quản lý hiện có:" : "Danh sách nhân viên hiện có:");
+        for (var i = 0; i < list.Count; i++) {
+            var e = list[i];
+            var status = e.IsActive ? "Đang làm" : "Đã nghỉ";
+            Console.WriteLine($"  [{i + 1}] {e.Id} | {e.FullName} | {GetRoleLabel(e)} | Phòng {e.DepartmentId} | {status}");
+        }
+
+        var raw = PromptRequired($"{prompt} (nhập STT 1-{list.Count} hoặc mã NV)");
+        return int.TryParse(raw, out var idx) && idx >= 1 && idx <= list.Count
+            ? list[idx - 1].Id
+            : raw;
+    }
+
     private static void PrintEmployees(IEnumerable<Employee> employees) {
         foreach (var employee in employees) {
-            Console.WriteLine($"{employee.Id} | {employee.FullName} | {employee.DepartmentId} | Đang làm việc: {employee.IsActive}");
+            Console.WriteLine($"{employee.Id} | {employee.FullName} | {GetRoleLabel(employee)} | Phòng {employee.DepartmentId} | Đang làm việc: {employee.IsActive}");
         }
     }
 
@@ -160,6 +228,7 @@ public sealed class HRMenu {
         Console.WriteLine("7. Tìm nhân viên theo tên");
         Console.WriteLine("8. Lọc nhân viên theo phòng ban");
         Console.WriteLine("9. Hiển thị danh sách nhân viên");
+        Console.WriteLine("10. Hiển thị danh sách phòng ban");
         Console.WriteLine("0. Thoát");
     }
 }

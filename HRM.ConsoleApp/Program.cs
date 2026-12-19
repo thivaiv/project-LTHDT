@@ -19,6 +19,7 @@ internal class Program
         IPayrollService payrollService = new PayrollService(context);
 
         var hrMenu = new HRMenu(employeeService, departmentService);
+        var employeeMenu = new EmployeeMenu(employeeService, payrollService);
         var payrollMenu = new PayrollMenu(payrollService);
 
         while (true)
@@ -29,10 +30,11 @@ internal class Program
             Console.WriteLine("           HỆ THỐNG QUẢN LÝ NHÂN SỰ (HRM)           ");
             Console.WriteLine("====================================================");
             Console.ResetColor();
-            Console.WriteLine("1. Quản lý Hồ sơ Nhân sự, Phòng ban & Hợp đồng");
-            Console.WriteLine("2. Quản lý Chấm công, Nghỉ phép & Tiền lương");
+            Console.WriteLine("1. Phân hệ Nhân sự (HR Admin) — Hồ sơ, Phòng ban & Hợp đồng");
+            Console.WriteLine("2. Cổng Nhân viên (Employee) — Tự quét thẻ chấm công & Nghỉ phép");
+            Console.WriteLine("3. Phân hệ Tiền lương (Accountant / Manager) — Duyệt phép, Tính & Khóa lương");
             Console.WriteLine("0. Thoát chương trình");
-            Console.Write("Chọn phân hệ (0-2): ");
+            Console.Write("Chọn phân hệ (0-3): ");
 
             var choice = Console.ReadLine()?.Trim();
             if (choice == "0")
@@ -47,6 +49,9 @@ internal class Program
                     hrMenu.Run();
                     break;
                 case "2":
+                    employeeMenu.Show();
+                    break;
+                case "3":
                     payrollMenu.Show();
                     break;
                 default:

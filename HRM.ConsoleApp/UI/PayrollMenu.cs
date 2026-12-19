@@ -22,18 +22,17 @@ public class PayrollMenu
         while (true)
         {
             Console.WriteLine();
-            Console.WriteLine("====================================================");
-            Console.WriteLine("       QUẢN LÝ CHẤM CÔNG, NGHỈ PHÉP & TIỀN LƯƠNG    ");
-            Console.WriteLine("====================================================");
-            Console.WriteLine("1. Ghi nhận chấm công hàng ngày");
-            Console.WriteLine("2. Xem lịch sử chấm công");
-            Console.WriteLine("3. Nộp đơn xin nghỉ phép");
-            Console.WriteLine("4. Duyệt / Từ chối đơn nghỉ phép");
-            Console.WriteLine("5. Tính bảng lương tháng");
-            Console.WriteLine("6. Khóa sổ bảng lương");
-            Console.WriteLine("7. Xem và in phiếu lương");
+            Console.WriteLine("=====================================================================");
+            Console.WriteLine("  QUẢN LÝ TIỀN LƯƠNG & DUYỆT NGHỈ PHÉP (ACCOUNTANT / MANAGER)");
+            Console.WriteLine("=====================================================================");
+            Console.WriteLine("1. Đồng bộ dữ liệu máy chấm công (Import swipe_logs.csv)");
+            Console.WriteLine("2. Xem lịch sử chấm công nhân viên");
+            Console.WriteLine("3. Duyệt / Từ chối đơn nghỉ phép");
+            Console.WriteLine("4. Tính bảng lương tháng");
+            Console.WriteLine("5. Khóa sổ bảng lương");
+            Console.WriteLine("6. Xem và in phiếu lương");
             Console.WriteLine("0. Back");
-            Console.Write("Chọn chức năng (0-7): ");
+            Console.Write("Chọn chức năng (0-6): ");
 
             var choice = Console.ReadLine()?.Trim();
             if (choice == "0") break;
@@ -42,13 +41,12 @@ public class PayrollMenu
             {
                 switch (choice)
                 {
-                    case "1": HandleLogAttendance(); break;
+                    case "1": HandleImportSwipeLogs(); break;
                     case "2": HandleViewAttendance(); break;
-                    case "3": HandleSubmitLeave(); break;
-                    case "4": HandleReviewLeave(); break;
-                    case "5": HandleGeneratePayroll(); break;
-                    case "6": HandleLockPayroll(); break;
-                    case "7": HandleExportPayslip(); break;
+                    case "3": HandleReviewLeave(); break;
+                    case "4": HandleGeneratePayroll(); break;
+                    case "5": HandleLockPayroll(); break;
+                    case "6": HandleExportPayslip(); break;
                     default:
                         Console.WriteLine("Lựa chọn ko hợp lệ, nhập lại nhé!");
                         break;
@@ -63,40 +61,36 @@ public class PayrollMenu
         }
     }
 
-    // xử lý nhập liệu chấm công
-    private void HandleLogAttendance()
+    // đồng bộ hàng loạt dữ liệu quét thẻ từ file csv
+    private void HandleImportSwipeLogs()
     {
-        Console.WriteLine("\n--- GHI NHẬN CHẤM CÔNG ---");
-        Console.Write("Nhập mã nhân viên (vd: NV-001): ");
-        var id = Console.ReadLine()?.Trim() ?? "";
+        Console.WriteLine("\n--- ĐỒNG BỘ DỮ LIỆU MÁY CHẤM CÔNG ---");
+        Console.Write("Đường dẫn file CSV (Enter = dùng/tạo mẫu ./Data/swipe_logs.csv): ");
+        var input = Console.ReadLine()?.Trim();
+        var path = string.IsNullOrEmpty(input) ? _payrollService.GenerateSampleSwipeLogs() : input;
 
-        Console.Write("Ngày làm việc (dd/MM/yyyy, để trống = hôm nay): ");
-        var dateStr = Console.ReadLine()?.Trim();
-        var date = string.IsNullOrEmpty(dateStr)
-            ? DateOnly.FromDateTime(DateTime.Today)
-            : DateOnly.ParseExact(dateStr, "dd/MM/yyyy");
-
-        Console.Write("Giờ check-in (HH:mm, vd: 08:00): ");
-        var checkIn = TimeOnly.ParseExact(Console.ReadLine()?.Trim() ?? "08:00", "HH:mm");
-
-        Console.Write("Giờ check-out (HH:mm, vd: 17:30): ");
-        var checkOut = TimeOnly.ParseExact(Console.ReadLine()?.Trim() ?? "17:30", "HH:mm");
-
-        var record = _payrollService.LogAttendance(id, date, checkIn, checkOut);
+        var result = _payrollService.ImportSwipeLogs(path);
         Console.ForegroundColor = ConsoleColor.Green;
-        Console.WriteLine($"[OK] Chấm công thành công! Giờ làm: {record.ActualHours}h | Tăng ca: {record.OtHours}h | Đi muộn: {(record.IsLate() ? "Có" : "Không")}");
+        Console.WriteLine($"[OK] Đọc file {path} | Thành công: {result.Imported} | Bỏ qua (đã có): {result.Skipped} | Lỗi: {result.Errors.Count}");
         Console.ResetColor();
+
+        if (result.Errors.Count > 0)
+        {
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            foreach (var err in result.Errors)
+            {
+                Console.WriteLine($"  - {err}");
+            }
+            Console.ResetColor();
+        }
     }
 
     // in bảng lịch sử chấm công theo tháng
     private void HandleViewAttendance()
     {
         Console.WriteLine("\n--- LỊCH SỬ CHẤM CÔNG ---");
-        Console.Write("Nhập mã nhân viên: ");
-        var id = Console.ReadLine()?.Trim() ?? "";
-
-        Console.Write("Nhập tháng/năm (MM/yyyy, vd: 12/2026): ");
-        var monthYear = Console.ReadLine()?.Trim() ?? DateTime.Today.ToString("MM/yyyy");
+        var id = SelectEmployeeId("Nhập mã nhân viên");
+        var monthYear = ReadMonthYear("Nhập tháng/năm (MM/yyyy, vd: 12/2026)");
 
         var list = _payrollService.GetAttendances(id, monthYear);
         if (list.Count == 0)
@@ -110,39 +104,9 @@ public class PayrollMenu
         Console.WriteLine(new string('-', 58));
         foreach (var item in list)
         {
-            Console.WriteLine($"{item.Date:dd/MM/yyyy,-12} | {item.CheckIn,-10} | {item.CheckOut,-10} | {item.ActualHours,-8} | {item.OtHours,-8}");
+            var outText = item.CheckOut?.ToString("HH:mm") ?? "Chưa ra";
+            Console.WriteLine($"{item.Date:dd/MM/yyyy,-12} | {item.CheckIn,-10} | {outText,-10} | {item.ActualHours,-8} | {item.OtHours,-8}");
         }
-    }
-
-    // nộp đơn xin nghỉ phép mới
-    private void HandleSubmitLeave()
-    {
-        Console.WriteLine("\n--- NỘP ĐƠN XIN NGHỈ PHÉP ---");
-        Console.Write("Nhập mã nhân viên: ");
-        var id = Console.ReadLine()?.Trim() ?? "";
-
-        Console.Write("Ngày bắt đầu nghỉ (dd/MM/yyyy): ");
-        var start = DateOnly.ParseExact(Console.ReadLine()?.Trim() ?? "", "dd/MM/yyyy");
-
-        Console.Write("Ngày kết thúc nghỉ (dd/MM/yyyy): ");
-        var end = DateOnly.ParseExact(Console.ReadLine()?.Trim() ?? "", "dd/MM/yyyy");
-
-        Console.Write("Loại nghỉ (1: Phép năm có lương, 2: Nghỉ ốm, 3: Nghỉ ko lương): ");
-        var typeChoice = Console.ReadLine()?.Trim();
-        var (leaveType, isPaid) = typeChoice switch
-        {
-            "2" => ("SICK", true),
-            "3" => ("UNPAID", false),
-            _ => ("ANNUAL", true)
-        };
-
-        Console.Write("Lý do nghỉ: ");
-        var reason = Console.ReadLine()?.Trim() ?? "";
-
-        var req = _payrollService.SubmitLeaveRequest(id, start, end, leaveType, reason, isPaid);
-        Console.ForegroundColor = ConsoleColor.Green;
-        Console.WriteLine($"[OK] Đã tạo đơn {req.RequestId} ({req.GetLeaveDays()} ngày) | Trạng thái: {req.Status}");
-        Console.ResetColor();
     }
 
     // duyệt hoặc từ chối các đơn nghỉ đang chờ
@@ -157,13 +121,18 @@ public class PayrollMenu
         }
 
         Console.WriteLine("Danh sách đơn đang chờ:");
-        foreach (var r in pending)
+        for (var i = 0; i < pending.Count; i++)
         {
-            Console.WriteLine($"- {r.RequestId} | NV: {r.EmployeeId} | {r.StartDate:dd/MM} -> {r.EndDate:dd/MM} ({r.GetLeaveDays()} ngày) | {r.LeaveType} | Lý do: {r.Reason}");
+            var r = pending[i];
+            Console.WriteLine($"  [{i + 1}] {r.RequestId} | NV: {r.EmployeeId} | {r.StartDate:dd/MM} -> {r.EndDate:dd/MM} ({r.GetLeaveDays()} ngày) | {r.LeaveType} | Lý do: {r.Reason}");
         }
 
-        Console.Write("\nNhập mã đơn cần xử lý: ");
-        var reqId = Console.ReadLine()?.Trim() ?? "";
+        Console.Write($"\nChọn đơn cần xử lý (nhập STT 1-{pending.Count} hoặc mã đơn): ");
+        var raw = Console.ReadLine()?.Trim() ?? "";
+        // nhập số thì hiểu là STT, còn lại coi như mã đơn
+        var reqId = int.TryParse(raw, out var idx) && idx >= 1 && idx <= pending.Count
+            ? pending[idx - 1].RequestId
+            : raw;
 
         Console.Write("Chọn (1: Duyệt, 2: Từ chối): ");
         var approved = Console.ReadLine()?.Trim() == "1";
@@ -178,8 +147,7 @@ public class PayrollMenu
     private void HandleGeneratePayroll()
     {
         Console.WriteLine("\n--- TÍNH BẢNG LƯƠNG THÁNG ---");
-        Console.Write("Nhập tháng/năm (MM/yyyy, vd: 12/2026): ");
-        var monthYear = Console.ReadLine()?.Trim() ?? DateTime.Today.ToString("MM/yyyy");
+        var monthYear = ReadMonthYear("Nhập tháng/năm (MM/yyyy, vd: 12/2026)");
 
         var report = _payrollService.GenerateMonthlyPayroll(monthYear);
         Console.ForegroundColor = ConsoleColor.Cyan;
@@ -199,8 +167,7 @@ public class PayrollMenu
     private void HandleLockPayroll()
     {
         Console.WriteLine("\n--- KHÓA SỔ BẢNG LƯƠNG ---");
-        Console.Write("Nhập tháng/năm muốn khóa (MM/yyyy, vd: 12/2026): ");
-        var monthYear = Console.ReadLine()?.Trim() ?? DateTime.Today.ToString("MM/yyyy");
+        var monthYear = ReadMonthYear("Nhập tháng/năm muốn khóa (MM/yyyy, vd: 12/2026)");
 
         _payrollService.LockPayroll(monthYear);
         Console.ForegroundColor = ConsoleColor.Yellow;
@@ -212,16 +179,61 @@ public class PayrollMenu
     private void HandleExportPayslip()
     {
         Console.WriteLine("\n--- XEM & IN PHIẾU LƯƠNG ---");
-        Console.Write("Nhập mã nhân viên: ");
-        var id = Console.ReadLine()?.Trim() ?? "";
-
-        Console.Write("Nhập tháng/năm (MM/yyyy, vd: 12/2026): ");
-        var monthYear = Console.ReadLine()?.Trim() ?? DateTime.Today.ToString("MM/yyyy");
+        var id = SelectEmployeeId("Nhập mã nhân viên");
+        var monthYear = ReadMonthYear("Nhập tháng/năm (MM/yyyy, vd: 12/2026)");
 
         var receipt = _payrollService.ExportPayslip(id, monthYear);
         Console.ForegroundColor = ConsoleColor.Green;
         Console.WriteLine();
         Console.WriteLine(receipt);
         Console.ResetColor();
+    }
+
+    // in danh sách nhân viên có STT để chọn nhanh theo STT hoặc mã NV
+    private string SelectEmployeeId(string prompt)
+    {
+        var emps = _context.Employees;
+        for (var i = 0; i < emps.Count; i++)
+        {
+            var e = emps[i];
+            Console.WriteLine($"  [{i + 1}] {e.Id} | {e.FullName} | Phòng {e.DepartmentId} | {(e.IsActive ? "Đang làm" : "Đã nghỉ")}");
+        }
+
+        Console.Write($"{prompt} (nhập STT 1-{emps.Count} hoặc mã NV): ");
+        var raw = Console.ReadLine()?.Trim() ?? "";
+
+        return int.TryParse(raw, out var idx) && idx >= 1 && idx <= emps.Count
+            ? emps[idx - 1].Id
+            : raw;
+    }
+
+    // đọc tháng/năm, hiển thị sẵn các kỳ đang có dữ liệu để người dùng khỏi phải nhớ
+    private string ReadMonthYear(string prompt)
+    {
+        var months = _context.Attendances
+            .Select(a => $"{a.Date.Month:D2}/{a.Date.Year}")
+            .Concat(_context.PayrollReports.Select(r => r.MonthYear))
+            .Where(m => !string.IsNullOrWhiteSpace(m))
+            .Distinct()
+            // sắp xếp theo đúng thứ tự thời gian (năm rồi tới tháng)
+            .OrderBy(m =>
+            {
+                var parts = m.Split('/');
+                return parts.Length == 2 && int.TryParse(parts[1], out var year) && int.TryParse(parts[0], out var month)
+                    ? year * 100 + month
+                    : int.MaxValue;
+            })
+            .ToList();
+
+        if (months.Count > 0)
+        {
+            Console.WriteLine($"Các kỳ đang có dữ liệu: {string.Join(", ", months)}");
+        }
+
+        Console.Write($"{prompt} (để trống = {DateTime.Today:MM/yyyy}): ");
+        var raw = Console.ReadLine()?.Trim();
+
+        // để trống thì lấy tháng hiện tại
+        return string.IsNullOrWhiteSpace(raw) ? DateTime.Today.ToString("MM/yyyy") : raw;
     }
 }

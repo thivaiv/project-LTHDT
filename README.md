@@ -10,8 +10,8 @@
   - Thiết kế hệ thống phân cấp nhân sự (`Person`, `Employee`, `FullTimeEmployee`, `PartTimeEmployee`, `ContractEmployee`, `Manager`), `Department`, `Contract`.
   - Custom Exceptions (`InvalidEmployeeDataException`), Factory (`EmployeeFactory`), Services (`EmployeeService`, `DepartmentService`, `ContractService`), UI (`HRMenu`) và bộ unit test HR (`TC01`–`TC10`).
 - **Thành viên 2 (TV2 — Phân hệ Chấm công, Nghỉ phép & Tính lương):**
-  - Thiết kế cấu hình & dữ liệu tập trung (`AppConfig`, `DataContext`), `Shift`, `AttendanceRecord`, `LeaveRequest`, `Payslip`, `PayrollReport`.
-  - Custom Exceptions (`AttendanceViolationException`, `PayrollLockedException`), Strategy (`ISalaryStrategy` + 3 chiến lược tính lương), `PayrollService`, UI (`PayrollMenu`), tích hợp `Program.cs`, đóng gói `.exe` và bộ unit test Payroll (`TC11`–`TC20`).
+  - Thiết kế cấu hình & dữ liệu tập trung (`AppConfig`, `DataContext`), `Shift`, `AttendanceRecord` (hỗ trợ `CheckOut` nullable & `RecordCheckOut()`), `LeaveRequest`, `Payslip`, `PayrollReport`, `SwipeImportResult`.
+  - Custom Exceptions (`AttendanceViolationException`, `PayrollLockedException`), Strategy (`ISalaryStrategy` + 3 chiến lược tính lương), `PayrollService` (quét thẻ `CheckIn`/`CheckOut`, đồng bộ `swipe_logs.csv`), UI (`EmployeeMenu`, `PayrollMenu`), tích hợp `Program.cs`, đóng gói `.exe` và bộ unit test Payroll (`TC11`–`TC26`).
 
 *(Ghi chú: Nhóm có thể điền thêm Họ tên & MSSV cụ thể của TV1, TV2 trước khi nộp bản cứng nếu giảng viên yêu cầu.)*
 
@@ -26,18 +26,15 @@ HRM_Solution/
 ├── README.md
 ├── docs/
 │   ├── QuyUoc_MaDuAn.md                  # Quy ước đặt mã NV, PB, HĐ, PS...
-│   ├── ai_prompts.md                     # Tài liệu minh chứng sử dụng AI có trách nhiệm
 │   ├── BaoCao_HRM_NoiDung.md             # Nội dung báo cáo đồ án (bản thô Markdown)
-│   ├── HRM_Slide_Deck_Pro_17Slides.html  # Slide thuyết trình 17 trang (xuất PNG/SVG & Q&A)
 │   ├── Slide_Content_HRM.md              # Đặc tả nội dung slide & tư duy thiết kế
 │   ├── KeHoach_BTL_HRM.pdf               # Kế hoạch phân công & lộ trình thực hiện BTL
-│   ├── QuyUoc_ThongNhat_2TV.pdf          # Quy ước thống nhất giao tiếp code giữa 2 thành viên
 │   └── diagrams/                         # Bộ 9 sơ đồ UML / UseCase / Sequence (PNG + svg/)
 ├── publish/
 │   └── HRM.ConsoleApp.exe                # File chạy độc lập (win-x64)
 ├── HRM.ConsoleApp/
 │   ├── HRM.ConsoleApp.csproj
-│   ├── Program.cs                        # Điểm khởi chạy chính, kết nối HRMenu & PayrollMenu
+│   ├── Program.cs                        # Điểm khởi chạy chính, kết nối 3 phân hệ UI
 │   ├── Config/
 │   │   ├── AppConfig.cs                  # Singleton cấu hình quy tắc lương/thuế/OT (./Data/config.json)
 │   │   └── DataContext.cs                # Singleton quản lý dữ liệu JSON & dữ liệu mẫu ban đầu
@@ -77,12 +74,13 @@ HRM_Solution/
 │   │   ├── ContractService.cs
 │   │   └── PayrollService.cs
 │   └── UI/
-│       ├── HRMenu.cs                     # Giao diện console phân hệ HR
-│       └── PayrollMenu.cs                # Giao diện console phân hệ Chấm công & Lương
+│       ├── HRMenu.cs                     # Giao diện console phân hệ Nhân sự (HR Admin)
+│       ├── EmployeeMenu.cs               # Giao diện Cổng Nhân viên (quét thẻ & nghỉ phép)
+│       └── PayrollMenu.cs                # Giao diện console phân hệ Tiền lương (Accountant / Manager)
 └── HRM.Tests/
     ├── HRM.Tests.csproj
     ├── EmployeeServiceTests.cs           # 10 unit test phân hệ HR (TC01 - TC10)
-    └── PayrollServiceTests.cs            # 10 unit test phân hệ Lương/Chấm công (TC11 - TC20)
+    └── PayrollServiceTests.cs            # 16 unit test phân hệ Lương/Chấm công (TC11 - TC26)
 ```
 
 ## 3. Tính chất OOP & 3 Design Patterns áp dụng
@@ -125,19 +123,19 @@ dotnet build
 # 3. Chạy ứng dụng Console
 dotnet run --project HRM.ConsoleApp
 
-# 4. Chạy toàn bộ 20 unit tests (xUnit)
+# 4. Chạy toàn bộ 26 unit tests (xUnit)
 dotnet test --nologo
 
 # 5. Đóng gói file .exe độc lập (tạo ngoài repo để ko dính file build vào Git)
 dotnet publish HRM.ConsoleApp/HRM.ConsoleApp.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o ../HRM_Publish
 ```
 
-> **Lưu ý dữ liệu:** Khi chạy lần đầu, hệ thống tự tạo thư mục `./Data/` (gồm `config.json`, `employees.json`, `departments.json`, `contracts.json`, `attendances.json`, `leaves.json`, `payroll_reports.json`) vs sẵn 4 nhân viên mẫu (`NV-001` đến `NV-004`).
+> **Lưu ý dữ liệu:** Khi chạy lần đầu, hệ thống tự tạo thư mục `./Data/` (gồm `config.json`, `employees.json`, `departments.json`, `contracts.json`, `attendances.json`, `leaves.json`, `payroll_reports.json`) vs sẵn 4 nhân viên mẫu (`NV-001` đến `NV-004`). Khi chọn đồng bộ máy chấm công, hệ thống tự sinh file mẫu `./Data/swipe_logs.csv` nếu chưa tồn tại.
 
 ## 6. Kịch bản Demo 5 bước (Checklist bảo vệ)
 
-1. **Bước 1 — Khởi chạy & xem ds dữ liệu mẫu:** Mở `HRM.ConsoleApp`, chọn `1` (Quản lý Nhân sự) để xem ds nhân viên mẫu (`NV-001` Manager IT, `NV-002` FullTime HR, `NV-003` PartTime IT, `NV-004` Contract ACC) và phòng ban.
-2. **Bước 2 — Tạo mới nhân sự qua Factory & kiểm tra Exception:** Thêm 1 nhân viên mới bằng menu HR, thử nhập dữ liệu sai để kiểm chứng `InvalidEmployeeDataException`.
-3. **Bước 3 — Chấm công & xử lý đơn nghỉ phép:** Quay lại menu chính (`0`), chọn `2` (Chấm công & Tính lương), ghi nhận công cho nhân viên (kiểm chứng giới hạn OT `4h`/ngày theo BR03, đi muộn sau `8h30` theo BR04), tạo và duyệt đơn nghỉ phép (BR05).
-4. **Bước 4 — Tính lương đa hình theo Strategy & khóa sổ:** Chạy tính lương tháng cho các loại nhân viên để thấy kết quả khác nhau giữa `FullTimeSalaryStrategy`, `PartTimeSalaryStrategy` và `ContractSalaryStrategy`; thực hiện khóa sổ tháng đó và thử sửa lại chấm công để kiểm chứng `PayrollLockedException` (BR08).
-5. **Bước 5 — Lưu trữ JSON & chạy kiểm thử tự động:** Thoát app (`0`), mở lại để xác nhận dữ liệu vẫn đc lưu trong `./Data/*.json`, sau đó chạy `dotnet test --nologo` để trình bày 20/20 test cases pass.
+1. **Bước 1 — Khởi chạy & quản trị nhân sự (`HRMenu`):** Mở `HRM.ConsoleApp`, chọn `1` (*Phân hệ Nhân sự - HR Admin*) để xem ds nhân viên mẫu (`NV-001` Manager IT, `NV-002` FullTime HR, `NV-003` PartTime IT, `NV-004` Contract ACC) và phòng ban (mục `10`).
+2. **Bước 2 — Tạo mới nhân sự qua Factory & kiểm tra Exception:** Thêm 1 nhân viên mới bằng `HRMenu`, thử nhập dữ liệu sai để kiểm chứng `InvalidEmployeeDataException` (`BR01`).
+3. **Bước 3 — Cổng Nhân viên tự chấm công & nộp đơn (`EmployeeMenu`):** Quay lại menu chính (`0`), chọn `2` (*Cổng Nhân viên - Self-Service*), quét thẻ bằng STT/mã NV để `Check-in` / `Check-out` (kiểm chứng `AttendanceViolationException`, trần OT `4h`/ngày theo BR03, đi muộn > `8h30` theo BR04) và nộp đơn xin nghỉ phép.
+4. **Bước 4 — Đồng bộ máy chấm công, tính lương đa hình & khóa sổ (`PayrollMenu`):** Chọn `3` (*Phân hệ Tiền lương*), chạy mục `1` đồng bộ `./Data/swipe_logs.csv` (kiểm chứng báo cáo `Imported`/`Skipped`/`Errors` & tính idempotent), duyệt đơn nghỉ phép, chạy tính lương tháng đa hình qua `ISalaryStrategy`, sau đó khóa sổ và thử quét thẻ/import lại để kiểm chứng `PayrollLockedException` (`BR08`).
+5. **Bước 5 — Lưu trữ JSON & chạy kiểm thử tự động:** Thoát app (`0`), mở lại để xác nhận dữ liệu vẫn đc lưu trong `./Data/*.json`, sau đó chạy `dotnet test --nologo` để trình bày **26/26 test cases pass** (`TC01`–`TC26`).

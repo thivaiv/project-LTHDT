@@ -29,3 +29,12 @@ TestResults/
 ## OS files
 .DS_Store
 Thumbs.db
+
+## Published single-file binary (>50MB)
+publish/
+
+## Word temp lock files
+~$*.docx
+
+## Local PowerShell cache
+Microsoft/

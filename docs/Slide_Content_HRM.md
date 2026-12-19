@@ -7,20 +7,21 @@ Nền tảng: **C# / .NET 8.0** | Repo: https://github.com/thivaiv/project-LTHDT
 ## 1. Bài Toán, Mục Tiêu & Phạm Vi (Ngắn Gọn)
 
 - **Bài toán:** Doanh nghiệp có nhiều nhóm nhân sự khác biệt cơ chế trả lương (`FullTimeEmployee`, `Manager`, `PartTimeEmployee`, `ContractEmployee`), dễ sai sót khi kiểm soát trần `OT`, đi muộn, ngày phép năm và khóa sổ lương.
-- **Mục tiêu:** Thiết kế kiến trúc **3 tầng**, áp dụng **4 tính chất OOP** + **3 Design Patterns** (`Singleton`, `Factory`, `Strategy`), lưu trữ JSON cục bộ (`./Data/*.json`), kiểm thử tự động xUnit (`20/20 Passed`) và đóng gói chạy độc lập (`publish/HRM.ConsoleApp.exe`).
-- **Phạm vi:** 2 phân hệ tích hợp trong `Program.cs` — **HR** (`UC01`–`UC03`, TV1) và **Chấm công & Lương** (`UC04`–`UC08`, TV2), tuân thủ 8 quy tắc nghiệp vụ `BR01`–`BR08`.
+- **Mục tiêu:** Thiết kế kiến trúc **3 tầng**, áp dụng **4 tính chất OOP** + **3 Design Patterns** (`Singleton`, `Factory`, `Strategy`), lưu trữ JSON & CSV cục bộ (`./Data/*.json`, `swipe_logs.csv`), kiểm thử tự động xUnit (`26/26 Passed`) và đóng gói chạy độc lập (`publish/HRM.ConsoleApp.exe`).
+- **Phạm vi:** 3 phân hệ giao diện tích hợp trong `Program.cs` — **HR Admin** (`HRMenu`: `UC01`–`UC03`, TV1), **Cổng Nhân viên** (`EmployeeMenu`: quét thẻ & nộp đơn `UC05`–`UC06`, TV2) và **Tiền lương** (`PayrollMenu`: đồng bộ CSV, duyệt phép, tính lương, khóa sổ `UC04`–`UC08`, TV2), tuân thủ 8 quy tắc nghiệp vụ `BR01`–`BR08`.
 
 ---
 
 ## 2. Tác Nhân & Quy Trình Nghiệp Vụ
 
-| Tác nhân | Trách nhiệm chính |
-| :--- | :--- |
-| **HR Staff** | Tạo/cập nhật/ngừng hoạt động NV (`UC01`), quản lý phòng ban & điều chuyển (`UC02`), quản lý hợp đồng (`UC03`). |
-| **Manager** | Xem nhân sự phòng ban mình phụ trách, duyệt/từ chối đơn xin nghỉ phép (`UC06`). |
-| **Payroll / Accountant** | Ghi nhận chấm công (`UC05`), tính bảng lương đa hình (`UC07`), khóa sổ tháng & xuất phiếu lương (`UC08`). |
+| Tác nhân | Giao diện | Trách nhiệm chính |
+| :--- | :--- | :--- |
+| **HR Staff** | `HRMenu` | Tạo/cập nhật/ngừng hoạt động NV (`UC01`), quản lý phòng ban & điều chuyển (`UC02`), quản lý hợp đồng (`UC03`). |
+| **Employee** | `EmployeeMenu` | Tự quét thẻ `Check-in`/`Check-out` (`UC05`), xem lịch sử công cá nhân, nộp & theo dõi đơn nghỉ phép (`UC06`). |
+| **Manager** | `HRMenu`, `PayrollMenu` | Xem nhân sự phòng ban mình phụ trách (`UC02`), duyệt/từ chối đơn xin nghỉ phép (`UC06`). |
+| **Payroll / Accountant** | `PayrollMenu` | Đồng bộ máy chấm công `swipe_logs.csv` (`UC05`), tính bảng lương đa hình (`UC07`), khóa sổ tháng & xuất phiếu lương (`UC08`). |
 
-**Luồng nghiệp vụ khép kín 5 bước:** Khởi tạo `AppConfig` + `DataContext` -> Tiếp nhận NV & gắn phòng ban/hợp đồng -> Chấm công & duyệt nghỉ phép -> Chạy tính lương đa hình theo từng loại NV -> Khóa sổ (`LOCKED`) & in phiếu lương (`Payslip`).
+**Luồng nghiệp vụ khép kín 5 bước:** Khởi tạo `AppConfig` + `DataContext` -> Tiếp nhận NV & gắn phòng ban/hợp đồng (`HRMenu`) -> NV tự quét thẻ & nộp phép (`EmployeeMenu`) / Kế toán đồng bộ `swipe_logs.csv` & duyệt phép (`PayrollMenu`) -> Chạy tính lương đa hình theo từng loại NV -> Khóa sổ (`LOCKED`) & in phiếu lương (`Payslip`).
 
 ---
 
@@ -29,6 +30,7 @@ Nền tảng: **C# / .NET 8.0** | Repo: https://github.com/thivaiv/project-LTHDT
 ```mermaid
 flowchart LR
     HR["HR Staff"]
+    EMP["Employee"]
     MGR["Manager"]
     ACC["Payroll / Accountant"]
 
@@ -36,8 +38,8 @@ flowchart LR
         UC01["UC01: Quản lý hồ sơ Nhân viên"]
         UC02["UC02: Quản lý Phòng ban & Điều chuyển"]
         UC03["UC03: Quản lý Hợp đồng lao động"]
-        UC04["UC04: Cấu hình & Lưu trữ JSON"]
-        UC05["UC05: Chấm công & Lịch sử công"]
+        UC04["UC04: Cấu hình & Lưu trữ JSON/CSV"]
+        UC05["UC05: Chấm công (Quét thẻ & Import CSV)"]
         UC06["UC06: Nộp & Duyệt đơn nghỉ phép"]
         UC07["UC07: Tính bảng lương đa hình"]
         UC08["UC08: Khóa sổ & Xuất phiếu lương"]
@@ -46,10 +48,11 @@ flowchart LR
     HR --> UC01
     HR --> UC02
     HR --> UC03
+    EMP --> UC05
+    EMP --> UC06
     MGR --> UC02
     MGR --> UC06
     ACC --> UC05
-    ACC --> UC06
     ACC --> UC07
     ACC --> UC08
 
@@ -63,13 +66,13 @@ flowchart LR
 | Mã UC | Nghiệp vụ cốt lõi | Rule & Exception kiểm soát |
 | :--- | :--- | :--- |
 | **UC01** | Thêm, sửa, cho nghỉ việc, tìm & lọc NV | **BR01:** Mã `^NV-\d{3}$`, >= 18 tuổi, Email chuẩn, số tiền/tỷ lệ >= 0 -> `InvalidEmployeeDataException`. |
-| **UC02** | Tạo phòng, gắn NV, bổ nhiệm quản lý, điều chuyển | **BR07:** Tối đa 1 `Manager`/phòng ban -> `InvalidOperationException`. |
+| **UC02** | Tạo phòng, xem ds phòng, gắn NV, bổ nhiệm quản lý, điều chuyển | **BR07:** Tối đa 1 `Manager`/phòng ban -> `InvalidOperationException`. |
 | **UC03** | Thêm, gia hạn +1 năm, chấm dứt hợp đồng | **BR02:** Quản lý trạng thái hiệu lực `Contract.IsActive`. |
-| **UC04** | Đọc/ghi cấu hình & 6 tập dữ liệu JSON | `AppConfig` + `DataContext` (`Singleton`) lưu tại `./Data/*.json`. |
-| **UC05** | Ghi nhận & xem lịch sử chấm công | **BR03:** `CheckOut > CheckIn` (`AttendanceViolationException`), max `8h` chuẩn + trần `OT 4h/ngày`, muộn > `08:30`. |
-| **UC06** | Nộp & duyệt/từ chối đơn xin nghỉ phép | **BR04:** `ANNUAL`/`SICK`/`UNPAID`; `EndDate >= StartDate`; tối đa `12` ngày phép có lương/năm. |
+| **UC04** | Đọc/ghi cấu hình, 6 tập JSON & `swipe_logs.csv` | `AppConfig` + `DataContext` (`Singleton`) lưu tại `./Data/*.json`. |
+| **UC05** | Quét thẻ `CheckIn`/`CheckOut`, đồng bộ `swipe_logs.csv` & xem lịch sử | **BR03:** `CheckOut > CheckIn`, cấm Check-in trùng/Check-out trước Check-in (`AttendanceViolationException`), max `8h` chuẩn + trần `OT 4h/ngày`, muộn > `08:30`, chặn NV ngừng hoạt động. |
+| **UC06** | NV nộp đơn (`EmployeeMenu`) & Manager duyệt/từ chối (`PayrollMenu`) | **BR04:** `ANNUAL`/`SICK`/`UNPAID`; `EndDate >= StartDate`; tối đa `12` ngày phép có lương/năm. |
 | **UC07** | Tính bảng lương tháng toàn công ty | **BR05:** FullTime/Manager chuẩn `26` ngày, `OT x1.5`, trừ BH `10.5%`, phạt `50,000`/lần muộn. **BR06:** Contract trừ thuế `10%`. |
-| **UC08** | Khóa sổ bảng lương & in phiếu lương | **BR08:** Chuyển `DRAFT` -> `LOCKED`; mọi thao tác sửa công/duyệt đơn/tính lại ném `PayrollLockedException`. |
+| **UC08** | Khóa sổ bảng lương & in phiếu lương | **BR08:** Chuyển `DRAFT` -> `LOCKED`; mọi thao tác quét thẻ/import CSV/duyệt đơn/tính lại ném `PayrollLockedException`. |
 
 ---
 
@@ -105,63 +108,70 @@ sequenceDiagram
     end
 ```
 
-### 4.2. Luồng 2 — Ghi nhận chấm công hàng ngày (`UC05`)
+### 4.2. Luồng 2 — Quét thẻ Chấm công & Đồng bộ CSV (`UC05`)
 
-**Tư duy thiết kế:** Chặn khóa sổ (`BR08`) ở tầng Service trước khi chạm tới Entity; logic tính giờ và cắt trần `OT` (`BR03`) đc đóng gói ngay trong `AttendanceRecord.CalculateWorkHours()` để đảm bảo invariant luôn đúng ở mọi nơi khởi tạo bản ghi.
+**Tư duy thiết kế:** Tách rõ 2 điểm vào thực tế: nhân viên tự quét thẻ `CheckIn`/`CheckOut` tại `EmployeeMenu` và kế toán đồng bộ lô `swipe_logs.csv` (`ImportSwipeLogs`, tính idempotent) tại `PayrollMenu`. Chặn khóa sổ (`BR08`) và nhân viên ngừng hoạt động ở tầng Service; `AttendanceRecord.RecordCheckOut()` tự rollback nếu `CalculateWorkHours()` vi phạm `BR03`.
 
 ```mermaid
 sequenceDiagram
-    actor Acc as "Payroll Staff"
-    participant UI as "PayrollMenu"
+    actor Emp as "Employee"
+    participant EUI as "EmployeeMenu"
+    actor Acc as "Accountant"
+    participant PUI as "PayrollMenu"
     participant Svc as "PayrollService"
     participant Att as "AttendanceRecord"
     participant Cfg as "AppConfig"
     participant Ctx as "DataContext"
 
-    Acc->>UI: Nhập mã NV, ngày, CheckIn, CheckOut
-    UI->>Svc: LogAttendance(empId, date, checkIn, checkOut)
-    Svc->>Svc: EnsurePayrollNotLocked(monthYear) [BR08]
-    alt Tháng đã LOCKED
-        Svc-->>UI: Ném PayrollLockedException
-        UI-->>Acc: Báo lỗi tháng đã khóa sổ
-    else Chưa khóa
-        Svc->>Ctx: Kiểm tra NV & xóa bản ghi trùng ngày
-        Svc->>Att: new AttendanceRecord(...)
-        Att->>Att: CalculateWorkHours() [BR03]
-        alt CheckOut <= CheckIn
-            Att-->>UI: Ném AttendanceViolationException
-        else Hợp lệ
-            Att->>Cfg: Đọc MaxOvertimeHoursPerDay (4.0)
-            Att->>Att: Tính ActualHours (<= 8h) & OtHours (<= 4h)
-            Svc->>Ctx: Thêm vào Attendances & SavePayrollData()
-            UI->>Att: IsLate() [CheckIn > 08:30]
-            UI-->>Acc: In kết quả công, OT, đi muộn
-        end
+    Emp->>EUI: Quét thẻ Check-in (date, checkIn)
+    EUI->>Svc: CheckIn(empId, date, checkIn)
+    Svc->>Svc: EnsurePayrollNotLocked [BR08] & kiểm tra IsActive
+    Svc->>Att: new AttendanceRecord(id, empId, date, checkIn) [CheckOut=null]
+    Svc->>Ctx: Thêm vào Attendances & SavePayrollData()
+    EUI-->>Emp: Xác nhận Check-in & cảnh báo đi muộn (>08:30)
+
+    Emp->>EUI: Quét thẻ Check-out (date, checkOut)
+    EUI->>Svc: CheckOut(empId, date, checkOut)
+    Svc->>Att: RecordCheckOut(checkOut) -> CalculateWorkHours() [BR03]
+    alt CheckOut <= CheckIn
+        Att->>Att: Rollback CheckOut & ném AttendanceViolationException
+    else Hợp lệ
+        Att->>Cfg: Đọc MaxOvertimeHoursPerDay (4.0)
+        Att->>Att: Tính ActualHours (<= 8h) & OtHours (<= 4h)
+        Svc->>Ctx: SavePayrollData()
+        EUI-->>Emp: In kết quả công chuẩn & OT
     end
+
+    Acc->>PUI: Chọn đồng bộ máy chấm công (swipe_logs.csv)
+    PUI->>Svc: ImportSwipeLogs(filePath)
+    Svc->>Svc: Parse từng dòng IN/OUT, bỏ qua trùng (Idempotent), gom lỗi
+    Svc->>Ctx: SavePayrollData()
+    PUI-->>Acc: Trả về SwipeImportResult (Imported / Skipped / Errors)
 ```
 
 ### 4.3. Luồng 3 — Nộp & Phê duyệt đơn xin nghỉ phép (`UC06`)
 
-**Tư duy thiết kế:** Tách thao tác chuyển trạng thái (`Approve()`, `Reject()`) thành hành vi nội tại của `LeaveRequest` (Encapsulation) và luôn gọi `EnsurePayrollNotLocked()` khi duyệt đơn để tránh làm thay đổi ngày phép của kỳ lương đã chốt.
+**Tư duy thiết kế:** Nhân viên tự nộp đơn qua `EmployeeMenu`, còn Manager duyệt/từ chối qua `PayrollMenu`. Tách thao tác chuyển trạng thái (`Approve()`, `Reject()`) thành hành vi nội tại của `LeaveRequest` (Encapsulation) và luôn gọi `EnsurePayrollNotLocked()` khi duyệt đơn để tránh làm thay đổi ngày phép của kỳ lương đã chốt.
 
 ```mermaid
 sequenceDiagram
-    actor Staff as "HR / Payroll Staff"
+    actor Emp as "Employee"
+    participant EUI as "EmployeeMenu"
     actor Mgr as "Manager"
-    participant UI as "PayrollMenu"
+    participant PUI as "PayrollMenu"
     participant Svc as "PayrollService"
     participant Req as "LeaveRequest"
     participant Ctx as "DataContext"
 
-    Staff->>UI: Nhập đơn nghỉ (StartDate, EndDate, LeaveType, Reason)
-    UI->>Svc: SubmitLeaveRequest(...)
+    Emp->>EUI: Nhập đơn nghỉ (StartDate, EndDate, LeaveType, Reason)
+    EUI->>Svc: SubmitLeaveRequest(...)
     Svc->>Svc: EnsurePayrollNotLocked(monthYear) & kiểm tra NV
     Svc->>Req: new LeaveRequest(...) [EndDate >= StartDate, Status = Pending]
     Svc->>Ctx: Thêm vào LeaveRequests & SavePayrollData()
-    UI-->>Staff: Trả về mã đơn LR-...
+    EUI-->>Emp: Trả về mã đơn LR-...
 
-    Mgr->>UI: Xem ds đơn Pending & chọn duyệt/từ chối
-    UI->>Svc: ReviewLeaveRequest(requestId, isApproved)
+    Mgr->>PUI: Xem ds đơn Pending & chọn duyệt/từ chối
+    PUI->>Svc: ReviewLeaveRequest(requestId, isApproved)
     Svc->>Svc: EnsurePayrollNotLocked(monthYear)
     alt isApproved == true
         Svc->>Req: Approve() -> Status = Approved
@@ -169,7 +179,7 @@ sequenceDiagram
         Svc->>Req: Reject() -> Status = Rejected
     end
     Svc->>Ctx: SavePayrollData()
-    UI-->>Mgr: Cập nhật trạng thái thành công
+    PUI-->>Mgr: Cập nhật trạng thái thành công
 ```
 
 ### 4.4. Luồng 4 — Tính bảng lương tháng đa hình & Khóa sổ (`UC07` & `UC08`)
@@ -216,18 +226,20 @@ sequenceDiagram
 flowchart TD
     subgraph L1["Tầng 1: UI Layer"]
         P["Program.cs"] --> M1["HRMenu"]
-        P --> M2["PayrollMenu"]
+        P --> M2["EmployeeMenu"]
+        P --> M3["PayrollMenu"]
     end
 
     subgraph L2["Tầng 2: Business Logic & Patterns"]
         SI["Interfaces: IEmployeeService, IDepartmentService, IContractService, IPayrollService"]
         S1["EmployeeService / DepartmentService / ContractService"]
-        S2["PayrollService"]
+        S2["PayrollService (+ SwipeImportResult)"]
         F["EmployeeFactory"]
         ST["ISalaryStrategy: FullTime / PartTime / Contract"]
         M1 --> SI
         M1 --> F
         M2 --> SI
+        M3 --> SI
         SI -.-> S1
         SI -.-> S2
         S2 --> ST
@@ -237,7 +249,7 @@ flowchart TD
         E["13 Entities + LeaveStatus"]
         EX["3 Custom Exceptions"]
         CFG["AppConfig & DataContext (Singletons)"]
-        JSON[("./Data/*.json")]
+        JSON[("./Data/*.json & swipe_logs.csv")]
         S1 --> E
         S1 --> EX
         S2 --> E
@@ -247,12 +259,12 @@ flowchart TD
         CFG --> JSON
     end
 
-    T["HRM.Tests (xUnit: TC01 - TC20)"] --> L2
+    T["HRM.Tests (xUnit: TC01 - TC26)"] --> L2
 ```
 
 **Tư duy tách tầng & Interface:**
-- **Phụ thuộc qua Interface (DIP):** `HRMenu` và `PayrollMenu` chỉ gọi `IEmployeeService`, `IDepartmentService`, `IPayrollService` chứ ko phụ thuộc cài đặt cụ thể -> 2 thành viên làm song song HR và Payroll mà ko xung đột.
-- **Tách nghiệp vụ khỏi UI:** `Console.WriteLine` và nhập liệu chỉ nằm ở tầng UI; toàn bộ rule `BR01`–`BR08` và ném Exception nằm ở tầng Logic/Entities nên `HRM.Tests` test thẳng đc 20 test cases mà ko cần giả lập bàn phím.
+- **Phụ thuộc qua Interface (DIP):** `HRMenu`, `EmployeeMenu` và `PayrollMenu` chỉ gọi `IEmployeeService`, `IDepartmentService`, `IPayrollService` chứ ko phụ thuộc cài đặt cụ thể -> 2 thành viên làm song song HR và Payroll mà ko xung đột.
+- **Tách nghiệp vụ khỏi UI:** `Console.WriteLine` và nhập liệu chỉ nằm ở tầng UI; toàn bộ rule `BR01`–`BR08` và ném Exception nằm ở tầng Logic/Entities nên `HRM.Tests` test thẳng đc 26 test cases (`TC01`–`TC26`) mà ko cần giả lập bàn phím.
 
 ---
 
@@ -269,7 +281,7 @@ flowchart TD
 | **`Department`** | `DepartmentId`, `DepartmentName`, `ManagerId`, `Employees` (`IReadOnlyCollection<Employee>`) | `AddEmployee()`, `RemoveEmployee()`, `AssignManager()` (`BR07`) |
 | **`Contract`** | `ContractId`, `Type`, `StartDate`, `EndDate`, `IsActive` | `Renew()` (+1 năm), `Terminate()` |
 | **`Shift`** | `ShiftId`, `ShiftName`, `StartTime`, `EndTime`, `Coefficient` | `IsNightShift()` |
-| **`AttendanceRecord`** | `RecordId`, `EmployeeId`, `Date`, `CheckIn`, `CheckOut`, `ActualHours`, `OtHours` | `CalculateWorkHours()` (`BR03`), `IsLate()` (`> 08:30`) |
+| **`AttendanceRecord`** | `RecordId`, `EmployeeId`, `Date`, `CheckIn`, `CheckOut?` (`TimeOnly?`), `ActualHours`, `OtHours` | `RecordCheckOut()`, `CalculateWorkHours()` (`BR03`), `IsLate()` (`> 08:30`) |
 | **`LeaveRequest`** & **`LeaveStatus`** | `RequestId`, `EmployeeId`, `StartDate`, `EndDate`, `LeaveType`, `Reason`, `Status`, `IsPaidLeave` | `GetLeaveDays()`, `Approve()`, `Reject()` |
 | **`Payslip`** | `SlipId`, `EmployeeId`, `MonthYear`, `GrossSalary`, `Deductions`, `NetSalary`, `ActualWorkDays`, `TotalOtHours` | `PrintReceipt()` |
 | **`PayrollReport`** | `ReportId`, `MonthYear`, `TotalPayout`, `Status` (`DRAFT`/`LOCKED`), `Payslips` | `AddPayslip()`, `Lock()`, `IsLocked()` (`BR08`) |
@@ -357,9 +369,10 @@ classDiagram
         +string EmployeeId
         +DateOnly Date
         +TimeOnly CheckIn
-        +TimeOnly CheckOut
+        +TimeOnly? CheckOut
         +double ActualHours
         +double OtHours
+        +RecordCheckOut(TimeOnly) void
         +CalculateWorkHours() void
         +IsLate() bool
     }
@@ -480,7 +493,14 @@ classDiagram
     class IEmployeeService { <<interface>> }
     class IDepartmentService { <<interface>> }
     class IContractService { <<interface>> }
-    class IPayrollService { <<interface>> }
+    class IPayrollService {
+        <<interface>>
+        +CheckIn(...) AttendanceRecord
+        +CheckOut(...) AttendanceRecord
+        +ImportSwipeLogs(string) SwipeImportResult
+        +GenerateMonthlyPayroll(string) PayrollReport
+        +LockPayroll(string) void
+    }
 
     class EmployeeService
     class DepartmentService
@@ -532,4 +552,4 @@ classDiagram
 4. **Tại sao tạo 3 Custom Exceptions (`InvalidEmployeeDataException`, `AttendanceViolationException`, `PayrollLockedException`) thay vì ném `Exception` thường?**
    - **Trả lời:** Giúp phân biệt rõ lỗi nghiệp vụ domain (`BR01`, `BR03`, `BR08`) vs lỗi kỹ thuật hệ thống (như `NullReferenceException` hay lỗi I/O), đồng thời tầng UI hoặc unit test bắt đúng loại lỗi (`Assert.Throws<...>`) thay vì bắt chung chung.
 5. **Tại sao các HR Service (`EmployeeService`, `DepartmentService`, `ContractService`) có tới 2 constructor?**
-   - **Trả lời:** Constructor nhận `DataContext` dùng khi chạy ứng dụng thực tế để lưu chung xuống JSON; còn constructor rỗng (`new EmployeeService()`) dùng bộ list nội bộ trong RAM giúp **xUnit (`TC01`–`TC10`) chạy hoàn toàn độc lập**, ko đụng file JSON thật trên đĩa (`HRM.Tests`: **20/20 Passed**).
+   - **Trả lời:** Constructor nhận `DataContext` dùng khi chạy ứng dụng thực tế để lưu chung xuống JSON; còn constructor rỗng (`new EmployeeService()`) dùng bộ list nội bộ trong RAM giúp **xUnit (`TC01`–`TC10`) chạy hoàn toàn độc lập**, ko đụng file JSON thật trên đĩa (`HRM.Tests`: **26/26 Passed**).
