@@ -38,3 +38,6 @@ publish/
 
 ## Local PowerShell cache
 Microsoft/
+
+## Internal agent session notes
+CHANGELOG_FOR_AGENT.md

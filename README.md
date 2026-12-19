@@ -29,7 +29,7 @@ HRM_Solution/
 │   ├── BaoCao_HRM_NoiDung.md             # Nội dung báo cáo đồ án (bản thô Markdown)
 │   ├── Slide_Content_HRM.md              # Đặc tả nội dung slide & tư duy thiết kế
 │   ├── KeHoach_BTL_HRM.pdf               # Kế hoạch phân công & lộ trình thực hiện BTL
-│   └── diagrams/                         # Bộ 9 sơ đồ UML / UseCase / Sequence (PNG + svg/)
+│   └── diagrams/                         # Bộ 10 sơ đồ đen trắng UML / UseCase / Sequence (PNG + 3 file nguồn .drawio)
 ├── publish/
 │   └── HRM.ConsoleApp.exe                # File chạy độc lập (win-x64)
 ├── HRM.ConsoleApp/

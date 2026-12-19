@@ -84,9 +84,9 @@ Toàn bộ vòng đời dữ liệu từ lúc tuyển dụng đến khi quyết 
 
 ### 1.3. Biểu đồ và đặc tả Use Cases (UC01 – UC08)
 
-Để trực quan hóa ranh giới hệ thống, sự phân quyền giữa 3 tác nhân và các mối quan hệ phụ thuộc (`«include»`) giữa nhóm nghiệp vụ Nhân sự với nhóm Tiền lương, **Hình 1.1** minh họa biểu đồ Use Case chuẩn UML của toàn hệ thống.
+Để trực quan hóa ranh giới hệ thống, sự phân quyền giữa 4 tác nhân và các mối quan hệ phụ thuộc (`«include»`) giữa nhóm nghiệp vụ Nhân sự với nhóm Tiền lương, **Hình 1.1** minh họa biểu đồ Use Case chuẩn UML của toàn hệ thống.
 
-**[Chèn Hình 1.1: Sơ đồ Use Case chuẩn UML (4 tác nhân, UC01–UC08) — `docs/diagrams/01_Hinh_1_1_UseCase_UML.png`]**
+**[Chèn Hình 1.1: Sơ đồ Use Case chuẩn UML (4 tác nhân, UC01–UC08) — `docs/diagrams/SequenceDiagrams_HRM-Hinh 1.1 - Use Case UML.drawio.png`]**
 
 Chi tiết tiền điều kiện, luồng xử lý chính và cơ chế kiểm soát ngoại lệ của từng Use Case đc đặc tả đầy đủ tại **Bảng 1.2**:
 
@@ -150,7 +150,7 @@ Toàn bộ các ràng buộc miền nghiệp vụ ko chỉ đc mô tả trên t�
 
 Để tách biệt phần giao diện tương tác dòng lệnh khỏi các quy tắc nghiệp vụ phức tạp và cơ chế lưu trữ tệp, hệ thống **HRM Solution** đc tổ chức theo kiến trúc **3 tầng** với nguyên tắc phụ thuộc 1 chiều từ trên xuống (**Top-down Dependency**). Song song đó, tầng giao diện và tầng nghiệp vụ giao tiếp thông qua **4 Interface chuẩn (`IEmployeeService`, `IDepartmentService`, `IContractService`, `IPayrollService`)** nhằm áp dụng triệt để nguyên lý **Dependency Inversion Principle (DIP)**.
 
-**[Chèn Hình 2.1: Sơ đồ kiến trúc phân tầng 3 lớp (3 menu UI) và kết nối `HRM.Tests` (26/26) — `docs/diagrams/02_Hinh_2_1_KienTruc_3Tang.png`]**
+**[Chèn Hình 2.1: Sơ đồ kiến trúc phân tầng 3 lớp (3 menu UI) và kết nối `HRM.Tests` (26/26) — `docs/diagrams/SequenceDiagrams_HRM-Hinh 2.1 - Kien truc 3 tang.drawio.png`]**
 
 Chức năng và ranh giới trách nhiệm của từng tầng đc phân định rõ như sau:
 
@@ -239,9 +239,9 @@ Nhờ gắn thẻ phân biệt `"$type"`, mỗi bản ghi trong `employees.json`
 
 Vì hệ thống có tổng cộng 30 lớp/record/interface/enum, việc dồn toàn bộ vào 1 sơ đồ duy nhất sẽ làm chữ quá nhỏ và rối mắt. Do đó, nhóm tách biểu đồ lớp thành 2 sơ đồ bổ trợ lẫn nhau: **Hình 2.2** mô tả nhóm thực thể miền nghiệp vụ và cây kế thừa; **Hình 2.3** mô tả tầng dịch vụ, các mẫu thiết kế, cấu hình và ngoại lệ.
 
-**[Chèn Hình 2.2: Sơ đồ UML Class 1 — Hệ thống Entities & Quan hệ OOP — `docs/diagrams/03a_Hinh_2_2a_UML_Class_Entities.png`]**
+**[Chèn Hình 2.2: Sơ đồ UML Class 1 — Hệ thống Entities & Quan hệ OOP — `docs/diagrams/UML.png, docs/diagrams/SequenceDiagrams_HRM-Hinh 2.2a - HR Entities & Factory.drawio.png, docs/diagrams/SequenceDiagrams_HRM-Hinh 2.2b - Payroll Entities.drawio.png`]**
 
-**[Chèn Hình 2.3: Sơ đồ UML Class 2 — Services, Design Patterns, Config & Exceptions — `docs/diagrams/03b_Hinh_2_2b_UML_Class_Services_Patterns.png`]**
+**[Chèn Hình 2.3: Sơ đồ UML Class 2 — Services, Design Patterns, Config & Exceptions — `docs/diagrams/SequenceDiagrams_HRM-Hinh 2.2c - Services & Patterns.drawio.png`]**
 
 Qua 2 sơ đồ lớp trên, nhóm thể hiện rõ tư duy thiết kế các mối quan hệ chuẩn UML sau:
 
@@ -259,7 +259,7 @@ Qua 2 sơ đồ lớp trên, nhóm thể hiện rõ tư duy thiết kế các m�
 
 Luồng này minh họa sự phối hợp giữa tầng UI (`HRMenu`), mẫu khởi tạo (`EmployeeFactory`), 2 dịch vụ HR (`DepartmentService`, `EmployeeService`) và kho dữ liệu tập trung (`DataContext`).
 
-**[Chèn Hình 2.4: Sơ đồ tuần tự 1 — Thêm nhân viên (`EmployeeFactory` & `BR01`) — `docs/diagrams/04_Hinh_2_4_Sequence_1_ThemNhanVien.png`]**
+**[Chèn Hình 2.4: Sơ đồ tuần tự 1 — Thêm nhân viên (`EmployeeFactory` & `BR01`) — `docs/diagrams/SD1.png`]**
 
 - **Diễn giải luồng chạy:**
   1. Người dùng (`HR Staff`) chọn chức năng thêm nhân viên trên `HRMenu`, nhập loại nhân viên (`fulltime`, `parttime`, `contract`, `manager`) cùng các thuộc tính tương ứng để đóng gói vào record `EmployeeData`.
@@ -272,7 +272,7 @@ Luồng này minh họa sự phối hợp giữa tầng UI (`HRMenu`), mẫu kh�
 
 Luồng chấm công cho thấy cách hệ thống bảo vệ kỳ lương đã khóa sổ trước khi cho phép ghi nhận vào/ra và tính toán giờ công, giờ làm thêm (`OT`).
 
-**[Chèn Hình 2.5: Sơ đồ tuần tự 2 — Quét thẻ Chấm công & Đồng bộ CSV (`CheckIn`/`CheckOut`, `ImportSwipeLogs`, `BR03`/`BR08`) — `docs/diagrams/06_Hinh_2_6_Sequence_3_ChamCong.png`]**
+**[Chèn Hình 2.5: Sơ đồ tuần tự 2 — Quét thẻ Chấm công & Đồng bộ CSV (`CheckIn`/`CheckOut`, `ImportSwipeLogs`, `BR03`/`BR08`) — `docs/diagrams/SD3.png`]**
 
 - **Diễn giải luồng chạy:**
   1. **Quét thẻ 2 bước trên `EmployeeMenu`:** Nhân viên đang hoạt động chọn thẻ của mình (theo STT hoặc mã NV), sau đó chọn mục `1` (`CheckIn`) đầu ca và mục `2` (`CheckOut`) cuối ca. `PayrollService.CheckIn(...)` kiểm tra `EnsurePayrollNotLocked(monthYear)` (`BR08`), kiểm tra `FindActiveEmployeeForSwipe()` (chặn nhân viên đã nghỉ việc bằng `InvalidOperationException`) và chặn quét trùng `CheckIn` trong ngày (`AttendanceViolationException`), rồi tạo `AttendanceRecord` với `CheckOut = null` và lưu `attendances.json`.
@@ -284,7 +284,7 @@ Luồng chấm công cho thấy cách hệ thống bảo vệ kỳ lương đã 
 
 Luồng nghỉ phép tách bạch rõ 2 giai đoạn tương tác của 2 tác nhân khác nhau (`Employee` tự nộp đơn trên `EmployeeMenu` và `Manager` xét duyệt trên `PayrollMenu`), đồng thời bảo toàn tính bất biến trạng thái đơn.
 
-**[Chèn Hình 2.6: Sơ đồ tuần tự 3 — Bổ nhiệm trưởng phòng / Nghỉ phép (`BR07` & `BR04`) — `docs/diagrams/05_Hinh_2_5_Sequence_2_BoNhiemManager.png`]**
+**[Chèn Hình 2.6: Sơ đồ tuần tự 3 — Bổ nhiệm trưởng phòng / Nghỉ phép (`BR07` & `BR04`) — `docs/diagrams/SD2.png`]**
 
 - **Diễn giải luồng chạy:**
   1. **Giai đoạn nộp đơn:** Nhân viên sau khi quét thẻ vào `EmployeeMenu` chọn mục `4` (`Nộp đơn xin nghỉ phép`), nhập khoảng ngày nghỉ (`StartDate`, `EndDate`), chọn loại nghỉ (`ANNUAL`, `SICK`, `UNPAID`) và lý do. `PayrollService.SubmitLeaveRequest(...)` kiểm tra khóa sổ tháng bắt đầu và sự tồn tại của nhân viên, rồi khởi tạo `LeaveRequest` (kiểm tra `EndDate >= StartDate`, mặc định `Status = LeaveStatus.Pending`), thêm vào `LeaveRequests` và lưu `leaves.json`. Nhân viên có thể theo dõi trạng thái đơn đã nộp tại mục `5` (`GetLeaveRequests`).
@@ -295,7 +295,7 @@ Luồng nghỉ phép tách bạch rõ 2 giai đoạn tương tác của 2 tác n
 
 Đây là luồng nghiệp vụ trọng tâm thể hiện sức mạnh của **Strategy Pattern** kết hợp với cấu hình **Singleton**.
 
-**[Chèn Hình 2.7: Sơ đồ tuần tự 4 — Tính lương đa hình & Khóa sổ (`ISalaryStrategy` & `BR08`) — `docs/diagrams/07_Hinh_2_7_Sequence_4_TinhLuong_KhoaSo.png`]**
+**[Chèn Hình 2.7: Sơ đồ tuần tự 4 — Tính lương đa hình & Khóa sổ (`ISalaryStrategy` & `BR08`) — `docs/diagrams/SD4.png`]**
 
 - **Diễn giải luồng chạy:**
   1. Kế toán chọn mục `4` tại `PayrollMenu` và nhập kỳ lương `MM/yyyy` (hệ thống tự gợi ý các kỳ đang có dữ liệu qua `ReadMonthYear`). `PayrollService.GenerateMonthlyPayroll(monthYear)` gọi `EnsurePayrollNotLocked(monthYear)` (`BR08`) và kiểm tra định dạng tháng/năm hợp lệ.
@@ -481,7 +481,6 @@ HRM_Solution/
 ├── README.md
 ├── docs/
 │   ├── QuyUoc_MaDuAn.md                  # quy ước mã NV, PB, HĐ, PS...
-│   └── ai_prompts.md                     # nhật ký minh chứng sử dụng AI
 ├── publish/
 │   └── HRM.ConsoleApp.exe                # bản chạy độc lập win-x64 (~64.45 MB)
 ├── HRM.ConsoleApp/
@@ -587,8 +586,8 @@ Các mốc commit tiêu biểu phản ánh tiến trình xây dựng và tích h
 | `ee83d66`, `853fd7d` | `tv1` | `Create HRmenu`, `Create EmployeeServiceTests` | TV1 hoàn thành giao diện Console HR và 10 test `TC01`–`TC10`. |
 | `0dce656`, `f5d6e8c` | `tv2` | Thêm 10 unit test Payroll (`TC11`–`TC20`), tách `config.json` & `IPayrollService` | TV2 hoàn tất phần chấm công/nghỉ phép/tính lương đa hình và bộ test `TC11`–`TC20`. |
 | `c7c9b20` | `main` | `<merge> hoàn thiện payroll & 10 tests (tv2)` | Hợp nhất toàn bộ phân hệ Payroll của TV2 vào nhánh `main`. |
-| `c831bc9` | `main` | `<merge> tích hợp tv1 + tv2, fix lỗi và đồng bộ dữ liệu chung` | Tích hợp TV1 + TV2 qua `Program.cs`, đồng bộ `DataContext` & đạt 20/20 test pass. |
-| `5997536` | `main` | `cập nhật README và tài liệu minh chứng sử dụng AI` | Hoàn thiện `README.md`, kịch bản demo 5 bước và `docs/ai_prompts.md`. |
+| `c831bc9` | `main` | `<merge> tích hợp tv1 + tv2, fix lỗi và đồng bộ dữ liệu chung` | Tích hợp TV1 + TV2 qua `Program.cs`, đồng bộ `DataContext` & đạt 26/26 test pass. |
+| `5997536` | `main` | `cập nhật README và tài liệu minh chứng sử dụng AI` | Hoàn thiện `README.md`, kịch bản demo 5 bước. |
 | `71d954b` | `main` | `thêm file đóng gói HRM.ConsoleApp.exe` | Đưa bản đóng gói độc lập vào `publish/HRM.ConsoleApp.exe` trên GitHub. |
 
 **Bảng 4.2:** Các mốc commit tiêu biểu trên nhánh `tv1`, `tv2` và `main` của kho lưu trữ GitHub.
@@ -602,7 +601,7 @@ Các mốc commit tiêu biểu phản ánh tiến trình xây dựng và tích h
 Trong quá trình thực hiện đồ án, nhóm có sử dụng công cụ AI làm trợ lý kỹ thuật theo đúng 3 nguyên tắc kiểm soát của môn học:
 1. **Tự chủ thiết kế kiến trúc:** Nhóm tự phân tích đề bài, chia 2 phân hệ cho TV1 và TV2, tự chốt sơ đồ lớp, quy ước đặt mã (`docs/QuyUoc_MaDuAn.md`) và 8 quy tắc `BR01`–`BR08` trước khi hỏi AI.
 2. **Kiểm chứng bắt buộc mọi đầu ra:** Mọi đoạn code, biểu thức LINQ, cấu hình `System.Text.Json` hay khung unit test có tham khảo AI đều đc thành viên đọc hiểu từng dòng, chỉnh sửa comment tiếng Việt cho sát nghiệp vụ, chạy thử qua CLI và kiểm chứng lại bằng bộ test xUnit.
-3. **Minh bạch nhật ký sử dụng (`docs/ai_prompts.md`):** Toàn bộ các nhóm prompt tiêu biểu và cách kiểm chứng lại đc tổng hợp tại **Bảng 4.3**:
+3. **Minh bạch nhật ký sử dụng:** Toàn bộ các nhóm prompt tiêu biểu và cách kiểm chứng lại được tổng hợp tại **Bảng 4.3**:
 
 | Giai đoạn | Mục tiêu hỏi AI | Kết quả áp dụng & Cách nhóm tự kiểm chứng |
 | :--- | :--- | :--- |
